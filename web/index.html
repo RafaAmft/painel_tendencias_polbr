@@ -1,0 +1,327 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Painel Tendências · PolBR — Quadro Geral</title>
+  <link rel="stylesheet" href="/assets/estilo.css">
+</head>
+<body>
+  <header class="topo-global" id="topo-global"></header>
+
+  <main class="conteiner">
+    <div id="conteudo" class="aviso-estado">Carregando quadro da última rodada…</div>
+
+    <footer class="rodape-global">
+      <span><strong>Metodologia:</strong> mede atenção e oferta nos canais públicos monitorados — não constitui pesquisa de opinião.</span>
+      <span class="mono" id="rodape-detalhe"></span>
+    </footer>
+  </main>
+
+  <script type="module">
+    import {
+      CAMPOS,
+      MAPA_CAMPO_COR,
+      MAPA_CAMPO_NOME,
+      atualizarStatusGlobal,
+      buscarDadosApi,
+      esc,
+      montarCabecalhoGlobal,
+    } from "/assets/comum.js";
+
+    montarCabecalhoGlobal("quadro");
+
+    let dados = null;
+    let abaMatriz = "youtube";
+    let indiceAssunto = 0;
+    let pautaAtiva = "";
+    let campoAtivo = "todos";
+    let incluirServico = false;
+
+    function fundoCalor(pct) {
+      const val = Number(pct || 0);
+      if (val <= 0.1) return "transparent";
+      const opacidade = Math.min(44, Math.round(7 + (val / 50) * 37));
+      return `color-mix(in srgb, var(--primaria) ${opacidade}%, transparent)`;
+    }
+
+    function renderizar() {
+      if (!dados) return;
+      const assuntos = dados.assuntos || [];
+      if (indiceAssunto >= assuntos.length) indiceAssunto = 0;
+
+      const blocoMatriz = (dados.matriz || {})[abaMatriz] || { subtitulo: "", linhas: [], exemplos: {} };
+      if (!pautaAtiva && blocoMatriz.linhas.length) {
+        pautaAtiva = blocoMatriz.linhas[0].id;
+      }
+
+      // 1. Assuntos do Dia
+      let secaoAssuntos = "";
+      if (assuntos.length) {
+        const atual = assuntos[indiceAssunto] || assuntos[0];
+        const cartoes = assuntos.map((a, idx) => {
+          const badgesCampo = CAMPOS.filter((c) => (a.campos || {})[c.id])
+            .map(
+              (c) =>
+                `<span class="tag"><i class="ponto-campo" style="background:${c.cor}"></i>${esc(c.nome)} ${(a.campos || {})[c.id]}</span>`
+            )
+            .join("");
+          return `
+            <button type="button" class="card-assunto" data-selecionado="${idx === indiceAssunto}" data-idx="${idx}">
+              <div style="display:flex;justify-content:space-between;width:100%;gap:8px;align-items:center">
+                <span class="tag">${esc(a.pauta_nome)}</span>
+                <span class="mono" style="font-size:11.5px;color:var(--suave)">${a.total_itens} itens · ${(a.redes || []).join(", ")}</span>
+              </div>
+              <h3>${esc(a.assunto)}</h3>
+              <p>${esc(a.resumo)}</p>
+              <div style="display:flex;gap:5px;flex-wrap:wrap;margin-top:auto">${badgesCampo}</div>
+            </button>
+          `;
+        }).join("");
+
+        const itensDetalhe = (atual.itens || []).map((it) => `
+          <div class="linha-prov">
+            <div>
+              <span class="tag"><i class="ponto-campo" style="background:${MAPA_CAMPO_COR[it.campo] || 'var(--c-veiculos)'}"></i>${esc(MAPA_CAMPO_NOME[it.campo] || it.campo)}</span>
+              <span class="mono" style="font-size:12px;color:var(--suave);margin:0 6px">${esc(it.rede)} · ${esc(it.canal)}</span>
+              ${it.url ? `<a href="${esc(it.url)}" target="_blank" rel="noopener">${esc(it.titulo)}</a>` : `<span>${esc(it.titulo)}</span>`}
+            </div>
+            <span class="mono" style="font-size:12px;color:var(--suave);white-space:nowrap">${esc(it.metrica)}</span>
+          </div>
+        `).join("");
+
+        secaoAssuntos = `
+          <section class="painel-card">
+            <div class="cabecalho-secao">
+              <div>
+                <h2>1. Assuntos do Dia</h2>
+                <p>Acontecimentos concretos agrupados a partir do topo de todas as fontes monitoradas.</p>
+              </div>
+              <span class="tag">${assuntos.length} assuntos ativos</span>
+            </div>
+            <div class="grade-assuntos">${cartoes}</div>
+            <div class="caixa-proveniencia" id="detalhe-assunto">
+              <div class="cabecalho-secao" style="margin-bottom:8px">
+                <strong>Fontes em "${esc(atual.assunto)}"</strong>
+                <span class="mono" style="font-size:12px;color:var(--suave)">${(atual.itens || []).length} registros listados</span>
+              </div>
+              <div>${itensDetalhe}</div>
+            </div>
+          </section>
+        `;
+      }
+
+      // 2. Matriz Pauta x Campo
+      const linhasHtml = (blocoMatriz.linhas || []).map((linha) => {
+        const dif = Number(linha.lacuna || 0);
+        const difCor = dif > 4 ? "var(--c-direita)" : dif < -4 ? "var(--c-esquerda)" : "var(--suave)";
+        const difTxt = (dif > 0 ? "+" : "") + dif.toFixed(1) + " pp";
+        const celulas = CAMPOS.map((c) => {
+          const v = Number(linha[c.id] || 0);
+          const sel = pautaAtiva === linha.id && (campoAtivo === c.id || campoAtivo === "todos");
+          return `
+            <td>
+              <button type="button" class="celula-calor" data-sel="${sel}" data-pauta="${esc(linha.id)}" data-campo="${c.id}"
+                style="background:${fundoCalor(v)};color:${v <= 0.1 ? 'var(--suave)' : 'var(--texto)'}">
+                ${v.toFixed(1)}%
+              </button>
+            </td>
+          `;
+        }).join("");
+        return `
+          <tr>
+            <td>
+              <button type="button" class="celula-calor" style="text-align:left;font-family:var(--fonte-ui);font-weight:600"
+                data-sel="${pautaAtiva === linha.id && campoAtivo === 'todos'}" data-pauta="${esc(linha.id)}" data-campo="todos">
+                ${esc(linha.nome)}
+              </button>
+            </td>
+            ${celulas}
+            <td class="mono" style="color:${difCor};font-weight:700">${difTxt}</td>
+          </tr>
+        `;
+      }).join("");
+
+      const listaExemplos = (blocoMatriz.exemplos || {})[pautaAtiva] || [];
+      const filtradosEx = campoAtivo === "todos"
+        ? listaExemplos
+        : (listaExemplos.filter((e) => e.campo === campoAtivo).length
+            ? listaExemplos.filter((e) => e.campo === campoAtivo)
+            : listaExemplos);
+      const nomePautaSel = ((blocoMatriz.linhas || []).find((r) => r.id === pautaAtiva) || {}).nome || pautaAtiva;
+
+      const provHtml = filtradosEx.length
+        ? filtradosEx.map((e) => `
+            <div class="linha-prov">
+              <div>
+                <span class="tag"><i class="ponto-campo" style="background:${MAPA_CAMPO_COR[e.campo] || 'var(--c-veiculos)'}"></i>${esc(MAPA_CAMPO_NOME[e.campo] || e.campo)}</span>
+                <span class="mono" style="font-size:12px;color:var(--suave);margin:0 6px">${esc(e.canal)}</span>
+                ${e.url ? `<a href="${esc(e.url)}" target="_blank" rel="noopener">${esc(e.titulo)}</a>` : `<span>${esc(e.titulo)}</span>`}
+              </div>
+              <span class="mono" style="font-size:12px;color:var(--suave);white-space:nowrap">${esc(e.metrica)}</span>
+            </div>
+          `).join("")
+        : `<div style="color:var(--suave);font-size:12.5px">Sem exemplos classificados nesta célula na rodada atual.</div>`;
+
+      // 3. Pulso Imediato
+      const itensPulso = (dados.pulso || []).filter((p) => incluirServico || p.tipo !== "servico");
+      const pulsoHtml = itensPulso.length
+        ? itensPulso.map((p) => `
+            <a class="item-pulso" href="${esc(p.url || '#')}" target="_blank" rel="noopener">
+              <div style="display:flex;justify-content:space-between;gap:6px;align-items:center">
+                <span class="tag">${esc(p.fonte)}</span>
+                <span class="mono" style="font-size:11.5px;color:var(--primaria)">${esc(p.metrica)}</span>
+              </div>
+              <strong style="font-size:13.5px;line-height:1.3">${esc(p.termo)}</strong>
+              <div style="display:flex;justify-content:space-between;gap:6px;align-items:center;margin-top:auto">
+                <span style="font-size:11.5px;color:var(--suave);overflow:hidden;text-overflow:ellipsis;white-space:nowrap">${esc(p.detalhe)}</span>
+                ${p.pauta_nome ? `<span class="tag">${esc(p.pauta_nome)}</span>` : ""}
+              </div>
+            </a>
+          `).join("")
+        : `<div style="color:var(--suave)">Nenhum sinal de pulso registrado nesta rodada.</div>`;
+
+      // 4. Atores em Evidência
+      const atores = dados.atores || [];
+      const tetoAtor = Math.max(1, ...atores.map((a) => Number(a.indice_presenca || 0)));
+      const atoresHtml = atores.length
+        ? atores.map((a) => {
+            const larg = (v) => ((Number(v || 0) / tetoAtor) * 100).toFixed(1) + "%";
+            return `
+              <div class="linha-ator">
+                <div style="font-weight:600;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">${esc(a.nome)}</div>
+                <div class="barra-empilhada">
+                  ${CAMPOS.map(
+                    (c) =>
+                      `<div title="${c.nome}: ${a[c.id] || 0}%" style="width:${larg(a[c.id])};background:${c.cor}"></div>`
+                  ).join("")}
+                </div>
+                <div class="mono" style="font-size:12px;color:var(--suave);text-align:right">
+                  ${Math.round(a.esquerda || 0)}E · ${Math.round(a.direita || 0)}D (${a.mencoes_brutas})
+                </div>
+              </div>
+            `;
+          }).join("")
+        : `<div style="color:var(--suave)">Sem menções suficientes de atores nesta rodada.</div>`;
+
+      const numBase = assuntos.length ? 2 : 1;
+      const el = document.getElementById("conteudo");
+      el.className = "";
+      el.innerHTML = `
+        ${secaoAssuntos}
+
+        <section class="painel-card">
+          <div class="cabecalho-secao">
+            <div>
+              <h2>${numBase}. Matriz Pauta × Campo Ideológico</h2>
+              <p>${esc(blocoMatriz.subtitulo)}</p>
+            </div>
+            <div class="grupo-botoes">
+              <button type="button" class="botao-chip" data-ativo="${abaMatriz === 'youtube'}" data-aba="youtube">YouTube (72h)</button>
+              <button type="button" class="botao-chip" data-ativo="${abaMatriz === 'curtos'}" data-aba="curtos">Kwai + TikTok</button>
+              <button type="button" class="botao-chip" data-ativo="${abaMatriz === 'redes'}" data-aba="redes">Bluesky + Telegram</button>
+            </div>
+          </div>
+          <div class="tabela-scroll">
+            <table class="matriz">
+              <thead>
+                <tr>
+                  <th>Pauta Oficial</th>
+                  <th>Esquerda</th>
+                  <th>Direita</th>
+                  <th>Centro</th>
+                  <th>Instituições</th>
+                  <th>Veículos</th>
+                  <th>Dir − Esq</th>
+                </tr>
+              </thead>
+              <tbody>${linhasHtml}</tbody>
+            </table>
+          </div>
+          <div class="caixa-proveniencia" id="caixa-prov">
+            <div class="cabecalho-secao" style="margin-bottom:8px">
+              <strong>Proveniência: ${esc(nomePautaSel)}${campoAtivo === "todos" ? "" : " × " + esc(MAPA_CAMPO_NOME[campoAtivo] || campoAtivo)}</strong>
+              <span class="mono" style="font-size:12px;color:var(--suave)">${filtradosEx.length} itens</span>
+            </div>
+            <div>${provHtml}</div>
+          </div>
+        </section>
+
+        <section class="painel-card">
+          <div class="cabecalho-secao">
+            <div>
+              <h2>${numBase + 1}. Pulso Imediato (Picos, Google Trends & X Brasil)</h2>
+              <p>Sinais rápidos capturados na última janela de coleta.</p>
+            </div>
+            <div class="grupo-botoes">
+              <button type="button" class="botao-chip" data-ativo="${!incluirServico}" data-servico="nao">Só debate</button>
+              <button type="button" class="botao-chip" data-ativo="${incluirServico}" data-servico="sim">+ Serviço utilitário</button>
+            </div>
+          </div>
+          <div class="grade-pulso">${pulsoHtml}</div>
+        </section>
+
+        <section class="painel-card">
+          <div class="cabecalho-secao">
+            <div>
+              <h2>${numBase + 2}. Atores em Evidência</h2>
+              <p>Fatia de presença (%) dentro das publicações de debate de cada campo.</p>
+            </div>
+            <div style="display:flex;gap:10px;flex-wrap:wrap;font-size:12px;color:var(--suave)">
+              ${CAMPOS.map((c) => `<span><i class="ponto-campo" style="background:${c.cor};margin-right:4px"></i>${c.nome}</span>`).join("")}
+            </div>
+          </div>
+          <div>${atoresHtml}</div>
+        </section>
+      `;
+
+      // Eventos delegados
+      el.querySelectorAll("[data-idx]").forEach((b) =>
+        b.addEventListener("click", () => {
+          indiceAssunto = Number(b.dataset.idx);
+          renderizar();
+        })
+      );
+      el.querySelectorAll("[data-aba]").forEach((b) =>
+        b.addEventListener("click", () => {
+          abaMatriz = b.dataset.aba;
+          campoAtivo = "todos";
+          renderizar();
+        })
+      );
+      el.querySelectorAll("[data-pauta]").forEach((b) =>
+        b.addEventListener("click", () => {
+          pautaAtiva = b.dataset.pauta;
+          campoAtivo = b.dataset.campo || "todos";
+          renderizar();
+        })
+      );
+      el.querySelectorAll("[data-servico]").forEach((b) =>
+        b.addEventListener("click", () => {
+          incluirServico = b.dataset.servico === "sim";
+          renderizar();
+        })
+      );
+    }
+
+    (async () => {
+      try {
+        dados = await buscarDadosApi("/api/quadro");
+        const m = dados.meta || {};
+        const v = m.volumes || {};
+        atualizarStatusGlobal(
+          m.gerado_em,
+          `Ciclo ${m.ritmo_horas || 3}h · YT ${v.youtube || 0} · Kwai ${v.kwai || 0} · TikTok ${v.tiktok || 0} · Redes ${(v.bluesky || 0) + (v.telegram || 0)}`
+        );
+        const clf = m.classificador || {};
+        document.getElementById("rodape-detalhe").textContent =
+          `Taxonomia v${m.versao_taxonomia || 10} · Classificador: ${clf.modelo || "regras"} (cache ${clf.cache_itens || 0})`;
+        renderizar();
+      } catch (erro) {
+        document.getElementById("conteudo").textContent = `Não foi possível carregar /api/quadro: ${erro.message}`;
+      }
+    })();
+  </script>
+</body>
+</html>

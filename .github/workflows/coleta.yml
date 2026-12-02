@@ -1,0 +1,124 @@
+name: Coleta Painel PolBR
+
+on:
+  workflow_dispatch:
+    inputs:
+      forcar_tiktok:
+        description: "Forçar coleta imediata do TikTok via Apify (ignora intervalo)"
+        required: false
+        default: false
+        type: boolean
+
+concurrency:
+  group: coleta-polbr-${{ github.ref_name }}
+  cancel-in-progress: false
+
+permissions:
+  contents: read
+
+jobs:
+  coletar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 18
+
+    steps:
+      - name: Checkout do código
+        uses: actions/checkout@v4
+
+      - name: Configurar Python 3.12
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Configurar Node.js 22 (extrator isolado Kwai)
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+
+      - name: Instalar dependências opcionais
+        run: |
+          python -m pip install --upgrade pip -q
+          pip install -r requirements.txt -q
+
+      - name: Restaurar cache de classificação LLM, Kwai e TikTok
+        uses: actions/cache@v4
+        with:
+          path: |
+            dados/cache
+            dados/coleta/tiktok.json
+            dados/coleta/youtube.json
+          key: polbr-estado-${{ github.ref_name }}-${{ github.run_id }}
+          restore-keys: |
+            polbr-estado-${{ github.ref_name }}-
+            polbr-estado-main-
+
+      - name: Restaurar histórico rodadas.jsonl do R2 (se configurado)
+        if: vars.R2_BUCKET != ''
+        continue-on-error: true
+        env:
+          AWS_ACCESS_KEY_ID: ${{ secrets.R2_ACCESS_KEY_ID }}
+          AWS_SECRET_ACCESS_KEY: ${{ secrets.R2_SECRET_ACCESS_KEY }}
+          AWS_DEFAULT_REGION: auto
+          AWS_REQUEST_CHECKSUM_CALCULATION: when_required
+          AWS_RESPONSE_CHECKSUM_VALIDATION: when_required
+          R2_ENDPOINT: https://${{ vars.R2_ACCOUNT_ID }}.r2.cloudflarestorage.com
+          R2_BUCKET: ${{ vars.R2_BUCKET }}
+          R2_PREFIX: ${{ vars.R2_PREFIX || 'polbr' }}
+        run: |
+          mkdir -p dados/saida
+          aws s3 cp "s3://$R2_BUCKET/$R2_PREFIX/rodadas.jsonl" dados/saida/rodadas.jsonl \
+            --endpoint-url "$R2_ENDPOINT" --no-progress || true
+
+      - name: Executar ciclo completo de coleta e consolidação
+        env:
+          YOUTUBE_API_KEY: ${{ secrets.YOUTUBE_API_KEY }}
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          GEMINI_MODEL: ${{ vars.GEMINI_MODEL || 'gemini-3.5-flash-lite' }}
+          GEMINI_MAX_CHAMADAS_DIA: ${{ vars.GEMINI_MAX_CHAMADAS_DIA || '120' }}
+          APIFY_TOKEN: ${{ secrets.APIFY_TOKEN }}
+          TIKTOK_INTERVALO_H: ${{ vars.TIKTOK_INTERVALO_H || '168' }}
+          TIKTOK_POR_HASHTAG: ${{ vars.TIKTOK_POR_HASHTAG || '10' }}
+        run: |
+          EXTRA_ARGS=""
+          if [ "${{ inputs.forcar_tiktok }}" = "true" ]; then
+            EXTRA_ARGS="--forcar-tiktok"
+          fi
+          python -m motor.rodar_ciclo $EXTRA_ARGS
+
+      - name: Publicar saídas e retratos no Cloudflare R2
+        if: vars.R2_BUCKET != ''
+        env:
+          AWS_ACCESS_KEY_ID: ${{ secrets.R2_ACCESS_KEY_ID }}
+          AWS_SECRET_ACCESS_KEY: ${{ secrets.R2_SECRET_ACCESS_KEY }}
+          AWS_DEFAULT_REGION: auto
+          AWS_REQUEST_CHECKSUM_CALCULATION: when_required
+          AWS_RESPONSE_CHECKSUM_VALIDATION: when_required
+          R2_ENDPOINT: https://${{ vars.R2_ACCOUNT_ID }}.r2.cloudflarestorage.com
+          R2_BUCKET: ${{ vars.R2_BUCKET }}
+          R2_PREFIX: ${{ vars.R2_PREFIX || 'polbr' }}
+        run: |
+          DESTINO="$R2_PREFIX"
+          if [ "${{ github.ref_name }}" != "main" ]; then
+            DESTINO="${R2_PREFIX}-preview"
+          fi
+          for arq in quadro.json redes.json mercado.json saude.json rodadas.jsonl; do
+            if [ -f "dados/saida/$arq" ]; then
+              aws s3 cp "dados/saida/$arq" "s3://$R2_BUCKET/$DESTINO/$arq" \
+                --endpoint-url "$R2_ENDPOINT" --no-progress
+            fi
+          done
+          if [ "${{ github.ref_name }}" = "main" ] && [ -d "dados/arquivo" ]; then
+            aws s3 cp dados/arquivo/ "s3://$R2_BUCKET/$R2_PREFIX/arquivo/" \
+              --recursive --endpoint-url "$R2_ENDPOINT" --no-progress
+          fi
+
+      - name: Salvar artefato de segurança da rodada (30 dias)
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: saida-polbr-${{ github.run_id }}
+          path: |
+            dados/saida/*.json
+            dados/arquivo/
+          retention-days: 30
+          if-no-files-found: warn

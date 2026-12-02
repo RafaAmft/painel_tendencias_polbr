@@ -1,0 +1,241 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Painel Tendências · PolBR — Redes (72h)</title>
+  <link rel="stylesheet" href="/assets/estilo.css">
+  <style>
+    .filtros-grade {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .barra-controles {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      align-items: center;
+    }
+    .barra-controles input[type="search"] {
+      flex: 1 1 240px;
+    }
+    .lista-feed {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .item-feed {
+      background: var(--superficie);
+      border: 1px solid var(--borda);
+      border-radius: var(--raio);
+      padding: 14px 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      transition: border-color 0.14s;
+    }
+    .item-feed:hover {
+      border-color: var(--primaria);
+    }
+    .item-feed-topo {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+    .item-feed-titulo {
+      font-size: 14.5px;
+      font-weight: 600;
+      line-height: 1.4;
+    }
+  </style>
+</head>
+<body>
+  <header class="topo-global" id="topo-global"></header>
+
+  <main class="conteiner">
+    <section class="painel-card">
+      <div class="cabecalho-secao">
+        <div>
+          <h2>Linha do Tempo Unificada das Redes (72h)</h2>
+          <p>Publicações recentes classificadas de YouTube, Kwai, TikTok, Bluesky e Telegram.</p>
+        </div>
+        <span class="mono" id="contador-filtrado" style="color:var(--suave);font-size:12.5px"></span>
+      </div>
+
+      <div class="filtros-grade">
+        <div class="grupo-botoes" id="chips-rede"></div>
+        <div class="grupo-botoes" id="chips-campo"></div>
+        <div class="barra-controles">
+          <select id="sel-pauta">
+            <option value="">Todas as pautas</option>
+          </select>
+          <select id="sel-tipo">
+            <option value="debate">Só debate público</option>
+            <option value="todos">Todos (inclui serviço e fora)</option>
+          </select>
+          <select id="sel-ordem">
+            <option value="recentes">Mais recentes</option>
+            <option value="tracao">Maior tração (views/hora)</option>
+          </select>
+          <input type="search" id="busca-feed" placeholder="Buscar por termo, ator ou canal…">
+        </div>
+      </div>
+    </section>
+
+    <div id="lista-feed" class="aviso-estado">Carregando feed unificado…</div>
+  </main>
+
+  <script type="module">
+    import {
+      CAMPOS,
+      MAPA_CAMPO_COR,
+      MAPA_CAMPO_NOME,
+      atualizarStatusGlobal,
+      buscarDadosApi,
+      esc,
+      formatarDataRelativa,
+      montarCabecalhoGlobal,
+    } from "/assets/comum.js";
+
+    montarCabecalhoGlobal("redes");
+
+    const REDES = ["Todas", "YouTube", "Kwai", "TikTok", "Bluesky", "Telegram"];
+    let dados = null;
+    let redeSel = "Todas";
+    let campoSel = "todos";
+    let pautaSel = "";
+    let tipoSel = "debate";
+    let ordemSel = "recentes";
+    let termoBusca = "";
+
+    function renderizarControles() {
+      const porRede = (dados && dados.por_rede) || {};
+      document.getElementById("chips-rede").innerHTML = REDES.map((r) => {
+        const qtd = r === "Todas" ? (dados?.itens?.length || 0) : (porRede[r] || 0);
+        return `<button type="button" class="botao-chip" data-ativo="${redeSel === r}" data-rede="${r}">${esc(r)} (${qtd})</button>`;
+      }).join("");
+
+      document.getElementById("chips-campo").innerHTML = [
+        `<button type="button" class="botao-chip" data-ativo="${campoSel === 'todos'}" data-campo="todos">Todos os campos</button>`,
+        ...CAMPOS.map(
+          (c) =>
+            `<button type="button" class="botao-chip" data-ativo="${campoSel === c.id}" data-campo="${c.id}">
+              <i class="ponto-campo" style="background:${c.cor};margin-right:4px"></i>${esc(c.nome)}
+            </button>`
+        ),
+      ].join("");
+
+      document.querySelectorAll("[data-rede]").forEach((b) =>
+        b.addEventListener("click", () => {
+          redeSel = b.dataset.rede;
+          renderizarControles();
+          renderizarLista();
+        })
+      );
+      document.querySelectorAll("[data-campo]").forEach((b) =>
+        b.addEventListener("click", () => {
+          campoSel = b.dataset.campo;
+          renderizarControles();
+          renderizarLista();
+        })
+      );
+    }
+
+    function renderizarLista() {
+      if (!dados) return;
+      const q = termoBusca.trim().toLowerCase();
+      let lista = (dados.itens || []).filter((it) => {
+        if (redeSel !== "Todas" && it.rede !== redeSel) return false;
+        if (campoSel !== "todos" && it.campo !== campoSel) return false;
+        if (tipoSel === "debate" && it.tipo !== "debate") return false;
+        if (pautaSel && !(it.pautas || []).includes(pautaSel)) return false;
+        if (q) {
+          const alvo = `${it.titulo} ${it.canal} ${it.conta} ${(it.atores || []).join(" ")}`.toLowerCase();
+          if (!alvo.includes(q)) return false;
+        }
+        return true;
+      });
+
+      if (ordemSel === "tracao") {
+        lista = [...lista].sort((a, b) => (b.vph || 0) - (a.vph || 0));
+      } else {
+        lista = [...lista].sort((a, b) => String(b.publicado_em).localeCompare(String(a.publicado_em)));
+      }
+
+      document.getElementById("contador-filtrado").textContent = `${lista.length} publicações exibidas`;
+      const conteiner = document.getElementById("lista-feed");
+
+      if (!lista.length) {
+        conteiner.className = "aviso-estado";
+        conteiner.textContent = "Nenhuma publicação corresponde aos filtros atuais.";
+        return;
+      }
+
+      conteiner.className = "lista-feed";
+      conteiner.innerHTML = lista.slice(0, 220).map((it) => {
+        const corC = MAPA_CAMPO_COR[it.campo] || "var(--c-veiculos)";
+        const nomeC = MAPA_CAMPO_NOME[it.campo] || it.campo;
+        const tagsPauta = (it.pautas_nomes || []).map((p) => `<span class="tag">${esc(p)}</span>`).join("");
+        const tagsAtor = (it.atores || []).slice(0, 4).map((a) => `<span class="tag">@ ${esc(a)}</span>`).join("");
+        return `
+          <article class="item-feed">
+            <div class="item-feed-topo">
+              <div style="display:flex;gap:6px;align-items:center;flex-wrap:wrap">
+                <span class="tag"><strong>${esc(it.rede)}</strong></span>
+                <span class="tag"><i class="ponto-campo" style="background:${corC}"></i>${esc(nomeC)}</span>
+                <strong style="font-size:13px">${esc(it.canal)}</strong>
+                <span class="mono" style="font-size:11.5px;color:var(--suave)">@${esc(it.conta)}</span>
+              </div>
+              <div class="mono" style="font-size:12px;color:var(--suave)">
+                ${it.metrica ? `<span style="color:var(--primaria);margin-right:8px">${esc(it.metrica)}</span>` : ""}
+                ${esc(formatarDataRelativa(it.publicado_em))}
+              </div>
+            </div>
+            <a class="item-feed-titulo" href="${esc(it.url)}" target="_blank" rel="noopener">${esc(it.titulo)}</a>
+            ${(tagsPauta || tagsAtor) ? `<div style="display:flex;gap:6px;flex-wrap:wrap">${tagsPauta}${tagsAtor}</div>` : ""}
+          </article>
+        `;
+      }).join("");
+    }
+
+    document.getElementById("sel-pauta").addEventListener("change", (e) => {
+      pautaSel = e.target.value;
+      renderizarLista();
+    });
+    document.getElementById("sel-tipo").addEventListener("change", (e) => {
+      tipoSel = e.target.value;
+      renderizarLista();
+    });
+    document.getElementById("sel-ordem").addEventListener("change", (e) => {
+      ordemSel = e.target.value;
+      renderizarLista();
+    });
+    document.getElementById("busca-feed").addEventListener("input", (e) => {
+      termoBusca = e.target.value;
+      renderizarLista();
+    });
+
+    (async () => {
+      try {
+        dados = await buscarDadosApi("/api/redes");
+        atualizarStatusGlobal(dados.gerado_em, `${dados.total_itens || 0} posts consolidados nas últimas 72h`);
+        const selP = document.getElementById("sel-pauta");
+        (dados.pautas_oficiais || []).forEach((p) => {
+          const opt = document.createElement("option");
+          opt.value = p.id;
+          opt.textContent = p.nome;
+          selP.appendChild(opt);
+        });
+        renderizarControles();
+        renderizarLista();
+      } catch (erro) {
+        document.getElementById("lista-feed").textContent = `Não foi possível carregar /api/redes: ${erro.message}`;
+      }
+    })();
+  </script>
+</body>
+</html>

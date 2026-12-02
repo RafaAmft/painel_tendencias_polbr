@@ -1,0 +1,2154 @@
+[
+  {
+    "handle": "FabioTeruel",
+    "channel_id": "UC0sbKm54x3c7Uc38aKi1cVQ",
+    "nome": "Fábio Teruel",
+    "grupo": "centro",
+    "campo": "centro",
+    "nicho": "politica"
+  },
+  {
+    "handle": "FlowPodcast",
+    "channel_id": "UC4ncvgh5hFr5O83MH7-jRJg",
+    "nome": "Flow Podcast (Igor 3K)",
+    "grupo": "centro",
+    "campo": "centro",
+    "nicho": "comentario"
+  },
+  {
+    "handle": "InteligenciaLtda",
+    "channel_id": "UCWZoPPW7u2I4gZfhJBZ6NqQ",
+    "nome": "Inteligência Ltda. (Rogério Vilela)",
+    "grupo": "centro",
+    "campo": "centro",
+    "nicho": "comentario"
+  },
+  {
+    "handle": "CiroGomesOficial",
+    "channel_id": "UCHFO37KCJlMNUXNK21MV8SQ",
+    "nome": "Ciro Gomes",
+    "grupo": "centro",
+    "campo": "centro",
+    "nicho": "politica"
+  },
+  {
+    "handle": "SimoneTebet",
+    "channel_id": "UCIUrDYfCO0lMmuseV-wbRZQ",
+    "nome": "Simone Tebet",
+    "grupo": "centro",
+    "campo": "centro",
+    "nicho": "politica"
+  },
+  {
+    "handle": "raquellyraoficial",
+    "channel_id": "UCjI6CBjD1NlfJqmFGYZplaA",
+    "nome": "Raquel Lyra",
+    "grupo": "centro",
+    "campo": "centro",
+    "nicho": "politica"
+  },
+  {
+    "handle": "DeputadoOtonidePaula",
+    "channel_id": "UCvjIiU2KcxEb4-Oi0AvCC_Q",
+    "nome": "Otoni de Paula",
+    "grupo": "centro",
+    "campo": "centro",
+    "nicho": "politica"
+  },
+  {
+    "handle": "AlessandroVieiraSE",
+    "channel_id": "UClhbcM-bgg7eISynLek0pyw",
+    "nome": "Alessandro Vieira",
+    "grupo": "centro",
+    "campo": "centro",
+    "nicho": "politica"
+  },
+  {
+    "handle": "EduardoPaesRio",
+    "channel_id": "UCsmNdkqYNg9dK2tQWxPS6IQ",
+    "nome": "Eduardo Paes",
+    "grupo": "centro",
+    "campo": "centro",
+    "nicho": "politica"
+  },
+  {
+    "handle": "renancalheirosoficial",
+    "channel_id": "UCQxpNk_UlG9Jr5KzVX29QPg",
+    "nome": "Renan Calheiros",
+    "grupo": "centro",
+    "campo": "centro",
+    "nicho": "politica"
+  },
+  {
+    "handle": "AecionevesBr",
+    "channel_id": "UCwZccUMgfqNQPptxr5EGhlw",
+    "nome": "Aécio Neves",
+    "grupo": "centro",
+    "campo": "centro",
+    "nicho": "politica"
+  },
+  {
+    "handle": "HugoDeputadoFederal",
+    "channel_id": "UCSZxRg8oRb4KXW2U2cu1N_A",
+    "nome": "Hugo Motta",
+    "grupo": "centro",
+    "campo": "centro",
+    "nicho": "politica"
+  },
+  {
+    "handle": "ottoalencaroficial",
+    "channel_id": "UCdhIpPs8JgU1BTQ-8nKNp9g",
+    "nome": "Otto Alencar",
+    "grupo": "centro",
+    "campo": "centro",
+    "nicho": "politica"
+  },
+  {
+    "handle": "panicojovempan",
+    "channel_id": "UC9U4nIDyIzzelXrjNQXNvxA",
+    "nome": "Pânico (Jovem Pan / Emílio Surita)",
+    "grupo": "centro-direita",
+    "campo": "direita",
+    "nicho": "comentario"
+  },
+  {
+    "handle": "kimkataguiri",
+    "channel_id": "UCpHQyEuBXwYBvXC1_NResCg",
+    "nome": "Kim Kataguiri",
+    "grupo": "centro-direita",
+    "campo": "direita",
+    "nicho": "politica"
+  },
+  {
+    "handle": "HernandesDiasLopesOficial",
+    "channel_id": "UCT8yKUrnFmq5COl15dasxog",
+    "nome": "Pastor Hernandes Dias Lopes",
+    "grupo": "centro-direita",
+    "campo": "direita",
+    "nicho": "religiao"
+  },
+  {
+    "handle": "LedaNagle",
+    "channel_id": "UCUXGIw5M23vYLL4hyfMw4Pw",
+    "nome": "Leda Nagle",
+    "grupo": "centro-direita",
+    "campo": "direita",
+    "nicho": "comentario"
+  },
+  {
+    "handle": "OAntagonista",
+    "channel_id": "UCLmvyoJW1wJlKY-l1KguCSw",
+    "nome": "O Antagonista / Crusoé",
+    "grupo": "centro-direita",
+    "campo": "direita",
+    "nicho": "jornalismo"
+  },
+  {
+    "handle": "prlucinho",
+    "channel_id": "UCLTm_zVTXi5WINfIrEwETdg",
+    "nome": "Pastor Lucinho Barreto",
+    "grupo": "centro-direita",
+    "campo": "direita",
+    "nicho": "religiao"
+  },
+  {
+    "handle": "danilogentili",
+    "channel_id": "UCMN82si2EdJ_eROdcJfSmtw",
+    "nome": "Danilo Gentili",
+    "grupo": "centro-direita",
+    "campo": "direita",
+    "nicho": "comentario"
+  },
+  {
+    "handle": "FernandoUlrichCanal",
+    "channel_id": "UCLJkh3QjHsLtK0LZFd28oGg",
+    "nome": "Fernando Ulrich",
+    "grupo": "centro-direita",
+    "campo": "direita",
+    "nicho": "economia"
+  },
+  {
+    "handle": "ClaudioDantasOficial",
+    "channel_id": "UCFKKzThiteu1WkrJIlVQEWg",
+    "nome": "Cláudio Dantas",
+    "grupo": "centro-direita",
+    "campo": "direita",
+    "nicho": "jornalismo"
+  },
+  {
+    "handle": "DelegadoMatheusLaiola",
+    "channel_id": "UClri7OCZ87w5LsLHjC0-GwQ",
+    "nome": "Matheus Laiola",
+    "grupo": "centro-direita",
+    "campo": "direita",
+    "nicho": "politica"
+  },
+  {
+    "handle": "sf_moro",
+    "channel_id": "UCPMRUL8kaUvMvc3Xp4YkaRw",
+    "nome": "Sergio Moro",
+    "grupo": "centro-direita",
+    "campo": "direita",
+    "nicho": "politica"
+  },
+  {
+    "handle": "CiroNogueiraOficial",
+    "channel_id": "UC4RBztzOBJuY9A0Gt9ENuaA",
+    "nome": "Ciro Nogueira",
+    "grupo": "centro-direita",
+    "campo": "direita",
+    "nicho": "politica"
+  },
+  {
+    "handle": "EduardoLeiteOficial",
+    "channel_id": "UCP6v3BNGKW7DRuf35BK0A6g",
+    "nome": "Eduardo Leite",
+    "grupo": "centro-direita",
+    "campo": "direita",
+    "nicho": "politica"
+  },
+  {
+    "handle": "RatinhoJunioroficial",
+    "channel_id": "UCBtRLxj0AYdFAt6SvTfDnWw",
+    "nome": "Ratinho Júnior",
+    "grupo": "centro-direita",
+    "campo": "direita",
+    "nicho": "politica"
+  },
+  {
+    "handle": "TerezaCristinaMS",
+    "channel_id": "UCGfbUIDcmZvLScGW_32WEKA",
+    "nome": "Tereza Cristina",
+    "grupo": "centro-direita",
+    "campo": "direita",
+    "nicho": "politica"
+  },
+  {
+    "handle": "republicacoisadenerd",
+    "channel_id": "UChmOR1T5ZNnbRUba3lHRTOg",
+    "nome": "Leon e Nilce",
+    "grupo": "centro-esquerda",
+    "campo": "esquerda",
+    "nicho": "comentario"
+  },
+  {
+    "handle": "AtilaIamarino",
+    "channel_id": "UCSTlOTcyUmzvhQi6F8lFi5w",
+    "nome": "Atila Iamarino",
+    "grupo": "centro-esquerda",
+    "campo": "esquerda",
+    "nicho": "comentario"
+  },
+  {
+    "handle": "Pirulla25",
+    "channel_id": "UCdGpd0gNn38UKwoncZd9rmA",
+    "nome": "Pirula",
+    "grupo": "centro-esquerda",
+    "campo": "esquerda",
+    "nicho": "comentario"
+  },
+  {
+    "handle": "josekoborioficial",
+    "channel_id": "UCOKSOW5uJHdW7Edz37mvAFw",
+    "nome": "Professor José Kobori",
+    "grupo": "centro-esquerda",
+    "campo": "esquerda",
+    "nicho": "economia"
+  },
+  {
+    "handle": "henrybugalho",
+    "channel_id": "UCC6f63SXY0CDpsPGDBtTWVg",
+    "nome": "Henry Bugalho",
+    "grupo": "centro-esquerda",
+    "campo": "esquerda",
+    "nicho": "comentario"
+  },
+  {
+    "handle": "blablalogia",
+    "channel_id": "UC3Ooj_iDWELBumIEDejyNHQ",
+    "nome": "Blablalogia",
+    "grupo": "centro-esquerda",
+    "campo": "esquerda",
+    "nicho": "comentario"
+  },
+  {
+    "handle": "ostreselementos",
+    "channel_id": "UCNV2eEr4N2DNWv2TC3_EClA",
+    "nome": "Os Três Elementos",
+    "grupo": "centro-esquerda",
+    "campo": "esquerda",
+    "nicho": "comentario"
+  },
+  {
+    "handle": "TabataAmaralSP",
+    "channel_id": "UCWcx5M5negY_kqSawo2bjZQ",
+    "nome": "Tabata Amaral",
+    "grupo": "centro-esquerda",
+    "campo": "esquerda",
+    "nicho": "politica"
+  },
+  {
+    "handle": "JoãoCampos",
+    "channel_id": "UC9HASccSPKSszpGi8kc55EQ",
+    "nome": "João Campos",
+    "grupo": "centro-esquerda",
+    "campo": "esquerda",
+    "nicho": "politica"
+  },
+  {
+    "handle": "msilvaonline",
+    "channel_id": "UC9uefWa6TXIPDRWGZYMcTuA",
+    "nome": "Marina Silva",
+    "grupo": "centro-esquerda",
+    "campo": "esquerda",
+    "nicho": "politica"
+  },
+  {
+    "handle": "jovempannews",
+    "channel_id": "UCP391YRAjSOdM_bwievgaZA",
+    "nome": "Jovem Pan News",
+    "grupo": "direita",
+    "campo": "direita",
+    "nicho": "jornalismo"
+  },
+  {
+    "handle": "jbolsonaro",
+    "channel_id": "UC8hGUtfEgvvnp6IaHSAg1OQ",
+    "nome": "Jair Bolsonaro",
+    "grupo": "direita",
+    "campo": "direita",
+    "nicho": "politica"
+  },
+  {
+    "handle": "ospingosnosis",
+    "channel_id": "UCzjtGnD7qqeaHW3nvDVrjQA",
+    "nome": "Os Pingos nos Is",
+    "grupo": "direita",
+    "campo": "direita",
+    "nicho": "jornalismo"
+  },
+  {
+    "handle": "brasilparalelo",
+    "channel_id": "UCKDjjeeBmdaiicey2nImISw",
+    "nome": "Brasil Paralelo",
+    "grupo": "direita",
+    "campo": "direita",
+    "nicho": "comentario"
+  },
+  {
+    "handle": "pablomarcall",
+    "channel_id": "UCbroBIg8zvIH8-F4631wJhA",
+    "nome": "Pablo Marçal",
+    "grupo": "direita",
+    "campo": "direita",
+    "nicho": "politica"
+  },
+  {
+    "handle": "RevistaOeste",
+    "channel_id": "UCBQAI1ZhurW3nbtJR-gBBZg",
+    "nome": "Revista Oeste",
+    "grupo": "direita",
+    "campo": "direita",
+    "nicho": "jornalismo"
+  },
+  {
+    "handle": "nandomouraoficial",
+    "channel_id": "UCOOCeqi5txwviDZ4M5W9QSg",
+    "nome": "Nando Moura",
+    "grupo": "direita",
+    "campo": "direita",
+    "nicho": "comentario"
+  },
+  {
+    "handle": "AlexandreGarciaOficial",
+    "channel_id": "UCitie-To0pWGe5Qyk9SjWRA",
+    "nome": "Alexandre Garcia",
+    "grupo": "direita",
+    "campo": "direita",
+    "nicho": "jornalismo"
+  },
+  {
+    "handle": "NikolasFerreiraO",
+    "channel_id": "UCxI9vN6UbxmBt8VIvUKtJaA",
+    "nome": "Nikolas Ferreira",
+    "grupo": "direita",
+    "campo": "direita",
+    "nicho": "politica"
+  },
+  {
+    "handle": "Mamaefalei",
+    "channel_id": "UCkSjy-IOEq-eMtarZl2uH1Q",
+    "nome": "Arthur do Val (Mamãe Falei)",
+    "grupo": "direita",
+    "campo": "direita",
+    "nicho": "politica"
+  },
+  {
+    "handle": "GustavoGayer",
+    "channel_id": "UCbmVlqWD6lqn1Ur1Zv25IIg",
+    "nome": "Gustavo Gayer",
+    "grupo": "direita",
+    "campo": "direita",
+    "nicho": "politica"
+  },
+  {
+    "handle": "Teatualizei",
+    "channel_id": "UCXRIQok8uzYtg1TPwSqikVg",
+    "nome": "Te Atualizei (Bárbara)",
+    "grupo": "direita",
+    "campo": "direita",
+    "nicho": "comentario"
+  },
+  {
+    "handle": "gazetadopovo",
+    "channel_id": "UCWdGgeyOnCOGnvhNdbVl1dQ",
+    "nome": "Gazeta do Povo",
+    "grupo": "direita",
+    "campo": "direita",
+    "nicho": "jornalismo"
+  },
+  {
+    "handle": "padrepauloricardo",
+    "channel_id": "UCP6L9TPS3pHccVRiDB_cvqQ",
+    "nome": "Padre Paulo Ricardo",
+    "grupo": "direita",
+    "campo": "direita",
+    "nicho": "religiao"
+  },
+  {
+    "handle": "SilasMalafaiaOficial",
+    "channel_id": "UCEoslUVXeGLIFtyp9ZfnGug",
+    "nome": "Silas Malafaia",
+    "grupo": "direita",
+    "campo": "direita",
+    "nicho": "religiao"
+  },
+  {
+    "handle": "EDUARDOBOLSONAROSP",
+    "channel_id": "UCkR6xPOHhpjq3wnFchVI4sg",
+    "nome": "Eduardo Bolsonaro",
+    "grupo": "direita",
+    "campo": "direita",
+    "nicho": "politica"
+  },
+  {
+    "handle": "CaioCoppolla",
+    "channel_id": "UCqkoOgSof-lNcv8OzRPQj6w",
+    "nome": "Caio Coppolla",
+    "grupo": "direita",
+    "campo": "direita",
+    "nicho": "comentario"
+  },
+  {
+    "handle": "DeltanDallagnolOficial",
+    "channel_id": "UC84asuWqcrFqEtWqSCtS85Q",
+    "nome": "Deltan Dallagnol",
+    "grupo": "direita",
+    "campo": "direita",
+    "nicho": "politica"
+  },
+  {
+    "handle": "flaviobolsonaro",
+    "channel_id": "UCl2HptoHv6PjZMQAwTdA--Q",
+    "nome": "Flávio Bolsonaro",
+    "grupo": "direita",
+    "campo": "direita",
+    "nicho": "politica"
+  },
+  {
+    "handle": "lacombe-0",
+    "channel_id": "UCASgTJ8pQjqI0dyeC3pIz2g",
+    "nome": "Luís Ernesto Lacombe",
+    "grupo": "direita",
+    "campo": "direita",
+    "nicho": "jornalismo"
+  },
+  {
+    "handle": "sargentofahuroficial",
+    "channel_id": "UCGtU73VeRj9hY1P3PtVUERw",
+    "nome": "Sargento Fahur",
+    "grupo": "direita",
+    "campo": "direita",
+    "nicho": "depois-seguranca"
+  },
+  {
+    "handle": "mblivre",
+    "channel_id": "UC8QAdpiEWAOg3AOCCFDCOYw",
+    "nome": "MBL",
+    "grupo": "direita",
+    "campo": "direita",
+    "nicho": "comentario"
+  },
+  {
+    "handle": "delegadopalumbo",
+    "channel_id": "UCsreODHfDcG5W4EAZZJBY0w",
+    "nome": "Delegado Palumbo",
+    "grupo": "direita",
+    "campo": "direita",
+    "nicho": "depois-seguranca"
+  },
+  {
+    "handle": "lucaspavanato",
+    "channel_id": "UC72UjVo3m_pH5kfG4fkAToA",
+    "nome": "Lucas Pavanato",
+    "grupo": "direita",
+    "campo": "direita",
+    "nicho": "politica"
+  },
+  {
+    "handle": "BernardoKuster",
+    "channel_id": "UCVLMRyUik9KrSdFdfRUiFgg",
+    "nome": "Bernardo Küster",
+    "grupo": "direita",
+    "campo": "direita",
+    "nicho": "comentario"
+  },
+  {
+    "handle": "RodrigoConstantino1976",
+    "channel_id": "UCsQZuqvj2yp6DK39TooDd6Q",
+    "nome": "Rodrigo Constantino",
+    "grupo": "direita",
+    "campo": "direita",
+    "nicho": "comentario"
+  },
+  {
+    "handle": "AndreValadao",
+    "channel_id": "UCNNy0H6nBf9MNu889VvsCUw",
+    "nome": "André Valadão",
+    "grupo": "direita",
+    "campo": "direita",
+    "nicho": "religiao"
+  },
+  {
+    "handle": "CarlaZambelli",
+    "channel_id": "UCX9VzlP1DyeasSivEr9Eddw",
+    "nome": "Carla Zambelli",
+    "grupo": "direita",
+    "campo": "direita",
+    "nicho": "politica"
+  },
+  {
+    "handle": "PauloFigueiredoShow",
+    "channel_id": "UCgwcuts-Mx4nOKb1d1vY39w",
+    "nome": "Paulo Figueiredo",
+    "grupo": "direita",
+    "campo": "direita",
+    "nicho": "comentario"
+  },
+  {
+    "handle": "JornalDaCidadeO",
+    "channel_id": "UC1m0j4cs9NupQPoPebme0Ww",
+    "nome": "Jornal da Cidade Online",
+    "grupo": "direita",
+    "campo": "direita",
+    "nicho": "jornalismo"
+  },
+  {
+    "handle": "kimpaim",
+    "channel_id": "UCuiukp_wROL9PdZKm1hxSfA",
+    "nome": "Kim Paim",
+    "grupo": "direita",
+    "campo": "direita",
+    "nicho": "comentario"
+  },
+  {
+    "handle": "ideiasradicais",
+    "channel_id": "UC-NwgkrLPYmzM-xoLr2GX-Q",
+    "nome": "Ideias Radicais (Raphaël Lima)",
+    "grupo": "direita",
+    "campo": "direita",
+    "nicho": "comentario"
+  },
+  {
+    "handle": "MagnoMaltaBrasil",
+    "channel_id": "UCv6Y4_UG6x8kEZaYuuyBJ5Q",
+    "nome": "Magno Malta",
+    "grupo": "direita",
+    "campo": "direita",
+    "nicho": "politica"
+  },
+  {
+    "handle": "andrefernandesoficial",
+    "channel_id": "UCIOD_BwoqeABlWJJn9SOJVg",
+    "nome": "André Fernandes",
+    "grupo": "direita",
+    "campo": "direita",
+    "nicho": "politica"
+  },
+  {
+    "handle": "MarcelvanHattemOficial",
+    "channel_id": "UCAGHY76tgzPiiXpJtM1sVCg",
+    "nome": "Marcel van Hattem",
+    "grupo": "direita",
+    "campo": "direita",
+    "nicho": "politica"
+  },
+  {
+    "handle": "carlosbolsonarosc",
+    "channel_id": "UCBrntWupyTRnnsRy3dA4VdA",
+    "nome": "Carlos Bolsonaro",
+    "grupo": "direita",
+    "campo": "direita",
+    "nicho": "politica"
+  },
+  {
+    "handle": "GuilhermeFiuzacanal",
+    "channel_id": "UCeSpkYAn6lvVSF0vEGOrAYQ",
+    "nome": "Guilherme Fiuza",
+    "grupo": "direita",
+    "campo": "direita",
+    "nicho": "jornalismo"
+  },
+  {
+    "handle": "prmarcofeliciano",
+    "channel_id": "UCpdI21rGF-U3fMoTMCHotSA",
+    "nome": "Marco Feliciano",
+    "grupo": "direita",
+    "campo": "direita",
+    "nicho": "politica"
+  },
+  {
+    "handle": "anapaula.henkel",
+    "channel_id": "UCWw3TkJCY-BwfHVf7gfXvUw",
+    "nome": "Ana Paula Henkel",
+    "grupo": "direita",
+    "campo": "direita",
+    "nicho": "comentario"
+  },
+  {
+    "handle": "renansantosmbl",
+    "channel_id": "UCMLluq-qSne85Un73ToYI2w",
+    "nome": "Renan Santos",
+    "grupo": "direita",
+    "campo": "direita",
+    "nicho": "politica"
+  },
+  {
+    "handle": "RobertoMottaOficial",
+    "channel_id": "UCkN5W4skWWC8_BFKYqQLtvg",
+    "nome": "Roberto Motta",
+    "grupo": "direita",
+    "campo": "direita",
+    "nicho": "depois-seguranca"
+  },
+  {
+    "handle": "CanalDoRuschel",
+    "channel_id": "UCVAt-Pw_AhAfaaTtZuohTQg",
+    "nome": "Leandro Ruschel",
+    "grupo": "direita",
+    "campo": "direita",
+    "nicho": "comentario"
+  },
+  {
+    "handle": "AbrahamWeintraubb",
+    "channel_id": "UCzNLsQ28aX6rA47M74oeTyw",
+    "nome": "Abraham Weintraub",
+    "grupo": "direita",
+    "campo": "direita",
+    "nicho": "politica"
+  },
+  {
+    "handle": "Biakicis",
+    "channel_id": "UCeCm6AiQfKamRlBHOGPNVOg",
+    "nome": "Bia Kicis",
+    "grupo": "direita",
+    "campo": "direita",
+    "nicho": "politica"
+  },
+  {
+    "handle": "RomeuZemaOficial",
+    "channel_id": "UCBY16QLJLEUEjwzc-V09tKg",
+    "nome": "Romeu Zema",
+    "grupo": "direita",
+    "campo": "direita",
+    "nicho": "politica"
+  },
+  {
+    "handle": "DerriteSP",
+    "channel_id": "UCZHZxgmwC2c5tz3_Jn-gGOw",
+    "nome": "Guilherme Derrite",
+    "grupo": "direita",
+    "campo": "direita",
+    "nicho": "depois-seguranca"
+  },
+  {
+    "handle": "FelipeMouraBrasil",
+    "channel_id": "UC6goPLJfPWENPXAPeiTtJCQ",
+    "nome": "Felipe Moura Brasil",
+    "grupo": "direita",
+    "campo": "direita",
+    "nicho": "jornalismo"
+  },
+  {
+    "handle": "paulokogos",
+    "channel_id": "UCmArkwjUI8VRHudOjEsVCUw",
+    "nome": "Paulo Kogos",
+    "grupo": "direita",
+    "campo": "direita",
+    "nicho": "comentario"
+  },
+  {
+    "handle": "RogerioSMarinho",
+    "channel_id": "UC3h0cMrq_ooDeeauIXQK87g",
+    "nome": "Rogério Marinho",
+    "grupo": "direita",
+    "campo": "direita",
+    "nicho": "politica"
+  },
+  {
+    "handle": "PlenoNews",
+    "channel_id": "UCIsHjHh7FZXDrBliUBY-0Ow",
+    "nome": "Pleno News",
+    "grupo": "direita",
+    "campo": "direita",
+    "nicho": "jornalismo"
+  },
+  {
+    "handle": "SenadorMarcosRogerio",
+    "channel_id": "UCix94V-GA_IV59Yi02QcX3A",
+    "nome": "Marcos Rogério",
+    "grupo": "direita",
+    "campo": "direita",
+    "nicho": "politica"
+  },
+  {
+    "handle": "FernandoHoliday",
+    "channel_id": "UCIAPOCfe0cHSZjsVAxxBjkQ",
+    "nome": "Fernando Holiday",
+    "grupo": "direita",
+    "campo": "direita",
+    "nicho": "politica"
+  },
+  {
+    "handle": "ronaldocaiado55",
+    "channel_id": "UCAz1jGIUrdpGoC8GvRTqrTA",
+    "nome": "Ronaldo Caiado",
+    "grupo": "direita",
+    "campo": "direita",
+    "nicho": "politica"
+  },
+  {
+    "handle": "CarlosJordy",
+    "channel_id": "UCkWU59eSRp41W6bCdyJlRdg",
+    "nome": "Carlos Jordy",
+    "grupo": "direita",
+    "campo": "direita",
+    "nicho": "politica"
+  },
+  {
+    "handle": "JuliaZanattaSC",
+    "channel_id": "UC-xMxlTPP-xGmOry0wx2sxw",
+    "nome": "Júlia Zanatta",
+    "grupo": "direita",
+    "campo": "direita",
+    "nicho": "politica"
+  },
+  {
+    "handle": "eduardogiraoOficial",
+    "channel_id": "UCnCLvcoF4iYagNOFA86ooAg",
+    "nome": "Eduardo Girão",
+    "grupo": "direita",
+    "campo": "direita",
+    "nicho": "politica"
+  },
+  {
+    "handle": "CoronelTelhada",
+    "channel_id": "UCerYURZeL4Lf7rZqbK79kkw",
+    "nome": "Coronel Telhada",
+    "grupo": "direita",
+    "campo": "direita",
+    "nicho": "depois-seguranca"
+  },
+  {
+    "handle": "CarolineDeToni1",
+    "channel_id": "UC19ssAcZKcE2J6WL0C0FewQ",
+    "nome": "Caroline de Toni",
+    "grupo": "direita",
+    "campo": "direita",
+    "nicho": "politica"
+  },
+  {
+    "handle": "MarioFriasOficial",
+    "channel_id": "UC7_F7yXMaamaqJoNq4pHjgA",
+    "nome": "Mario Frias",
+    "grupo": "direita",
+    "campo": "direita",
+    "nicho": "politica"
+  },
+  {
+    "handle": "conexaopolitica",
+    "channel_id": "UCi_dy5AO56Qiv8WI09XBs7A",
+    "nome": "Conexão Política",
+    "grupo": "direita",
+    "campo": "direita",
+    "nicho": "jornalismo"
+  },
+  {
+    "handle": "generalhamiltonmourao8626",
+    "channel_id": "UC_OYQLPE0iA4NezqRDDeQnQ",
+    "nome": "Hamilton Mourão",
+    "grupo": "direita",
+    "campo": "direita",
+    "nicho": "politica"
+  },
+  {
+    "handle": "tarcisiogdf",
+    "channel_id": "UC9KMn-rfwWXb7JXepLWnx-w",
+    "nome": "Tarcísio de Freitas",
+    "grupo": "direita",
+    "campo": "direita",
+    "nicho": "politica"
+  },
+  {
+    "handle": "PadreKelmonBr",
+    "channel_id": "UCA0aqdkBHj5G4eS0raaeZhg",
+    "nome": "Padre Kelmon",
+    "grupo": "direita",
+    "campo": "direita",
+    "nicho": "religiao"
+  },
+  {
+    "handle": "filipebarrosoficial",
+    "channel_id": "UCd4HuoxzURlvyMkdneglc_w",
+    "nome": "Filipe Barros",
+    "grupo": "direita",
+    "campo": "direita",
+    "nicho": "politica"
+  },
+  {
+    "handle": "senadoradamaresalves",
+    "channel_id": "UCUygDoaCJVidyeo9dQFQFnA",
+    "nome": "Damares Alves",
+    "grupo": "direita",
+    "campo": "direita",
+    "nicho": "politica"
+  },
+  {
+    "handle": "Dep.BiboNunes",
+    "channel_id": "UCnSUjGhJTc4Dhjejl4Xvhgg",
+    "nome": "Bibo Nunes",
+    "grupo": "direita",
+    "campo": "direita",
+    "nicho": "politica"
+  },
+  {
+    "handle": "adrillesjorgesp",
+    "channel_id": "UCG0po3TQOI2kcfUJ9O8DgUQ",
+    "nome": "Adrilles Jorge",
+    "grupo": "direita",
+    "campo": "direita",
+    "nicho": "comentario"
+  },
+  {
+    "handle": "SOSTENESCAVALCANTE-M8V",
+    "channel_id": "UCI2j76o7JyLVSmooEcSvLxA",
+    "nome": "Sóstenes Cavalcante",
+    "grupo": "direita",
+    "campo": "direita",
+    "nicho": "politica"
+  },
+  {
+    "handle": "felipeneto",
+    "channel_id": "UCV306eHqgo0LvBf3Mh36AHg",
+    "nome": "Felipe Neto",
+    "grupo": "esquerda",
+    "campo": "esquerda",
+    "nicho": "comentario"
+  },
+  {
+    "handle": "LulaOficial",
+    "channel_id": "UCvO2BExvkAbGMsTGnEnI_Ng",
+    "nome": "Lula",
+    "grupo": "esquerda",
+    "campo": "esquerda",
+    "nicho": "politica"
+  },
+  {
+    "handle": "InstitutoConhecimentoLiberta",
+    "channel_id": "UCaIqJHHo9TJiLINzOFJRl2Q",
+    "nome": "ICL Notícias",
+    "grupo": "esquerda",
+    "campo": "esquerda",
+    "nicho": "jornalismo"
+  },
+  {
+    "handle": "MidiaNINJA-p1k",
+    "channel_id": "UCwefw3viiiaxprsV6jgJvEA",
+    "nome": "Mídia Ninja",
+    "grupo": "esquerda",
+    "campo": "esquerda",
+    "nicho": "comentario"
+  },
+  {
+    "handle": "PlantãoBrasil",
+    "channel_id": "UC3-JLGJpMKwymQoRFJMkgSg",
+    "nome": "Thiago dos Reis (Plantão Brasil)",
+    "grupo": "esquerda",
+    "campo": "esquerda",
+    "nicho": "comentario"
+  },
+  {
+    "handle": "EduardoMoreira",
+    "channel_id": "UC7cIZNwQhE1o8kopShrQHvw",
+    "nome": "Eduardo Moreira",
+    "grupo": "esquerda",
+    "campo": "esquerda",
+    "nicho": "economia"
+  },
+  {
+    "handle": "MeteoroBrasil",
+    "channel_id": "UCk5BcU1rOy6hepflk7_q_Pw",
+    "nome": "Meteoro Brasil",
+    "grupo": "esquerda",
+    "campo": "esquerda",
+    "nicho": "comentario"
+  },
+  {
+    "handle": "brasil247",
+    "channel_id": "UCRuy5PigeeBuecKnwqhM4yg",
+    "nome": "Brasil 247 / TV 247",
+    "grupo": "esquerda",
+    "campo": "esquerda",
+    "nicho": "jornalismo"
+  },
+  {
+    "handle": "Parabólica",
+    "channel_id": "UCeLwY_iqGhtq3AIdAEvT9-g",
+    "nome": "Parabólica",
+    "grupo": "esquerda",
+    "campo": "esquerda",
+    "nicho": "comentario"
+  },
+  {
+    "handle": "redetvt",
+    "channel_id": "UCmQTY7b5w61WlmBbJ5a8XrQ",
+    "nome": "TVT",
+    "grupo": "esquerda",
+    "campo": "esquerda",
+    "nicho": "jornalismo"
+  },
+  {
+    "handle": "TemperoDrag",
+    "channel_id": "UCZdJE8KpuFm6NRafHTEIC-g",
+    "nome": "Rita von Hunty (Tempero Drag)",
+    "grupo": "esquerda",
+    "campo": "esquerda",
+    "nicho": "comentario"
+  },
+  {
+    "handle": "andreagoncalves",
+    "channel_id": "UCCtYx3ohkS4DKDPJWjvQf1A",
+    "nome": "Andréa Gonçalves",
+    "grupo": "esquerda",
+    "campo": "esquerda",
+    "nicho": "comentario"
+  },
+  {
+    "handle": "oipedrodaher",
+    "channel_id": "UCEmDI96PRniiegjkSmrpZaQ",
+    "nome": "Pedro Daher",
+    "grupo": "esquerda",
+    "campo": "esquerda",
+    "nicho": "comentario"
+  },
+  {
+    "handle": "portaldojose",
+    "channel_id": "UCELku_rf-FHbWhLIwsKLGGA",
+    "nome": "Portal do José",
+    "grupo": "esquerda",
+    "campo": "esquerda",
+    "nicho": "comentario"
+  },
+  {
+    "handle": "galasfeios",
+    "channel_id": "UC2bZgihqibFD_vhaYEXQZFg",
+    "nome": "Galãs Feios",
+    "grupo": "esquerda",
+    "campo": "esquerda",
+    "nicho": "comentario"
+  },
+  {
+    "handle": "forumrevista",
+    "channel_id": "UC3sMBA3BdnsKSVI0WB9yVWQ",
+    "nome": "Revista Fórum",
+    "grupo": "esquerda",
+    "campo": "esquerda",
+    "nicho": "jornalismo"
+  },
+  {
+    "handle": "joao_antonio.marques",
+    "channel_id": "UCTQHMyQ-RQHtXhFSzccPzmg",
+    "nome": "Click Política",
+    "grupo": "esquerda",
+    "campo": "esquerda",
+    "nicho": "comentario"
+  },
+  {
+    "handle": "brasildefato",
+    "channel_id": "UCOnuheHbS2DgZiAZFL0-Sbg",
+    "nome": "Brasil de Fato",
+    "grupo": "esquerda",
+    "campo": "esquerda",
+    "nicho": "jornalismo"
+  },
+  {
+    "handle": "SamuelBorelli",
+    "channel_id": "UC3gQ9lIiPQj7frT5CE5QyRA",
+    "nome": "Samuel Borelli",
+    "grupo": "esquerda",
+    "campo": "esquerda",
+    "nicho": "comentario"
+  },
+  {
+    "handle": "JonesManoel",
+    "channel_id": "UC02coXfDPjEmU8uDT2G8Z2A",
+    "nome": "Jones Manoel",
+    "grupo": "esquerda",
+    "campo": "esquerda",
+    "nicho": "comentario"
+  },
+  {
+    "handle": "CartaCapital",
+    "channel_id": "UCDGz2exMIsPQ4k9VrsuhKTA",
+    "nome": "CartaCapital",
+    "grupo": "esquerda",
+    "campo": "esquerda",
+    "nicho": "jornalismo"
+  },
+  {
+    "handle": "estudiofluxo",
+    "channel_id": "UC8tHT_yp3bpp87o8ckAr2VQ",
+    "nome": "Calma Urgente",
+    "grupo": "esquerda",
+    "campo": "esquerda",
+    "nicho": "jornalismo"
+  },
+  {
+    "handle": "IanNevesOficial",
+    "channel_id": "UCAMExYqcweM7PUebKfmLdFA",
+    "nome": "Ian Neves",
+    "grupo": "esquerda",
+    "campo": "esquerda",
+    "nicho": "comentario"
+  },
+  {
+    "handle": "omundi",
+    "channel_id": "UCOjUlJ4EpPxuhtT0zEVw25A",
+    "nome": "Opera Mundi",
+    "grupo": "esquerda",
+    "campo": "esquerda",
+    "nicho": "jornalismo"
+  },
+  {
+    "handle": "DCMTVlive",
+    "channel_id": "UCutrj9cR0cNi2PfiTMGAWrA",
+    "nome": "Diário do Centro do Mundo (DCM)",
+    "grupo": "esquerda",
+    "campo": "esquerda",
+    "nicho": "jornalismo"
+  },
+  {
+    "handle": "TheInterceptBrasil",
+    "channel_id": "UCNqzAD9EiECreuH6LA8IYeA",
+    "nome": "The Intercept Brasil",
+    "grupo": "esquerda",
+    "campo": "esquerda",
+    "nicho": "jornalismo"
+  },
+  {
+    "handle": "Normose_",
+    "channel_id": "UCqBY-VQ2BxHOWnVpuC7swrw",
+    "nome": "Normose (Kenji)",
+    "grupo": "esquerda",
+    "campo": "esquerda",
+    "nicho": "comentario"
+  },
+  {
+    "handle": "GuilhermeBoulosoficial",
+    "channel_id": "UCFwzvNKpQWKMbiOHJ26IEnQ",
+    "nome": "Guilherme Boulos",
+    "grupo": "esquerda",
+    "campo": "esquerda",
+    "nicho": "politica"
+  },
+  {
+    "handle": "ChavosoDaUSP",
+    "channel_id": "UCKWus46Vy8gwf1rRLu4II0w",
+    "nome": "Chavoso da USP",
+    "grupo": "esquerda",
+    "campo": "esquerda",
+    "nicho": "comentario"
+  },
+  {
+    "handle": "arvro",
+    "channel_id": "UCXWilBOsa-Dm9BJYAJ3TzoQ",
+    "nome": "Arvro",
+    "grupo": "esquerda",
+    "campo": "esquerda",
+    "nicho": "comentario"
+  },
+  {
+    "handle": "luideverso",
+    "channel_id": "UCETjsiWHrAHyADOih7ACwHw",
+    "nome": "Luide",
+    "grupo": "esquerda",
+    "campo": "esquerda",
+    "nicho": "comentario"
+  },
+  {
+    "handle": "TeseOnze",
+    "channel_id": "UC0fGGprihDIlQ3ykWvcb9hg",
+    "nome": "Sabrina Fernandes (Tese Onze)",
+    "grupo": "esquerda",
+    "campo": "esquerda",
+    "nicho": "comentario"
+  },
+  {
+    "handle": "gustavogaiofato",
+    "channel_id": "UCqbz_4hrf2D58UFBOleuFnQ",
+    "nome": "Gustavo Gaiofato",
+    "grupo": "esquerda",
+    "campo": "esquerda",
+    "nicho": "comentario"
+  },
+  {
+    "handle": "DESCEALETRASHOW",
+    "channel_id": "UCCD93px0UneWNFg_HxV4naQ",
+    "nome": "Desce a Letra (Cauê Moura)",
+    "grupo": "esquerda",
+    "campo": "esquerda",
+    "nicho": "comentario"
+  },
+  {
+    "handle": "reinaldoazevedo",
+    "channel_id": "UCe7pERoN0opA4dB-VbwjUiA",
+    "nome": "Reinaldo Azevedo",
+    "grupo": "esquerda",
+    "campo": "esquerda",
+    "nicho": "jornalismo"
+  },
+  {
+    "handle": "oalgoritmodaimagem",
+    "channel_id": "UC2D8M-1psiJWfxj-aTe8pQA",
+    "nome": "O Algoritmo da Imagem",
+    "grupo": "esquerda",
+    "campo": "esquerda",
+    "nicho": "comentario"
+  },
+  {
+    "handle": "tvcoiote",
+    "channel_id": "UCQNr3rhXfVXhMSYb3k43atA",
+    "nome": "TV Coiote",
+    "grupo": "esquerda",
+    "campo": "esquerda",
+    "nicho": "comentario"
+  },
+  {
+    "handle": "FelipeDurante",
+    "channel_id": "UCuVuYmvwHJLtRfpXphPFm2w",
+    "nome": "Felipe Durante",
+    "grupo": "esquerda",
+    "campo": "esquerda",
+    "nicho": "comentario"
+  },
+  {
+    "handle": "HumbertoMatos",
+    "channel_id": "UC3qAUf53j_dUv09jH7jsUJw",
+    "nome": "Humberto Matos",
+    "grupo": "esquerda",
+    "campo": "esquerda",
+    "nicho": "comentario"
+  },
+  {
+    "handle": "leandrodemori",
+    "channel_id": "UCKvo5P4W0tNYAWORXEqEp-Q",
+    "nome": "Leandro Demori",
+    "grupo": "esquerda",
+    "campo": "esquerda",
+    "nicho": "jornalismo"
+  },
+  {
+    "handle": "Filipe_Boni",
+    "channel_id": "UCw8gC06oOjUtA553wNXO5jw",
+    "nome": "Filipe Boni",
+    "grupo": "esquerda",
+    "campo": "esquerda",
+    "nicho": "comentario"
+  },
+  {
+    "handle": "mylaura_m",
+    "channel_id": "UCCmh3nJayT-7jEM6hg2vP9Q",
+    "nome": "Laura Sabino",
+    "grupo": "esquerda",
+    "campo": "esquerda",
+    "nicho": "comentario"
+  },
+  {
+    "handle": "assimdisseojoao",
+    "channel_id": "UC7-Pp09PJX_SYP9oyMzUAtg",
+    "nome": "Assim disse o João",
+    "grupo": "esquerda",
+    "campo": "esquerda",
+    "nicho": "comentario"
+  },
+  {
+    "handle": "otresnews",
+    "channel_id": "UCu4prejLwsME9XCRJJq5Ugw",
+    "nome": "Os Três da Manhã",
+    "grupo": "esquerda",
+    "campo": "esquerda",
+    "nicho": "jornalismo"
+  },
+  {
+    "handle": "GleisiHoffmannPT",
+    "channel_id": "UCYrpiXO_4lmsDHO6Xidq9mw",
+    "nome": "Gleisi Hoffmann",
+    "grupo": "esquerda",
+    "campo": "esquerda",
+    "nicho": "politica"
+  },
+  {
+    "handle": "FilosofiaInfinita",
+    "channel_id": "UC18wvecVYTQMfJsOU7R8UJA",
+    "nome": "Filosofia Infinita",
+    "grupo": "esquerda",
+    "campo": "esquerda",
+    "nicho": "comentario"
+  },
+  {
+    "handle": "CesarCalejonOficial",
+    "channel_id": "UCFDQTNIlYuxkLX1bg9DC0pg",
+    "nome": "Cesar Calejon",
+    "grupo": "esquerda",
+    "campo": "esquerda",
+    "nicho": "comentario"
+  },
+  {
+    "handle": "PapodePreta",
+    "channel_id": "UCvu2MvWjNozGxCdRlY1034Q",
+    "nome": "Papo de Preta",
+    "grupo": "esquerda",
+    "campo": "esquerda",
+    "nicho": "comentario"
+  },
+  {
+    "handle": "carollinesarda",
+    "channel_id": "UCo3oa06jhy5K-G5ytlFbiUg",
+    "nome": "Carolline Sardá",
+    "grupo": "esquerda",
+    "campo": "esquerda",
+    "nicho": "comentario"
+  },
+  {
+    "handle": "TVGrabois",
+    "channel_id": "UCQ83chf0Yg1yt5Hrya1uVWQ",
+    "nome": "TV Grabois",
+    "grupo": "esquerda",
+    "campo": "esquerda",
+    "nicho": "comentario"
+  },
+  {
+    "handle": "OraThiago",
+    "channel_id": "UCVpQ-xuvW2_wL9_usxWw2UQ",
+    "nome": "Ora Thiago",
+    "grupo": "esquerda",
+    "campo": "esquerda",
+    "nicho": "comentario"
+  },
+  {
+    "handle": "FernandoHaddadOficial",
+    "channel_id": "UCpwjvP7rGvgIXoJIcdGjC3g",
+    "nome": "Fernando Haddad",
+    "grupo": "esquerda",
+    "campo": "esquerda",
+    "nicho": "politica"
+  },
+  {
+    "handle": "coronel_elizete",
+    "channel_id": "UC3SIby8uLhUshyqFs72MTSA",
+    "nome": "Coronel Elizete",
+    "grupo": "esquerda",
+    "campo": "esquerda",
+    "nicho": "politica"
+  },
+  {
+    "handle": "TecnologiaeClasse",
+    "channel_id": "UCYVrkMZdrjq5eICOG6Rxiwg",
+    "nome": "Tecnologia e Classe",
+    "grupo": "esquerda",
+    "campo": "esquerda",
+    "nicho": "comentario"
+  },
+  {
+    "handle": "GlauberBragaOficial",
+    "channel_id": "UC9b76oJ9ca-fgqGdiWU-GhQ",
+    "nome": "Glauber Braga",
+    "grupo": "esquerda",
+    "campo": "esquerda",
+    "nicho": "politica"
+  },
+  {
+    "handle": "FalaMuka",
+    "channel_id": "UCS6vzFfDC-7aMMh4G3v5dLQ",
+    "nome": "Muka",
+    "grupo": "esquerda",
+    "campo": "esquerda",
+    "nicho": "comentario"
+  },
+  {
+    "handle": "EleonoraeRodolfoLucenaTUTAMEIA",
+    "channel_id": "UCPdT6WY5Cl0o90m4Fca3zIg",
+    "nome": "Tutaméia",
+    "grupo": "esquerda",
+    "campo": "esquerda",
+    "nicho": "jornalismo"
+  },
+  {
+    "handle": "contatoladislau",
+    "channel_id": "UCyLSGelILU46QzFtPcBCvqQ",
+    "nome": "Ladislau Dowbor",
+    "grupo": "esquerda",
+    "campo": "esquerda",
+    "nicho": "economia"
+  },
+  {
+    "handle": "marcelofreixo",
+    "channel_id": "UCxeokNLBlzCwOtcgsnBDA1g",
+    "nome": "Marcelo Freixo",
+    "grupo": "esquerda",
+    "campo": "esquerda",
+    "nicho": "politica"
+  },
+  {
+    "handle": "Soberana_TV",
+    "channel_id": "UC8tnKW-FN6LdvKazw5RmOOQ",
+    "nome": "A Soberana",
+    "grupo": "esquerda",
+    "campo": "esquerda",
+    "nicho": "comentario"
+  },
+  {
+    "handle": "ManueladÁvila-d7e",
+    "channel_id": "UCAEDPwL_Ws3CJl-KMLWNNbg",
+    "nome": "Manuela d'Ávila",
+    "grupo": "esquerda",
+    "campo": "esquerda",
+    "nicho": "politica"
+  },
+  {
+    "handle": "MedoeDelirioemBrasilia",
+    "channel_id": "UCw_aZuP_zSwoc_hHfuffuWA",
+    "nome": "Medo e Delírio em Brasília",
+    "grupo": "esquerda",
+    "campo": "esquerda",
+    "nicho": "comentario"
+  },
+  {
+    "handle": "PastorHenriqueVieira",
+    "channel_id": "UChzCAy5NsxaeCRzxXP9YMFw",
+    "nome": "Pastor Henrique Vieira",
+    "grupo": "esquerda",
+    "campo": "esquerda",
+    "nicho": "politica"
+  },
+  {
+    "handle": "samiabomfimpsol",
+    "channel_id": "UC_tks9vJP0qsjCUHmOWq08g",
+    "nome": "Sâmia Bomfim",
+    "grupo": "esquerda",
+    "campo": "esquerda",
+    "nicho": "politica"
+  },
+  {
+    "handle": "JerônimoRodrigues",
+    "channel_id": "UCquyhoZ-HC_ucl0D4Gm3ImQ",
+    "nome": "Jerônimo Rodrigues",
+    "grupo": "esquerda",
+    "campo": "esquerda",
+    "nicho": "politica"
+  },
+  {
+    "handle": "redesulglobal",
+    "channel_id": "UCoAcADzxpCN6yot4MC0Az5A",
+    "nome": "Rede Sul Global",
+    "grupo": "esquerda",
+    "campo": "esquerda",
+    "nicho": "jornalismo"
+  },
+  {
+    "handle": "DuploExpresso",
+    "channel_id": "UCLrfTCPBSARrYweuD0JwUcw",
+    "nome": "Duplo Expresso",
+    "grupo": "esquerda",
+    "campo": "esquerda",
+    "nicho": "jornalismo"
+  },
+  {
+    "handle": "RogerioCorreiaPT",
+    "channel_id": "UC6AVYYHC-GswIhS2xlYUb5g",
+    "nome": "Rogério Correia",
+    "grupo": "esquerda",
+    "campo": "esquerda",
+    "nicho": "politica"
+  },
+  {
+    "handle": "ruicostaoficial",
+    "channel_id": "UC0xh8hCemvjbXI2SzvhlBTw",
+    "nome": "Rui Costa",
+    "grupo": "esquerda",
+    "campo": "esquerda",
+    "nicho": "politica"
+  },
+  {
+    "handle": "elmanodefreitas",
+    "channel_id": "UCqLEDlW0psAlUbwgUf7k7Dg",
+    "nome": "Elmano de Freitas",
+    "grupo": "esquerda",
+    "campo": "esquerda",
+    "nicho": "politica"
+  },
+  {
+    "handle": "profdanielcidade",
+    "channel_id": "UC_Q_aueZHYMQ5b_Yz26N1Tw",
+    "nome": "Daniel Cidade",
+    "grupo": "esquerda",
+    "campo": "esquerda",
+    "nicho": "comentario"
+  },
+  {
+    "handle": "lindberghfarias",
+    "channel_id": "UCLy41krA5Ahtd-ij8WZSxbg",
+    "nome": "Lindbergh Farias",
+    "grupo": "esquerda",
+    "campo": "esquerda",
+    "nicho": "politica"
+  },
+  {
+    "handle": "dilmarousseff",
+    "channel_id": "UCNPBHPsVGXsoKclEkXmtOLw",
+    "nome": "Dilma Rousseff",
+    "grupo": "esquerda",
+    "campo": "esquerda",
+    "nicho": "politica"
+  },
+  {
+    "handle": "ocalheiros",
+    "channel_id": "UCRQr-UwNfMx-5HzW_GOC1_A",
+    "nome": "Orlando Calheiros",
+    "grupo": "esquerda",
+    "campo": "esquerda",
+    "nicho": "comentario"
+  },
+  {
+    "handle": "LadoBdoRio",
+    "channel_id": "UCWK53Hig5sbMZssEJPDxDEw",
+    "nome": "Lado B do Rio",
+    "grupo": "esquerda",
+    "campo": "esquerda",
+    "nicho": "jornalismo"
+  },
+  {
+    "handle": "BeneditaSilva",
+    "channel_id": "UCG_ROdLbFAP2xcdKHplyqKg",
+    "nome": "Benedita da Silva",
+    "grupo": "esquerda",
+    "campo": "esquerda",
+    "nicho": "politica"
+  },
+  {
+    "handle": "FrancielCruz",
+    "channel_id": "UC1W7FCgr5ltMev6aGqEukEw",
+    "nome": "Franciel Cruz",
+    "grupo": "esquerda",
+    "campo": "esquerda",
+    "nicho": "comentario"
+  },
+  {
+    "handle": "DudaSalabertOficial",
+    "channel_id": "UCIUER-tipQToYcM_fFfqZbQ",
+    "nome": "Duda Salabert",
+    "grupo": "esquerda",
+    "campo": "esquerda",
+    "nicho": "politica"
+  },
+  {
+    "handle": "tvbrasil",
+    "channel_id": "UCSv9d0kQegylHWpP83jWSQg",
+    "nome": "TV Brasil / EBC / Agência Brasil",
+    "grupo": "instituicao",
+    "campo": "instituicao",
+    "nicho": "institucional"
+  },
+  {
+    "handle": "caixa",
+    "channel_id": "UCPbhr02AfVb2nd5pm12BxTw",
+    "nome": "Caixa",
+    "grupo": "instituicao",
+    "campo": "instituicao",
+    "nicho": "institucional"
+  },
+  {
+    "handle": "tvsenado",
+    "channel_id": "UCLgti7NuK0RuW9wty-fxPjQ",
+    "nome": "TV / Rádio / Agência Senado",
+    "grupo": "instituicao",
+    "campo": "instituicao",
+    "nicho": "institucional"
+  },
+  {
+    "handle": "canalgov",
+    "channel_id": "UCjaWLFTNqLkq3ZY2BJ4NYRg",
+    "nome": "Gov.br / Canal Gov",
+    "grupo": "instituicao",
+    "campo": "instituicao",
+    "nicho": "institucional"
+  },
+  {
+    "handle": "camaradosdeputadosoficial",
+    "channel_id": "UC-ZkSRh-7UEuwXJQ9UMCFJA",
+    "nome": "Câmara dos Deputados",
+    "grupo": "instituicao",
+    "campo": "instituicao",
+    "nicho": "institucional"
+  },
+  {
+    "handle": "exercitooficial",
+    "channel_id": "UCFn0o-IvrLrsCXcA0K2VVhw",
+    "nome": "Exército Brasileiro",
+    "grupo": "instituicao",
+    "campo": "instituicao",
+    "nicho": "institucional"
+  },
+  {
+    "handle": "bancodobrasil",
+    "channel_id": "UCayJQj7hiNhfFk-MJ8Z9H0w",
+    "nome": "Banco do Brasil",
+    "grupo": "instituicao",
+    "campo": "instituicao",
+    "nicho": "institucional"
+  },
+  {
+    "handle": "bispomacedo",
+    "channel_id": "UC4Cdx80wVil5cVCxhAC8V8w",
+    "nome": "Edir Macedo / Universal",
+    "grupo": "instituicao",
+    "campo": "instituicao",
+    "nicho": "religiao"
+  },
+  {
+    "handle": "pmesp",
+    "channel_id": "UCRXE4bj4VTh_WyaO-9tO_7w",
+    "nome": "Polícia Militar de São Paulo (PMESP)",
+    "grupo": "instituicao",
+    "campo": "instituicao",
+    "nicho": "depois-seguranca"
+  },
+  {
+    "handle": "CanalruralBr",
+    "channel_id": "UCcmbSgSpK0dQhw3IBaBGo-g",
+    "nome": "Canal Rural",
+    "grupo": "instituicao",
+    "campo": "instituicao",
+    "nicho": "depois-agro"
+  },
+  {
+    "handle": "STF_oficial",
+    "channel_id": "UCsW4QSB1USsu9ouuFUWe4Iw",
+    "nome": "STF",
+    "grupo": "instituicao",
+    "campo": "instituicao",
+    "nicho": "institucional"
+  },
+  {
+    "handle": "MinSaudeBR",
+    "channel_id": "UC12zKGLhMhDeDidoctM6BrA",
+    "nome": "Ministério da Saúde",
+    "grupo": "instituicao",
+    "campo": "instituicao",
+    "nicho": "institucional"
+  },
+  {
+    "handle": "justicaeleitoral",
+    "channel_id": "UC1kilS1DdyYOEGItHPRukBw",
+    "nome": "TSE",
+    "grupo": "instituicao",
+    "campo": "instituicao",
+    "nicho": "institucional"
+  },
+  {
+    "handle": "ministeriodaeducacao_MEC",
+    "channel_id": "UCn9sSXxb1Pd3v6bszZRssJA",
+    "nome": "Ministério da Educação",
+    "grupo": "instituicao",
+    "campo": "instituicao",
+    "nicho": "institucional"
+  },
+  {
+    "handle": "petrobras",
+    "channel_id": "UC4_m_Lx5ngLtVq8eOXPdF_w",
+    "nome": "Petrobras",
+    "grupo": "instituicao",
+    "campo": "instituicao",
+    "nicho": "institucional"
+  },
+  {
+    "handle": "tst",
+    "channel_id": "UC6PpjezXs_gRswQtqlo0bHA",
+    "nome": "TST",
+    "grupo": "instituicao",
+    "campo": "instituicao",
+    "nicho": "institucional"
+  },
+  {
+    "handle": "BancoCentralBR",
+    "channel_id": "UC_Y9Mf8o6gGAAw8eBrn3SOw",
+    "nome": "Banco Central",
+    "grupo": "instituicao",
+    "campo": "instituicao",
+    "nicho": "institucional"
+  },
+  {
+    "handle": "stjnoticias",
+    "channel_id": "UCfO_b7sApXI23VnsljvSAJg",
+    "nome": "STJ",
+    "grupo": "instituicao",
+    "campo": "instituicao",
+    "nicho": "institucional"
+  },
+  {
+    "handle": "aguoficial",
+    "channel_id": "UCJ4ycikI2w_ggyNEq7-omlA",
+    "nome": "AGU",
+    "grupo": "instituicao",
+    "campo": "instituicao",
+    "nicho": "institucional"
+  },
+  {
+    "handle": "PRFBrasil",
+    "channel_id": "UCC8hr_mloGmG7tnogjfuPoA",
+    "nome": "PRF",
+    "grupo": "instituicao",
+    "campo": "instituicao",
+    "nicho": "institucional"
+  },
+  {
+    "handle": "bndesgovbr",
+    "channel_id": "UC-LMedLmP4vQwQUzM-q9dfA",
+    "nome": "BNDES",
+    "grupo": "instituicao",
+    "campo": "instituicao",
+    "nicho": "institucional"
+  },
+  {
+    "handle": "TVReceitaFederal",
+    "channel_id": "UCxvF7sWmIygW0zCZa7N947Q",
+    "nome": "Receita Federal",
+    "grupo": "instituicao",
+    "campo": "instituicao",
+    "nicho": "institucional"
+  },
+  {
+    "handle": "cnj",
+    "channel_id": "UCRi8gkWua0Qk2JqFdA3vBvQ",
+    "nome": "CNJ",
+    "grupo": "instituicao",
+    "campo": "instituicao",
+    "nicho": "institucional"
+  },
+  {
+    "handle": "SistemaCNA",
+    "channel_id": "UC850hf0oOth4kEWFAnMgzUw",
+    "nome": "CNA",
+    "grupo": "instituicao",
+    "campo": "instituicao",
+    "nicho": "depois-agro"
+  },
+  {
+    "handle": "CNBBNacional",
+    "channel_id": "UCxfekMH-WelNkVckwJ0C0cw",
+    "nome": "CNBB",
+    "grupo": "instituicao",
+    "campo": "instituicao",
+    "nicho": "religiao"
+  },
+  {
+    "handle": "MinDesenvolvimento",
+    "channel_id": "UCoIynWfEJb3sLmlFc-YmpJQ",
+    "nome": "Ministério do Desenvolvimento e Assistência Social, Família e Combate à Fome (MDS)",
+    "grupo": "instituicao",
+    "campo": "instituicao",
+    "nicho": "institucional"
+  },
+  {
+    "handle": "ibgeoficial",
+    "channel_id": "UCvvMwDTf_LG68j83N-esY-A",
+    "nome": "IBGE",
+    "grupo": "instituicao",
+    "campo": "instituicao",
+    "nicho": "institucional"
+  },
+  {
+    "handle": "TCUoficial",
+    "channel_id": "UCC6ZtRDGzrqZFElbm_7T4TA",
+    "nome": "TCU",
+    "grupo": "instituicao",
+    "campo": "instituicao",
+    "nicho": "institucional"
+  },
+  {
+    "handle": "CGUoficial",
+    "channel_id": "UCI_lwF58IwBY8NtX9jDkFqA",
+    "nome": "CGU",
+    "grupo": "instituicao",
+    "campo": "instituicao",
+    "nicho": "institucional"
+  },
+  {
+    "handle": "SenadoFederalBr",
+    "channel_id": "UC6YHWUqojQdsJuU2oj5yfXA",
+    "nome": "Senado Federal",
+    "grupo": "instituicao",
+    "campo": "instituicao",
+    "nicho": "institucional"
+  },
+  {
+    "handle": "INSSOficial",
+    "channel_id": "UCv5oOApnVBAWf5wpMPBZ4mQ",
+    "nome": "Ministério da Previdência / INSS",
+    "grupo": "instituicao",
+    "campo": "instituicao",
+    "nicho": "institucional"
+  },
+  {
+    "handle": "pfnatela",
+    "channel_id": "UCx4Fgyjl48ocLf5593qFF9Q",
+    "nome": "Polícia Federal",
+    "grupo": "instituicao",
+    "campo": "instituicao",
+    "nicho": "institucional"
+  },
+  {
+    "handle": "canalMPF",
+    "channel_id": "UCeqgPoSSsEirBxgbYmZK-4g",
+    "nome": "PGR / MPF",
+    "grupo": "instituicao",
+    "campo": "instituicao",
+    "nicho": "institucional"
+  },
+  {
+    "handle": "mmeioambiente",
+    "channel_id": "UCrcru3HDT3g1XIEJVk0NARA",
+    "nome": "Ministério do Meio Ambiente e Mudança do Clima (MMA)",
+    "grupo": "instituicao",
+    "campo": "instituicao",
+    "nicho": "institucional"
+  },
+  {
+    "handle": "AnvisaOficial",
+    "channel_id": "UC2VC7w3hCUKMhgX7vZyQ1pg",
+    "nome": "Anvisa",
+    "grupo": "instituicao",
+    "campo": "instituicao",
+    "nicho": "institucional"
+  },
+  {
+    "handle": "MJSPgov",
+    "channel_id": "UCDey6VruQbsEEQ5TgvxHHKw",
+    "nome": "Ministério da Justiça",
+    "grupo": "instituicao",
+    "campo": "instituicao",
+    "nicho": "institucional"
+  },
+  {
+    "handle": "MREBRASIL",
+    "channel_id": "UCRglUr6V_SSeKhynBPy--KQ",
+    "nome": "Itamaraty",
+    "grupo": "instituicao",
+    "campo": "instituicao",
+    "nicho": "institucional"
+  },
+  {
+    "handle": "MinAgriculturaBrasil",
+    "channel_id": "UCSrIOkIZJqylDJk2nf5TzQw",
+    "nome": "Ministério da Agricultura e Pecuária (MAPA)",
+    "grupo": "instituicao",
+    "campo": "instituicao",
+    "nicho": "institucional"
+  },
+  {
+    "handle": "MinFazenda",
+    "channel_id": "UC_TapH8f4HLLAwPBaXy-Gag",
+    "nome": "Ministério da Fazenda",
+    "grupo": "instituicao",
+    "campo": "instituicao",
+    "nicho": "institucional"
+  },
+  {
+    "handle": "canaltrabalho",
+    "channel_id": "UCHEV2oZGEZemybIdmlrl7KA",
+    "nome": "Ministério do Trabalho e Emprego",
+    "grupo": "instituicao",
+    "campo": "instituicao",
+    "nicho": "institucional"
+  },
+  {
+    "handle": "midregional",
+    "channel_id": "UCEjl6aSk1oZYS5L37hUrMsg",
+    "nome": "Defesa Civil Nacional",
+    "grupo": "instituicao",
+    "campo": "instituicao",
+    "nicho": "institucional"
+  },
+  {
+    "handle": "INMETOFICIAL",
+    "channel_id": "UC-4zOTsIiqU9h3js0fjK00g",
+    "nome": "INMET",
+    "grupo": "instituicao",
+    "campo": "instituicao",
+    "nicho": "institucional"
+  },
+  {
+    "handle": "fpagropecuaria",
+    "channel_id": "UC3eubvs92qmFPGMyDLSpleA",
+    "nome": "Frente Parlamentar da Agropecuária",
+    "grupo": "instituicao",
+    "campo": "instituicao",
+    "nicho": "depois-agro"
+  },
+  {
+    "handle": "ForumBSP",
+    "channel_id": "UCnHTUklXEYJgh8t3onxFG0g",
+    "nome": "Fórum Brasileiro de Segurança Pública",
+    "grupo": "instituicao",
+    "campo": "instituicao",
+    "nicho": "depois-seguranca"
+  },
+  {
+    "handle": "AprosojaBrasil",
+    "channel_id": "UCgIixUJyvmNPMm2ZZHlpDlQ",
+    "nome": "Aprosoja",
+    "grupo": "instituicao",
+    "campo": "instituicao",
+    "nicho": "depois-agro"
+  },
+  {
+    "handle": "BispoBrunoLeonardo",
+    "channel_id": "UCVNouUw3d3l5JYVCxhAQXKA",
+    "nome": "Bispo Bruno Leonardo",
+    "grupo": "sem grupo",
+    "campo": "veiculos",
+    "nicho": "religiao"
+  },
+  {
+    "handle": "FreiGilsonSomdoMonteOFICIAL",
+    "channel_id": "UCbh6_TmFnAJLI56aAQeD3qw",
+    "nome": "Frei Gilson",
+    "grupo": "sem grupo",
+    "campo": "veiculos",
+    "nicho": "religiao"
+  },
+  {
+    "handle": "SBTNews",
+    "channel_id": "UC376n347Ob5Lwzq2WGzF1AA",
+    "nome": "SBT News",
+    "grupo": "sem grupo",
+    "campo": "veiculos",
+    "nicho": "jornalismo"
+  },
+  {
+    "handle": "MePoupe",
+    "channel_id": "UC8mDF5mWNGE-Kpfcvnn0bUg",
+    "nome": "Nathalia Arcuri (Me Poupe!)",
+    "grupo": "sem grupo",
+    "campo": "veiculos",
+    "nicho": "economia"
+  },
+  {
+    "handle": "bandjornalismo",
+    "channel_id": "UCoa-D_VfMkFrCYodrOC9-mA",
+    "nome": "Band Jornalismo",
+    "grupo": "sem grupo",
+    "campo": "veiculos",
+    "nicho": "jornalismo"
+  },
+  {
+    "handle": "CNNbrasil",
+    "channel_id": "UCvdwhh_fDyWccR42-rReZLw",
+    "nome": "CNN Brasil",
+    "grupo": "sem grupo",
+    "campo": "veiculos",
+    "nicho": "jornalismo"
+  },
+  {
+    "handle": "uol",
+    "channel_id": "UCVFbXI6Gu8U2f9Gjtxw4A-Q",
+    "nome": "UOL",
+    "grupo": "sem grupo",
+    "campo": "veiculos",
+    "nicho": "jornalismo"
+  },
+  {
+    "handle": "JornaldaRecord",
+    "channel_id": "UCmpHPgeCBgvk_fDXZQKsnAA",
+    "nome": "Record / Jornal da Record",
+    "grupo": "sem grupo",
+    "campo": "veiculos",
+    "nicho": "jornalismo"
+  },
+  {
+    "handle": "PadreManzottiOficial",
+    "channel_id": "UCLOqStDCKZNvN_8Oqu2emGA",
+    "nome": "Padre Reginaldo Manzotti",
+    "grupo": "sem grupo",
+    "campo": "veiculos",
+    "nicho": "religiao"
+  },
+  {
+    "handle": "BBCNewsBrasil",
+    "channel_id": "UCthbIFAxbXTTQEC7EcQvP1Q",
+    "nome": "BBC News Brasil",
+    "grupo": "sem grupo",
+    "campo": "veiculos",
+    "nicho": "jornalismo"
+  },
+  {
+    "handle": "MetrópolesTV",
+    "channel_id": "UC9mdw2mmn49ZuqGOpSri7Fw",
+    "nome": "Metrópoles",
+    "grupo": "sem grupo",
+    "campo": "veiculos",
+    "nicho": "jornalismo"
+  },
+  {
+    "handle": "pemarcelorossioficial",
+    "channel_id": "UCp4scJVG8IeQnPBrQrflaKg",
+    "nome": "Padre Marcelo Rossi",
+    "grupo": "sem grupo",
+    "campo": "veiculos",
+    "nicho": "religiao"
+  },
+  {
+    "handle": "tiagobrunetoficial",
+    "channel_id": "UCWkaQBuWlLoRSPP2311ERSA",
+    "nome": "Tiago Brunet",
+    "grupo": "sem grupo",
+    "campo": "veiculos",
+    "nicho": "religiao"
+  },
+  {
+    "handle": "itatiaiaoficial",
+    "channel_id": "UC9T0ZAarQHL4cJGFzORVsFg",
+    "nome": "Itatiaia",
+    "grupo": "sem grupo",
+    "campo": "veiculos",
+    "nicho": "jornalismo"
+  },
+  {
+    "handle": "g1globo",
+    "channel_id": "UCaGmdJSSiR7fkh2A-c6emsA",
+    "nome": "GloboNews / g1",
+    "grupo": "sem grupo",
+    "campo": "veiculos",
+    "nicho": "jornalismo"
+  },
+  {
+    "handle": "brunoperini",
+    "channel_id": "UCCE-jo1GvBJqyj1b287h7jA",
+    "nome": "Bruno Perini",
+    "grupo": "sem grupo",
+    "campo": "veiculos",
+    "nicho": "economia"
+  },
+  {
+    "handle": "PadreFábiodeMeloOficial",
+    "channel_id": "UCK4bL-Le7m4QlRSr8AWKS8g",
+    "nome": "Padre Fábio de Melo",
+    "grupo": "sem grupo",
+    "campo": "veiculos",
+    "nicho": "religiao"
+  },
+  {
+    "handle": "investidorsardinha",
+    "channel_id": "UCM3vJxmuJJkk1r0yzFI9eZg",
+    "nome": "Raul Sena (Investidor Sardinha)",
+    "grupo": "sem grupo",
+    "campo": "veiculos",
+    "nicho": "economia"
+  },
+  {
+    "handle": "Poder360",
+    "channel_id": "UCFCiSRbCVwQ_BQaDQBYxN_A",
+    "nome": "Poder360",
+    "grupo": "sem grupo",
+    "campo": "veiculos",
+    "nicho": "jornalismo"
+  },
+  {
+    "handle": "pastorclaudioduarte",
+    "channel_id": "UCRXDOX4CbmrZsiom6e5Yj8g",
+    "nome": "Cláudio Duarte",
+    "grupo": "sem grupo",
+    "campo": "veiculos",
+    "nicho": "religiao"
+  },
+  {
+    "handle": "NoticiasRedeTV",
+    "channel_id": "UCb40meUp8tmOohWKaBWvs9w",
+    "nome": "RedeTV",
+    "grupo": "sem grupo",
+    "campo": "veiculos",
+    "nicho": "jornalismo"
+  },
+  {
+    "handle": "ApostoloValdemiroOficial",
+    "channel_id": "UCnDVISAZRpOdTrAy7WZyakw",
+    "nome": "Valdemiro Santiago",
+    "grupo": "sem grupo",
+    "campo": "veiculos",
+    "nicho": "religiao"
+  },
+  {
+    "handle": "jornaloglobo",
+    "channel_id": "UC-6xqzMBF2CXTImn_a4aCVg",
+    "nome": "O Globo",
+    "grupo": "sem grupo",
+    "campo": "veiculos",
+    "nicho": "jornalismo"
+  },
+  {
+    "handle": "estadao",
+    "channel_id": "UCrtOL8bJsh-csozGS2aV77Q",
+    "nome": "Estadão",
+    "grupo": "sem grupo",
+    "campo": "veiculos",
+    "nicho": "jornalismo"
+  },
+  {
+    "handle": "doutorfran",
+    "channel_id": "UCr3rCE0qtOkHZ4JD8JcT3xw",
+    "nome": "Doutor Fran (Francisco Rabello)",
+    "grupo": "sem grupo",
+    "campo": "veiculos",
+    "nicho": "comentario"
+  },
+  {
+    "handle": "veja",
+    "channel_id": "UCV6Ue4o5UIeKQ3IEkjnXRlg",
+    "nome": "Veja",
+    "grupo": "sem grupo",
+    "campo": "veiculos",
+    "nicho": "jornalismo"
+  },
+  {
+    "handle": "folha",
+    "channel_id": "UCmYuiV9wAR3i8p19Ygc7izg",
+    "nome": "Folha de S.Paulo",
+    "grupo": "sem grupo",
+    "campo": "veiculos",
+    "nicho": "jornalismo"
+  },
+  {
+    "handle": "infomoney",
+    "channel_id": "UCxm0tptjIc76-i26EKQ9NpA",
+    "nome": "InfoMoney",
+    "grupo": "sem grupo",
+    "campo": "veiculos",
+    "nicho": "economia"
+  },
+  {
+    "handle": "exame",
+    "channel_id": "UCauE-yGwb8bJ55BswgrGxAg",
+    "nome": "Exame",
+    "grupo": "sem grupo",
+    "campo": "veiculos",
+    "nicho": "economia"
+  },
+  {
+    "handle": "MissionarioRRSoares",
+    "channel_id": "UCWN8Aq3It3npH9-RaTrmLDQ",
+    "nome": "R. R. Soares",
+    "grupo": "sem grupo",
+    "campo": "veiculos",
+    "nicho": "religiao"
+  },
+  {
+    "handle": "nathfinancas",
+    "channel_id": "UCmhzmQBdXP9TeRtpQ-iWSPg",
+    "nome": "Nath Finanças",
+    "grupo": "sem grupo",
+    "campo": "veiculos",
+    "nicho": "economia"
+  },
+  {
+    "handle": "PadrePatrickFernandes",
+    "channel_id": "UCEM5v04NVhae3ypC6FxWK-A",
+    "nome": "Padre Patrick Fernandes",
+    "grupo": "sem grupo",
+    "campo": "veiculos",
+    "nicho": "religiao"
+  },
+  {
+    "handle": "KritikePodcast",
+    "channel_id": "UC1m1ZZfQYChRZ3aPI6SqZng",
+    "nome": "Kritike",
+    "grupo": "sem grupo",
+    "campo": "veiculos",
+    "nicho": "comentario"
+  },
+  {
+    "handle": "correio.braziliense",
+    "channel_id": "UCK3U5q7b8U8yffUlblyrpRQ",
+    "nome": "Correio Braziliense",
+    "grupo": "sem grupo",
+    "campo": "veiculos",
+    "nicho": "jornalismo"
+  },
+  {
+    "handle": "valoreconomico",
+    "channel_id": "UC48mLXk1ASg1EQbaS3MheWQ",
+    "nome": "Valor Econômico",
+    "grupo": "sem grupo",
+    "campo": "veiculos",
+    "nicho": "economia"
+  },
+  {
+    "handle": "NoticiasAgricolasOficial",
+    "channel_id": "UCyHK5OwqtBksa0ItQRG1uVA",
+    "nome": "Notícias Agrícolas",
+    "grupo": "sem grupo",
+    "campo": "veiculos",
+    "nicho": "depois-agro"
+  },
+  {
+    "handle": "ricamorim",
+    "channel_id": "UCiuihFCo8gfLInRK55F914g",
+    "nome": "Ricardo Amorim",
+    "grupo": "sem grupo",
+    "campo": "veiculos",
+    "nicho": "economia"
+  },
+  {
+    "handle": "apublica",
+    "channel_id": "UCRVbqma6TaIHp9E151nC8sA",
+    "nome": "Agência Pública",
+    "grupo": "sem grupo",
+    "campo": "veiculos",
+    "nicho": "jornalismo"
+  },
+  {
+    "handle": "AosFatos",
+    "channel_id": "UCYaJVEqrQef7Kbt4VkfoxbA",
+    "nome": "Aos Fatos",
+    "grupo": "sem grupo",
+    "campo": "veiculos",
+    "nicho": "jornalismo"
+  },
+  {
+    "handle": "agencialupa",
+    "channel_id": "UCXMo9UBAI1VYc9VTbIMRFRg",
+    "nome": "Agência Lupa",
+    "grupo": "sem grupo",
+    "campo": "veiculos",
+    "nicho": "jornalismo"
+  }
+]

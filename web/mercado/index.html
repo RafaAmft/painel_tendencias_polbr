@@ -1,0 +1,263 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Painel Tendências · PolBR — Mercado & Imprensa</title>
+  <link rel="stylesheet" href="/assets/estilo.css">
+  <style>
+    .grade-indicadores {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(215px, 1fr));
+      gap: 12px;
+      margin-bottom: 18px;
+    }
+    .card-indicador {
+      background: var(--superficie);
+      border: 1px solid var(--borda);
+      border-radius: var(--raio);
+      padding: 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+    .ind-topo {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 11.5px;
+      color: var(--suave);
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+    .ind-valor {
+      font-size: 21px;
+      font-weight: 800;
+      font-family: var(--fonte-mono);
+    }
+    .ind-var {
+      font-size: 12px;
+      font-weight: 700;
+      font-family: var(--fonte-mono);
+    }
+    .sobe { color: var(--alta); }
+    .cai { color: var(--baixa); }
+    .neutro { color: var(--suave); }
+    .grade-noticias {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+      gap: 14px;
+    }
+    .card-noticia {
+      background: var(--superficie-2);
+      border: 1px solid var(--borda);
+      border-radius: 9px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      transition: border-color 0.14s;
+    }
+    .card-noticia:hover {
+      border-color: var(--primaria);
+    }
+    .noticia-foto {
+      width: 100%;
+      aspect-ratio: 16 / 9;
+      object-fit: cover;
+      background: #0e131c;
+    }
+    .noticia-corpo {
+      padding: 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      flex: 1;
+    }
+    .noticia-corpo h3 {
+      margin: 0;
+      font-size: 15px;
+      line-height: 1.35;
+    }
+    .noticia-corpo p {
+      margin: 0;
+      font-size: 12.5px;
+      color: var(--suave);
+    }
+  </style>
+</head>
+<body>
+  <header class="topo-global" id="topo-global"></header>
+
+  <main class="conteiner">
+    <div id="bloco-indicadores" class="aviso-estado">Carregando cotações e séries do Banco Central…</div>
+
+    <section class="painel-card" style="margin-top:18px">
+      <div class="cabecalho-secao">
+        <div>
+          <h2>Noticiário Econômico e Político</h2>
+          <p>Manchetes deduplicadas da imprensa brasileira classificadas por tema e pauta.</p>
+        </div>
+        <input type="search" id="busca-noticias" placeholder="Filtrar manchetes ou veículos…" style="min-width:240px">
+      </div>
+      <div class="grupo-botoes" id="chips-tema" style="margin-bottom:14px"></div>
+      <div id="lista-noticias" class="aviso-estado">Carregando manchetes…</div>
+    </section>
+  </main>
+
+  <script type="module">
+    import {
+      atualizarStatusGlobal,
+      buscarDadosApi,
+      esc,
+      formatarDataRelativa,
+      montarCabecalhoGlobal,
+    } from "/assets/comum.js";
+
+    montarCabecalhoGlobal("mercado");
+
+    let dados = null;
+    let temaSel = "todos";
+    let buscaTxt = "";
+
+    function gerarSparklineSvg(serie, corLinha) {
+      const pts = (serie || []).map(Number).filter((n) => !Number.isNaN(n));
+      if (pts.length < 2) return "";
+      const min = Math.min(...pts);
+      const max = Math.max(...pts);
+      const amp = max - min || 1;
+      const larg = 180;
+      const alt = 34;
+      const coords = pts.map((v, i) => {
+        const x = ((i / (pts.length - 1)) * larg).toFixed(1);
+        const y = (alt - 3 - ((v - min) / amp) * (alt - 6)).toFixed(1);
+        return `${x},${y}`;
+      }).join(" ");
+      return `
+        <svg viewBox="0 0 ${larg} ${alt}" width="100%" height="${alt}" aria-hidden="true">
+          <polyline fill="none" stroke="${corLinha}" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" points="${coords}" />
+        </svg>
+      `;
+    }
+
+    function formatarNumero(valor, decimais) {
+      return Number(valor || 0).toLocaleString("pt-BR", {
+        minimumFractionDigits: decimais,
+        maximumFractionDigits: decimais,
+      });
+    }
+
+    function renderizarIndicadores() {
+      const lista = (dados && dados.indicadores) || [];
+      const el = document.getElementById("bloco-indicadores");
+      if (!lista.length) {
+        el.className = "aviso-estado";
+        el.textContent = "Sem indicadores financeiros disponíveis nesta rodada.";
+        return;
+      }
+      el.className = "grade-indicadores";
+      el.innerHTML = lista.map((ind) => {
+        const v = Number(ind.variacao || 0);
+        const classe = v > 0.01 ? "sobe" : v < -0.01 ? "cai" : "neutro";
+        const corSvg = v > 0.01 ? "var(--alta)" : v < -0.01 ? "var(--baixa)" : "var(--primaria)";
+        const sinal = v > 0 ? "+" : "";
+        const unid = ind.unidade === "R$" || ind.unidade === "US$"
+          ? `${ind.unidade} ${formatarNumero(ind.valor, ind.decimais ?? 2)}`
+          : `${formatarNumero(ind.valor, ind.decimais ?? 2)} ${ind.unidade || ""}`;
+        return `
+          <div class="card-indicador">
+            <div class="ind-topo">
+              <span>${esc(ind.nome)}</span>
+              <span>${esc(ind.data_ref || "")}</span>
+            </div>
+            <div style="display:flex;justify-content:space-between;align-items:baseline;gap:8px">
+              <span class="ind-valor">${esc(unid)}</span>
+              <span class="ind-var ${classe}">${sinal}${v.toFixed(2)}${esc(ind.tipo_variacao || "%")}</span>
+            </div>
+            ${gerarSparklineSvg(ind.serie, corSvg)}
+            <span style="font-size:11px;color:var(--suave)">Fonte: ${esc(ind.fonte || "")}</span>
+          </div>
+        `;
+      }).join("");
+    }
+
+    function renderizarTemas() {
+      const temas = (dados && dados.temas_disponiveis) || [];
+      const el = document.getElementById("chips-tema");
+      el.innerHTML = [
+        `<button type="button" class="botao-chip" data-ativo="${temaSel === 'todos'}" data-tema="todos">Todos os temas</button>`,
+        ...temas.map(
+          (t) =>
+            `<button type="button" class="botao-chip" data-ativo="${temaSel === t.id}" data-tema="${esc(t.id)}">${esc(t.nome)}</button>`
+        ),
+      ].join("");
+
+      el.querySelectorAll("[data-tema]").forEach((b) =>
+        b.addEventListener("click", () => {
+          temaSel = b.dataset.tema;
+          renderizarTemas();
+          renderizarNoticias();
+        })
+      );
+    }
+
+    function renderizarNoticias() {
+      const q = buscaTxt.trim().toLowerCase();
+      const filtradas = ((dados && dados.manchetes) || []).filter((m) => {
+        if (temaSel !== "todos" && !(m.temas || []).includes(temaSel)) return false;
+        if (q) {
+          const alvo = `${m.titulo} ${m.resumo} ${m.veiculo}`.toLowerCase();
+          if (!alvo.includes(q)) return false;
+        }
+        return true;
+      });
+
+      const el = document.getElementById("lista-noticias");
+      if (!filtradas.length) {
+        el.className = "aviso-estado";
+        el.textContent = "Nenhuma manchete encontrada para este filtro.";
+        return;
+      }
+
+      el.className = "grade-noticias";
+      el.innerHTML = filtradas.map((m) => `
+        <a class="card-noticia" href="${esc(m.url)}" target="_blank" rel="noopener">
+          ${m.foto ? `<img class="noticia-foto" src="${esc(m.foto)}" alt="" loading="lazy" referrerpolicy="no-referrer">` : ""}
+          <div class="noticia-corpo">
+            <div style="display:flex;justify-content:space-between;gap:8px;align-items:center">
+              <span class="tag">${esc(m.veiculo)}</span>
+              <span class="mono" style="font-size:11px;color:var(--suave)">${esc(formatarDataRelativa(m.publicado_em))}</span>
+            </div>
+            <h3>${esc(m.titulo)}</h3>
+            ${m.resumo ? `<p>${esc(m.resumo)}</p>` : ""}
+            <div style="display:flex;gap:5px;flex-wrap:wrap;margin-top:auto">
+              ${(m.pautas_nomes || []).map((p) => `<span class="tag">${esc(p)}</span>`).join("")}
+            </div>
+          </div>
+        </a>
+      `).join("");
+    }
+
+    document.getElementById("busca-noticias").addEventListener("input", (e) => {
+      buscaTxt = e.target.value;
+      renderizarNoticias();
+    });
+
+    (async () => {
+      try {
+        dados = await buscarDadosApi("/api/mercado");
+        atualizarStatusGlobal(
+          dados.gerado_em,
+          `${(dados.indicadores || []).length} indicadores · ${(dados.manchetes || []).length} manchetes`
+        );
+        renderizarIndicadores();
+        renderizarTemas();
+        renderizarNoticias();
+      } catch (erro) {
+        document.getElementById("bloco-indicadores").textContent = `Não foi possível carregar /api/mercado: ${erro.message}`;
+        document.getElementById("lista-noticias").textContent = "";
+      }
+    })();
+  </script>
+</body>
+</html>

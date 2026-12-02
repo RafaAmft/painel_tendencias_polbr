@@ -1,0 +1,14 @@
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.venv/
+venv/
+node_modules/
+.wrangler/
+.env
+.env.*
+.dev.vars
+dados/cache/
+dados/coleta/
+dados/saida/
+dados/arquivo/

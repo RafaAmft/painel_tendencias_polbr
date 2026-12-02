@@ -1,0 +1,27 @@
+{
+  "yahoo_ativos": [
+    {"simbolo": "^BVSP", "id": "ibovespa", "nome": "Ibovespa", "grupo": "mercado", "unidade": "pts", "decimais": 0},
+    {"simbolo": "BRL=X", "id": "dolar", "nome": "Dólar Comercial", "grupo": "cambio", "unidade": "R$", "decimais": 4, "bcb_fallback": 1},
+    {"simbolo": "EURBRL=X", "id": "euro", "nome": "Euro", "grupo": "cambio", "unidade": "R$", "decimais": 4, "bcb_fallback": 21619},
+    {"simbolo": "^GSPC", "id": "sp500", "nome": "S&P 500", "grupo": "mercado", "unidade": "pts", "decimais": 0},
+    {"simbolo": "BZ=F", "id": "brent", "nome": "Petróleo Brent", "grupo": "commodities", "unidade": "US$", "decimais": 2},
+    {"simbolo": "BTC-USD", "id": "bitcoin", "nome": "Bitcoin", "grupo": "cripto", "unidade": "US$", "decimais": 0}
+  ],
+  "bcb_series": [
+    {"codigo": 432, "id": "selic", "nome": "Meta Selic", "grupo": "juros_inflacao", "unidade": "% a.a.", "ultimos": 15, "tipo_variacao": "pp"},
+    {"codigo": 13522, "id": "ipca_12m", "nome": "IPCA (12 meses)", "grupo": "juros_inflacao", "unidade": "%", "ultimos": 12, "tipo_variacao": "pp"},
+    {"codigo": 24369, "id": "desemprego", "nome": "Desemprego (PNAD)", "grupo": "macro", "unidade": "%", "ultimos": 12, "tipo_variacao": "pp"},
+    {"codigo": 13762, "id": "divida_pib", "nome": "Dívida Bruta / PIB", "grupo": "macro", "unidade": "%", "ultimos": 12, "tipo_variacao": "pp"}
+  ],
+  "rss_imprensa": [
+    {"nome": "Agência Brasil (Economia)", "url": "https://agenciabrasil.ebc.com.br/rss/economia/feed.xml", "secao": "economia"},
+    {"nome": "Agência Brasil (Política)", "url": "https://agenciabrasil.ebc.com.br/rss/politica/feed.xml", "secao": "politica"},
+    {"nome": "g1 Economia", "url": "https://g1.globo.com/rss/g1/economia/", "secao": "economia"},
+    {"nome": "g1 Política", "url": "https://g1.globo.com/rss/g1/politica/", "secao": "politica"},
+    {"nome": "InfoMoney", "url": "https://www.infomoney.com.br/feed/", "secao": "mercado"},
+    {"nome": "Folha Mercado", "url": "https://feeds.folha.uol.com.br/mercado/rss091.xml", "secao": "economia"},
+    {"nome": "Folha Poder", "url": "https://feeds.folha.uol.com.br/poder/rss091.xml", "secao": "politica"},
+    {"nome": "CNN Brasil", "url": "https://www.cnnbrasil.com.br/feed/", "secao": "geral"},
+    {"nome": "BBC News Brasil", "url": "https://feeds.bbci.co.uk/portuguese/rss.xml", "secao": "geral"}
+  ]
+}

@@ -1,0 +1,296 @@
+[
+  {
+    "conta": "Lulaoficial",
+    "nome": "Lula",
+    "grupo": "esquerda",
+    "campo": "esquerda",
+    "nicho": "politica"
+  },
+  {
+    "conta": "haddadfernando",
+    "nome": "Fernando Haddad",
+    "grupo": "esquerda",
+    "campo": "esquerda",
+    "nicho": "politica"
+  },
+  {
+    "conta": "Padilhando",
+    "nome": "Alexandre Padilha",
+    "grupo": "esquerda",
+    "campo": "esquerda",
+    "nicho": "politica"
+  },
+  {
+    "conta": "marcelofreixo",
+    "nome": "Marcelo Freixo",
+    "grupo": "esquerda",
+    "campo": "esquerda",
+    "nicho": "politica"
+  },
+  {
+    "conta": "coronel_elizete",
+    "nome": "Coronel Elizete",
+    "grupo": "esquerda",
+    "campo": "esquerda",
+    "nicho": "politica"
+  },
+  {
+    "conta": "tabataamaralsp",
+    "nome": "Tabata Amaral",
+    "grupo": "centro-esquerda",
+    "campo": "esquerda",
+    "nicho": "politica"
+  },
+  {
+    "conta": "joaocamposoficial",
+    "nome": "João Campos",
+    "grupo": "centro-esquerda",
+    "campo": "esquerda",
+    "nicho": "politica"
+  },
+  {
+    "conta": "simonetebet",
+    "nome": "Simone Tebet",
+    "grupo": "centro",
+    "campo": "centro",
+    "nicho": "politica"
+  },
+  {
+    "conta": "Eduardopaesrj",
+    "nome": "Eduardo Paes",
+    "grupo": "centro",
+    "campo": "centro",
+    "nicho": "politica"
+  },
+  {
+    "conta": "fabioterueloficial",
+    "nome": "Fábio Teruel",
+    "grupo": "centro",
+    "campo": "centro",
+    "nicho": "politica"
+  },
+  {
+    "conta": "IbaneisOficial",
+    "nome": "Ibaneis Rocha",
+    "grupo": "centro",
+    "campo": "centro",
+    "nicho": "politica"
+  },
+  {
+    "conta": "cironogueiraoficial",
+    "nome": "Ciro Nogueira",
+    "grupo": "centro-direita",
+    "campo": "direita",
+    "nicho": "politica"
+  },
+  {
+    "conta": "FlavioBolsonaro",
+    "nome": "Flávio Bolsonaro",
+    "grupo": "direita",
+    "campo": "direita",
+    "nicho": "politica"
+  },
+  {
+    "conta": "CarlosBolsonaro",
+    "nome": "Carlos Bolsonaro",
+    "grupo": "direita",
+    "campo": "direita",
+    "nicho": "politica"
+  },
+  {
+    "conta": "juliazanattasc",
+    "nome": "Júlia Zanatta",
+    "grupo": "direita",
+    "campo": "direita",
+    "nicho": "politica"
+  },
+  {
+    "conta": "Portal_g1",
+    "nome": "g1",
+    "grupo": "sem grupo",
+    "campo": "veiculos",
+    "nicho": "jornalismo"
+  },
+  {
+    "conta": "estadao",
+    "nome": "Estadão",
+    "grupo": "sem grupo",
+    "campo": "veiculos",
+    "nicho": "jornalismo"
+  },
+  {
+    "conta": "uoloficial",
+    "nome": "UOL",
+    "grupo": "sem grupo",
+    "campo": "veiculos",
+    "nicho": "jornalismo"
+  },
+  {
+    "conta": "cnnbrasil",
+    "nome": "CNN Brasil",
+    "grupo": "sem grupo",
+    "campo": "veiculos",
+    "nicho": "jornalismo"
+  },
+  {
+    "conta": "bandjornalismo",
+    "nome": "Band Jornalismo",
+    "grupo": "sem grupo",
+    "campo": "veiculos",
+    "nicho": "jornalismo"
+  },
+  {
+    "conta": "sbtnews",
+    "nome": "SBT News",
+    "grupo": "sem grupo",
+    "campo": "veiculos",
+    "nicho": "jornalismo"
+  },
+  {
+    "conta": "jornalismorecord",
+    "nome": "Jornalismo Record",
+    "grupo": "sem grupo",
+    "campo": "veiculos",
+    "nicho": "jornalismo"
+  },
+  {
+    "conta": "RedeTv",
+    "nome": "RedeTV",
+    "grupo": "sem grupo",
+    "campo": "veiculos",
+    "nicho": "jornalismo"
+  },
+  {
+    "conta": "Metropolesoficial",
+    "nome": "Metrópoles",
+    "grupo": "sem grupo",
+    "campo": "veiculos",
+    "nicho": "jornalismo"
+  },
+  {
+    "conta": "jovempannews",
+    "nome": "Jovem Pan News",
+    "grupo": "direita",
+    "campo": "direita",
+    "nicho": "jornalismo"
+  },
+  {
+    "conta": "brasil_247",
+    "nome": "Brasil 247",
+    "grupo": "esquerda",
+    "campo": "esquerda",
+    "nicho": "jornalismo"
+  },
+  {
+    "conta": "redetvt",
+    "nome": "TVT",
+    "grupo": "esquerda",
+    "campo": "esquerda",
+    "nicho": "jornalismo"
+  },
+  {
+    "conta": "canalgov",
+    "nome": "Canal Gov",
+    "grupo": "instituicao",
+    "campo": "instituicao",
+    "nicho": "institucional"
+  },
+  {
+    "conta": "secomvc",
+    "nome": "Secom",
+    "grupo": "instituicao",
+    "campo": "instituicao",
+    "nicho": "institucional"
+  },
+  {
+    "conta": "tvbrasil",
+    "nome": "TV Brasil",
+    "grupo": "instituicao",
+    "campo": "instituicao",
+    "nicho": "institucional"
+  },
+  {
+    "conta": "minfazenda",
+    "nome": "Ministério da Fazenda",
+    "grupo": "instituicao",
+    "campo": "instituicao",
+    "nicho": "institucional"
+  },
+  {
+    "conta": "minsaude",
+    "nome": "Ministério da Saúde",
+    "grupo": "instituicao",
+    "campo": "instituicao",
+    "nicho": "institucional"
+  },
+  {
+    "conta": "mineducacao",
+    "nome": "Ministério da Educação",
+    "grupo": "instituicao",
+    "campo": "instituicao",
+    "nicho": "institucional"
+  },
+  {
+    "conta": "TSEJus",
+    "nome": "TSE",
+    "grupo": "instituicao",
+    "campo": "instituicao",
+    "nicho": "institucional"
+  },
+  {
+    "conta": "camaradosdeputados",
+    "nome": "Câmara dos Deputados",
+    "grupo": "instituicao",
+    "campo": "instituicao",
+    "nicho": "institucional"
+  },
+  {
+    "conta": "doutorfran",
+    "nome": "Doutor Fran",
+    "grupo": "sem grupo",
+    "campo": "veiculos",
+    "nicho": "comentario"
+  },
+  {
+    "conta": "techcontraflavio",
+    "nome": "Comunidade Tech contra Flávio Bolsonaro",
+    "grupo": "esquerda",
+    "campo": "esquerda",
+    "nicho": "militancia"
+  },
+  {
+    "conta": "lpzxk642",
+    "nome": "LULA 13 NEWS",
+    "grupo": "esquerda",
+    "campo": "esquerda",
+    "nicho": "militancia"
+  },
+  {
+    "conta": "poly_noticias",
+    "nome": "POLY NOTICIAS",
+    "grupo": "esquerda",
+    "campo": "esquerda",
+    "nicho": "militancia"
+  },
+  {
+    "conta": "senadoramichelle",
+    "nome": "Senadora Michelle Bolsonaro (página de apoio)",
+    "grupo": "direita",
+    "campo": "direita",
+    "nicho": "militancia"
+  },
+  {
+    "conta": "fechadocomjb",
+    "nome": "Fechados com Bolsonaro",
+    "grupo": "direita",
+    "campo": "direita",
+    "nicho": "militancia"
+  },
+  {
+    "conta": "ohfnews",
+    "nome": "OHF News",
+    "grupo": "sem grupo",
+    "campo": "veiculos",
+    "nicho": "jornalismo"
+  }
+]
