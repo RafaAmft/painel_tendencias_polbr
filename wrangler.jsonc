@@ -1,0 +1,29 @@
+{
+  "name": "painel-tendencias-polbr",
+  "main": "worker.js",
+  "compatibility_date": "2026-11-29",
+  "workers_dev": true,
+  "preview_urls": true,
+  "observability": {
+    "enabled": true
+  },
+  "assets": {
+    "directory": "web",
+    "binding": "ASSETS"
+  },
+  "r2_buckets": [
+    {
+      "binding": "ARQUIVO",
+      "bucket_name": "radar-arquivo"
+    }
+  ],
+  "triggers": {
+    "crons": ["5 */3 * * *"]
+  },
+  "vars": {
+    "R2_PREFIX": "polbr",
+    "GITHUB_REPO": "RafaAmft/painel_tendencias_polbr",
+    "GITHUB_WORKFLOW": "coleta.yml",
+    "GITHUB_REF": "main"
+  }
+}
