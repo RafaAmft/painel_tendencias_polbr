@@ -1,4 +1,5 @@
 :root {
+  color-scheme: dark;
   --bg: #0b0e14;
   --superficie: #121721;
   --superficie-2: #181f2c;
@@ -353,6 +354,7 @@ table.matriz th {
   font-family: var(--fonte-mono);
   font-size: 12.5px;
   color: var(--texto);
+  background: transparent;
   border: 1px solid transparent;
   border-radius: 6px;
   padding: 5px 8px;
@@ -363,6 +365,12 @@ table.matriz th {
 .celula-calor:hover,
 .celula-calor[data-sel="true"] {
   border-color: var(--primaria);
+}
+
+table.matriz td:first-child .celula-calor:hover,
+table.matriz td:first-child .celula-calor[data-sel="true"] {
+  background: var(--superficie-2);
+  color: var(--primaria);
 }
 
 /* Pulso */
