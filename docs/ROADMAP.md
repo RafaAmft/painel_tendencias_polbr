@@ -6,9 +6,7 @@ Registro consolidado das pendências operacionais e da evolução analítica pla
 
 ## 1. Pendências Operacionais Abertas (Curto Prazo)
 
-- [ ] **Ativar o gatilho automático de 3h (`GITHUB_PAT` no Cloudflare Worker):**
-  - Gerar um *Fine-grained Personal Access Token* no GitHub com escopo exclusivo em `RafaAmft/painel_tendencias_polbr` e permissão `Actions: Read and write`.
-  - Cadastrar como Secret **`GITHUB_PAT`** em `painel-tendencias-polbr` (Cloudflare → *Settings → Variables and Secrets*).
+- [x] **Ativar o gatilho automático de 3h (`GITHUB_PAT` no Cloudflare Worker):** validado em produção via `/api/relogio` (`ok: true`, `github_http: 200`, ritmo `5 */3 * * *`).
 - [ ] **Revisar `APIFY_TOKEN` da coleta do TikTok:**
   - Na 1ª rodada em produção, a API da Apify respondeu `HTTP 401 Unauthorized` (falha isolada sem impactar as demais fontes).
   - Gerar/atualizar o token válido na conta da Apify e atualizar o Secret `APIFY_TOKEN` no GitHub Actions.
