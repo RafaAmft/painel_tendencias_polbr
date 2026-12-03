@@ -64,14 +64,71 @@ async function dispararColetaGithub(env) {
   return { ok: true, repo, workflow, ref, disparado_em: new Date().toISOString() };
 }
 
+async function diagnosticarRelogio(env) {
+  const token = String(env.GITHUB_PAT || "").trim();
+  const repo = env.GITHUB_REPO || "RafaAmft/painel_tendencias_polbr";
+  const workflow = env.GITHUB_WORKFLOW || "coleta.yml";
+
+  const agora = new Date();
+  const prox = new Date(agora);
+  prox.setUTCMinutes(5, 0, 0);
+  const resto = prox.getUTCHours() % 3;
+  if (resto !== 0 || prox <= agora) {
+    const avanco = resto === 0 ? 3 : 3 - resto;
+    prox.setUTCHours(prox.getUTCHours() + avanco);
+  }
+
+  if (!token) {
+    return {
+      ok: false,
+      pat_configurado: false,
+      ritmo_cron: "5 */3 * * *",
+      proximo_disparo_utc: prox.toISOString(),
+      detalhe: "Segredo GITHUB_PAT não encontrado nas variáveis deste Worker.",
+    };
+  }
+
+  const url = `https://api.github.com/repos/${repo}/actions/workflows/${workflow}`;
+  const resp = await fetch(url, {
+    method: "GET",
+    headers: {
+      Authorization: `Bearer ${token}`,
+      Accept: "application/vnd.github+json",
+      "X-GitHub-Api-Version": "2022-11-28",
+      "User-Agent": "painel-tendencias-polbr-worker/1.0",
+    },
+  });
+
+  if (!resp.ok) {
+    return {
+      ok: false,
+      pat_configurado: true,
+      github_http: resp.status,
+      ritmo_cron: "5 */3 * * *",
+      proximo_disparo_utc: prox.toISOString(),
+      detalhe: `Token presente, mas GitHub API respondeu HTTP ${resp.status} ao consultar ${workflow}.`,
+    };
+  }
+
+  const dados = await resp.json();
+  return {
+    ok: dados.state === "active",
+    pat_configurado: true,
+    github_http: 200,
+    workflow_nome: dados.name,
+    workflow_estado: dados.state,
+    ritmo_cron: "5 */3 * * *",
+    proximo_disparo_utc: prox.toISOString(),
+  };
+}
+
 export default {
   async fetch(request, env) {
     const url = new URL(request.url);
 
     if (url.pathname.startsWith("/api/")) {
       const rota = url.pathname.replace(/^\/api\/+|\/+$/g, "");
-      const spec = ARQUIVOS_ROTA[rota];
-      if (!spec) {
+      if (rota !== "relogio" && !ARQUIVOS_ROTA[rota]) {
         return Response.json({ erro: "Rota de API não encontrada." }, { status: 404 });
       }
       if (request.method !== "GET" && request.method !== "HEAD") {
@@ -95,6 +152,15 @@ export default {
         );
       }
 
+      if (rota === "relogio") {
+        const diag = await diagnosticarRelogio(env);
+        return Response.json(diag, {
+          status: diag.ok ? 200 : 503,
+          headers: { "Cache-Control": "no-store", "X-Content-Type-Options": "nosniff" },
+        });
+      }
+
+      const spec = ARQUIVOS_ROTA[rota];
       const resp = await responderJsonR2(env, spec.arquivo, spec.ttl);
       const headers = new Headers(resp.headers);
       headers.set("X-Content-Type-Options", "nosniff");
