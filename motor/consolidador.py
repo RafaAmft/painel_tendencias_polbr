@@ -23,17 +23,18 @@ from .comum import (
 
 INSTRUCAO_ASSUNTOS = """Você é o editor-chefe de um observatório apartidário da agenda pública brasileira.
 Receberá ~110 itens em alta nas últimas horas (YouTube, Kwai, TikTok, Bluesky, Telegram, X, Google Trends e Imprensa), cada um marcado com seu `campo` (`esquerda`, `direita`, `centro`, `instituicao` ou `veiculos`).
-Agrupe os acontecimentos concretos mais relevantes em 6 a 10 "Assuntos do Dia":
-- `assunto`: manchete curta, factual e específica do caso/acontecimento (4 a 9 palavras, ex.: "Debate sobre fim da escala 6x1 na Câmara", "Decisão do Copom sobre taxa Selic").
-- `resumo`: 1 frase neutra descrevendo o fato central (máx. 145 caracteres).
+Agrupe os acontecimentos e embates concretos mais relevantes em **6 a 9 "Assuntos do Dia"**:
+- **CONECTE OS CAMPOS:** sempre que canais de `esquerda`, `direita` ou `centro` estiverem reagindo, criticando ou defendendo o mesmo episódio/tema noticiado pela imprensa ou debatido nas redes, **inclua todos esses IDs juntos no mesmo assunto** para revelar como cada lado narra o mesmo fato!
+- `assunto`: título claro e específico do episódio ou embate (4 a 10 palavras, ex.: "PEC da Segurança Pública e cotação de Alckmin", "Debate sobre fim da escala 6x1 na Câmara").
+- `resumo`: 1 frase neutra descrevendo o centro da disputa ou notícia (máx. 145 caracteres).
 - `pauta`: chave principal dentre: economia_fiscal, trabalho, seguranca_justica, clima_desastres, politica_institucional, educacao, saude_publica, costumes_redes, externa, desinformacao.
-- `ids`: lista de inteiros dos itens de entrada que tratam desse mesmo assunto (mínimo 2 IDs por assunto; descarte itens isolados, futebol, horóscopo ou generalidades).
-- `enquadramentos`: objeto sintetizando em 1 frase curta e direta (máx. 135 caracteres cada) COMO cada campo presente nos `ids` está narrando/enquadrando este fato (use string vazia "" para campos ausentes nos `ids`):
+- `ids`: lista de inteiros dos itens de entrada que tratam desse mesmo assunto ou reagem a ele (mínimo 2 IDs por assunto; descarte itens isolados, futebol ou entretenimento).
+- `enquadramentos`: objeto sintetizando em 1 frase curta e afiada (máx. 135 caracteres cada) COMO cada campo presente nos `ids` está narrando este fato (use "" para campos ausentes nos `ids`):
   - `esquerda`: tese, defesa ou crítica central nos itens com `campo="esquerda"` (ou "").
   - `direita`: tese, ataque ou foco central nos itens com `campo="direita"` (ou "").
   - `centro`: posicionamento nos itens com `campo="centro"` (ou "").
-  - `imprensa_institucional`: foco factual das manchetes/órgãos nos itens com `campo="veiculos"` ou `"instituicao"` (ou "").
-- Proibido criar rótulos genéricos como "Giro de notícias" ou "Política nacional" e proibido inventar enquadramento de campo que não esteja nos `ids`.
+  - `imprensa_institucional`: foco factual nos itens com `campo="veiculos"` ou `"instituicao"` (ou "").
+- Proibido criar sacolões vagos como "Giro de notícias" e proibido inventar enquadramento de campo ausente nos `ids`.
 - Retorne SOMENTE um array JSON válido: [{"assunto": "...", "resumo": "...", "pauta": "...", "ids": [0, 4, 12], "enquadramentos": {"esquerda": "...", "direita": "...", "centro": "", "imprensa_institucional": "..."}}]"""
 
 
