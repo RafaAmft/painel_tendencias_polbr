@@ -17,9 +17,9 @@ painel_tendencias_polbr/
 │   ├── coletor_mercado.py   # Indicadores (Yahoo Finance + BCB SGS/PTAX) + Manchetes RSS da imprensa
 │   ├── consolidador.py      # Pool ampliado (~115 itens) -> Assuntos do Dia, Matriz Pauta×Campo, Redes e Mercado
 │   └── rodar_ciclo.py       # Orquestrador tolerante a falhas parciais + saúde operacional
-├── web/                     # Interface estática (Cloudflare Pages: `/`, `/redes/`, `/mercado/`)
-├── functions/api/           # Cloudflare Pages Functions (`/api/quadro`, `/api/redes`, `/api/mercado`, `/api/saude`)
-└── workers/gatilho-cron/    # Cloudflare Worker dedicado (`5 */3 * * *`) disparando `coleta.yml`
+├── web/                     # Interface estática (/, /redes/, /mercado/)
+├── worker.js                # Worker unificado: API (/api/* via R2), páginas estáticas e gatilho Cron de 3h
+└── wrangler.jsonc           # Configuração declarativa do Worker, binding R2 (radar-arquivo) e Cron (5 */3 * * *)
 ```
 
 ## Configuração no GitHub (`Settings → Secrets and variables → Actions`)
@@ -32,17 +32,22 @@ painel_tendencias_polbr/
 
 ### Variables
 - `R2_ACCOUNT_ID`: ID da conta Cloudflare
-- `R2_BUCKET`: nome do bucket R2 (pode usar o mesmo bucket existente — os arquivos ficam isolados no prefixo `polbr/`)
+- `R2_BUCKET`: nome do bucket R2 (`radar-arquivo`, isolado sob prefixo `polbr/`)
 - `R2_PREFIX` *(opcional)*: padrão `polbr`
 - `GEMINI_MODEL` *(opcional)*: padrão `gemini-3.5-flash-lite`
 - `TIKTOK_INTERVALO_H` *(opcional)*: padrão `168` (semanal; ajuste para `24` se quiser diário)
 
-## Configuração no Cloudflare Pages
+## Deploy e Gatilho de 3h no Cloudflare Workers
 
-1. Conecte o repositório privado `RafaAmft/painel_tendencias_polbr`.
-2. **Build output directory:** `web` (sem comando de build).
-3. Em **Settings → Functions → R2 bucket bindings**, adicione o binding **`ARQUIVO`** apontando para o seu bucket R2.
-4. *(Opcional)* Para exigir senha/token na API e nas páginas, defina a variável `PAINEL_API_KEY` no Pages e acesse com `?chave=SEU_TOKEN`.
+O arquivo [`wrangler.jsonc`](./wrangler.jsonc) já declara tudo automaticamente no deploy (`npx wrangler deploy`):
+- Páginas estáticas de `web/` (`/`, `/redes/`, `/mercado/`)
+- Rotas `/api/quadro`, `/api/redes`, `/api/mercado` e `/api/saude` conectadas ao bucket R2 **`radar-arquivo`** (binding `ARQUIVO`)
+- Gatilho agendado de 3 em 3 horas (`5 */3 * * *`)
+
+Para ativar o disparo automático de 3h no mesmo Worker:
+1. Gere um **Fine-grained Personal Access Token** no GitHub com acesso somente a `painel_tendencias_polbr` e permissão **Actions: Read and write**.
+2. No painel do Worker na Cloudflare → **Settings → Variables and Secrets → Add** → escolha **Secret**, nome **`GITHUB_PAT`** e cole o token.
+3. *(Opcional)* Para exigir senha de acesso no site/API, adicione a variável `PAINEL_API_KEY` e abra com `?chave=SEU_TOKEN`.
 
 ## Execução local e testes
 
