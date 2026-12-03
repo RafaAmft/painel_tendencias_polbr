@@ -35,7 +35,7 @@ function checarLimiteIp(rota, ip) {
 }
 
 async function dispararColetaGithub(env) {
-  const token = String(env.GITHUB_PAT || "").trim();
+  const token = String(env.GITHUB_PAT || env.GITHUB_TOKEN || "").trim();
   if (!token) {
     console.log("Cron 3h: GITHUB_PAT ainda não configurado nas variáveis do Worker; ignorando disparo.");
     return { ok: false, motivo: "sem_github_pat" };
@@ -65,7 +65,7 @@ async function dispararColetaGithub(env) {
 }
 
 async function diagnosticarRelogio(env) {
-  const token = String(env.GITHUB_PAT || "").trim();
+  const token = String(env.GITHUB_PAT || env.GITHUB_TOKEN || "").trim();
   const repo = env.GITHUB_REPO || "RafaAmft/painel_tendencias_polbr";
   const workflow = env.GITHUB_WORKFLOW || "coleta.yml";
 

@@ -2,6 +2,7 @@
   "name": "painel-tendencias-polbr",
   "main": "worker.js",
   "compatibility_date": "2026-11-29",
+  "keep_vars": true,
   "workers_dev": true,
   "preview_urls": true,
   "observability": {
@@ -19,11 +20,5 @@
   ],
   "triggers": {
     "crons": ["5 */3 * * *"]
-  },
-  "vars": {
-    "R2_PREFIX": "polbr",
-    "GITHUB_REPO": "RafaAmft/painel_tendencias_polbr",
-    "GITHUB_WORKFLOW": "coleta.yml",
-    "GITHUB_REF": "main"
   }
 }
