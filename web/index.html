@@ -38,6 +38,14 @@
     let pautaAtiva = "";
     let campoAtivo = "todos";
     let incluirServico = false;
+    let filtroEnqAssunto = "";
+
+    const EIXOS_ENQ = [
+      { chave: "esquerda", rotulo: "Enquadramento Esquerda", cor: "var(--c-esquerda)", campos: ["esquerda"] },
+      { chave: "direita", rotulo: "Enquadramento Direita", cor: "var(--c-direita)", campos: ["direita"] },
+      { chave: "centro", rotulo: "Enquadramento Centro", cor: "var(--c-centro)", campos: ["centro"] },
+      { chave: "imprensa_institucional", rotulo: "Imprensa & Institucional", cor: "var(--c-instituicao)", campos: ["veiculos", "instituicao"] },
+    ];
 
     function fundoCalor(pct) {
       const val = Number(pct || 0);
@@ -56,10 +64,12 @@
         pautaAtiva = blocoMatriz.linhas[0].id;
       }
 
-      // 1. Assuntos do Dia
+      // 1. Assuntos do Dia + Enquadramento por Campo
       let secaoAssuntos = "";
       if (assuntos.length) {
         const atual = assuntos[indiceAssunto] || assuntos[0];
+        const enqAtual = atual.enquadramentos || {};
+
         const cartoes = assuntos.map((a, idx) => {
           const badgesCampo = CAMPOS.filter((c) => (a.campos || {})[c.id])
             .map(
@@ -67,10 +77,19 @@
                 `<span class="tag"><i class="ponto-campo" style="background:${c.cor}"></i>${esc(c.nome)} ${(a.campos || {})[c.id]}</span>`
             )
             .join("");
+          const enqs = a.enquadramentos || {};
+          const temDisputa = Boolean(enqs.esquerda && enqs.direita);
+          const qtdAngulos = Object.keys(enqs).length;
+          const seloAngulo = temDisputa
+            ? `<span class="selo-disputa">Esq × Dir</span>`
+            : (qtdAngulos >= 2 ? `<span class="tag">${qtdAngulos} ângulos</span>` : "");
           return `
             <button type="button" class="card-assunto" data-selecionado="${idx === indiceAssunto}" data-idx="${idx}">
-              <div style="display:flex;justify-content:space-between;width:100%;gap:8px;align-items:center">
-                <span class="tag">${esc(a.pauta_nome)}</span>
+              <div style="display:flex;justify-content:space-between;width:100%;gap:6px;align-items:center;flex-wrap:wrap">
+                <div style="display:flex;gap:5px;align-items:center">
+                  <span class="tag">${esc(a.pauta_nome)}</span>
+                  ${seloAngulo}
+                </div>
                 <span class="mono" style="font-size:11.5px;color:var(--suave)">${a.total_itens} itens · ${(a.redes || []).join(", ")}</span>
               </div>
               <h3>${esc(a.assunto)}</h3>
@@ -80,7 +99,39 @@
           `;
         }).join("");
 
-        const itensDetalhe = (atual.itens || []).map((it) => `
+        const eixosPresentes = EIXOS_ENQ.filter((ex) => enqAtual[ex.chave]);
+        const eixoFiltradoObj = eixosPresentes.find((ex) => ex.chave === filtroEnqAssunto) || null;
+        if (filtroEnqAssunto && !eixoFiltradoObj) filtroEnqAssunto = "";
+
+        const blocoEnquadramentoHtml = eixosPresentes.length
+          ? `
+            <div style="margin-bottom:6px;display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap">
+              <strong style="font-size:13px">Como cada lado está narrando "${esc(atual.assunto)}"</strong>
+              <span style="font-size:11.5px;color:var(--suave)">${filtroEnqAssunto ? "Filtrando fontes abaixo (clique novamente para ver todas)" : "Clique num ângulo para filtrar as fontes"}</span>
+            </div>
+            <div class="grade-enquadramentos">
+              ${eixosPresentes.map((ex) => {
+                const qtdItensEixo = ex.campos.reduce((acc, c) => acc + Number((atual.campos || {})[c] || 0), 0);
+                return `
+                  <button type="button" class="card-enquadramento" style="--cor-enq:${ex.cor}"
+                    data-ativo="${filtroEnqAssunto === ex.chave}" data-enq="${ex.chave}">
+                    <div class="card-enquadramento-topo">
+                      <span style="color:${ex.cor}">${esc(ex.rotulo)}</span>
+                      <span class="mono" style="color:var(--suave);font-weight:500">${qtdItensEixo} ${qtdItensEixo === 1 ? "item" : "itens"}</span>
+                    </div>
+                    <div class="card-enquadramento-texto">${esc(enqAtual[ex.chave])}</div>
+                  </button>
+                `;
+              }).join("")}
+            </div>
+          `
+          : "";
+
+        const listaItensAssunto = eixoFiltradoObj
+          ? (atual.itens || []).filter((it) => eixoFiltradoObj.campos.includes(it.campo))
+          : (atual.itens || []);
+
+        const itensDetalhe = listaItensAssunto.map((it) => `
           <div class="linha-prov">
             <div>
               <span class="tag"><i class="ponto-campo" style="background:${MAPA_CAMPO_COR[it.campo] || 'var(--c-veiculos)'}"></i>${esc(MAPA_CAMPO_NOME[it.campo] || it.campo)}</span>
@@ -95,16 +146,17 @@
           <section class="painel-card">
             <div class="cabecalho-secao">
               <div>
-                <h2>1. Assuntos do Dia</h2>
-                <p>Acontecimentos concretos agrupados a partir do topo de todas as fontes monitoradas.</p>
+                <h2>1. Assuntos do Dia & Enquadramento por Campo</h2>
+                <p>Acontecimentos concretos do topo das redes e imprensa, com a síntese narrativa de cada espectro.</p>
               </div>
               <span class="tag">${assuntos.length} assuntos ativos</span>
             </div>
             <div class="grade-assuntos">${cartoes}</div>
             <div class="caixa-proveniencia" id="detalhe-assunto">
+              ${blocoEnquadramentoHtml}
               <div class="cabecalho-secao" style="margin-bottom:8px">
-                <strong>Fontes em "${esc(atual.assunto)}"</strong>
-                <span class="mono" style="font-size:12px;color:var(--suave)">${(atual.itens || []).length} registros listados</span>
+                <strong>Fontes verificáveis${eixoFiltradoObj ? ` (${esc(eixoFiltradoObj.rotulo)})` : ` em "${esc(atual.assunto)}"`}</strong>
+                <span class="mono" style="font-size:12px;color:var(--suave)">${listaItensAssunto.length} registros listados</span>
               </div>
               <div>${itensDetalhe}</div>
             </div>
@@ -280,6 +332,13 @@
       el.querySelectorAll("[data-idx]").forEach((b) =>
         b.addEventListener("click", () => {
           indiceAssunto = Number(b.dataset.idx);
+          filtroEnqAssunto = "";
+          renderizar();
+        })
+      );
+      el.querySelectorAll("[data-enq]").forEach((b) =>
+        b.addEventListener("click", () => {
+          filtroEnqAssunto = filtroEnqAssunto === b.dataset.enq ? "" : b.dataset.enq;
           renderizar();
         })
       );

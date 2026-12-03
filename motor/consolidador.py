@@ -22,14 +22,19 @@ from .comum import (
 )
 
 INSTRUCAO_ASSUNTOS = """Você é o editor-chefe de um observatório apartidário da agenda pública brasileira.
-Receberá ~110 itens em alta nas últimas horas (YouTube, Kwai, TikTok, Bluesky, Telegram, X, Google Trends e Imprensa).
+Receberá ~110 itens em alta nas últimas horas (YouTube, Kwai, TikTok, Bluesky, Telegram, X, Google Trends e Imprensa), cada um marcado com seu `campo` (`esquerda`, `direita`, `centro`, `instituicao` ou `veiculos`).
 Agrupe os acontecimentos concretos mais relevantes em 6 a 10 "Assuntos do Dia":
 - `assunto`: manchete curta, factual e específica do caso/acontecimento (4 a 9 palavras, ex.: "Debate sobre fim da escala 6x1 na Câmara", "Decisão do Copom sobre taxa Selic").
-- `resumo`: 1 frase objetiva descrevendo o que está em disputa ou repercussão (máx. 145 caracteres).
+- `resumo`: 1 frase neutra descrevendo o fato central (máx. 145 caracteres).
 - `pauta`: chave principal dentre: economia_fiscal, trabalho, seguranca_justica, clima_desastres, politica_institucional, educacao, saude_publica, costumes_redes, externa, desinformacao.
 - `ids`: lista de inteiros dos itens de entrada que tratam desse mesmo assunto (mínimo 2 IDs por assunto; descarte itens isolados, futebol, horóscopo ou generalidades).
-- Proibido criar rótulos genéricos como "Giro de notícias" ou "Política nacional".
-- Retorne SOMENTE um array JSON válido: [{"assunto": "...", "resumo": "...", "pauta": "...", "ids": [0, 4, 12]}]"""
+- `enquadramentos`: objeto sintetizando em 1 frase curta e direta (máx. 135 caracteres cada) COMO cada campo presente nos `ids` está narrando/enquadrando este fato (use string vazia "" para campos ausentes nos `ids`):
+  - `esquerda`: tese, defesa ou crítica central nos itens com `campo="esquerda"` (ou "").
+  - `direita`: tese, ataque ou foco central nos itens com `campo="direita"` (ou "").
+  - `centro`: posicionamento nos itens com `campo="centro"` (ou "").
+  - `imprensa_institucional`: foco factual das manchetes/órgãos nos itens com `campo="veiculos"` ou `"instituicao"` (ou "").
+- Proibido criar rótulos genéricos como "Giro de notícias" ou "Política nacional" e proibido inventar enquadramento de campo que não esteja nos `ids`.
+- Retorne SOMENTE um array JSON válido: [{"assunto": "...", "resumo": "...", "pauta": "...", "ids": [0, 4, 12], "enquadramentos": {"esquerda": "...", "direita": "...", "centro": "", "imprensa_institucional": "..."}}]"""
 
 
 def _fmt_metrica_curta(item: dict[str, Any]) -> str:
@@ -196,6 +201,36 @@ def _selecionar_pool_assuntos(
     return pool[:115]
 
 
+def _montar_enquadramentos_seguros(
+    enq_bruto: Any,
+    itens_ordenados: list[dict[str, Any]],
+    por_campo: Counter[str],
+) -> dict[str, str]:
+    """Garante que só existam enquadramentos de campos realmente presentes nos itens do assunto."""
+    bruto = enq_bruto if isinstance(enq_bruto, dict) else {}
+
+    def primeiro_titulo(campos_alvo: tuple[str, ...]) -> str:
+        for it in itens_ordenados:
+            if it["campo"] in campos_alvo:
+                return limpar_espacos(it["titulo"], 135)
+        return ""
+
+    saida: dict[str, str] = {}
+    regras = (
+        ("esquerda", ("esquerda",)),
+        ("direita", ("direita",)),
+        ("centro", ("centro",)),
+        ("imprensa_institucional", ("veiculos", "instituicao")),
+    )
+    for chave_enq, campos_alvo in regras:
+        qtd = sum(por_campo[c] for c in campos_alvo)
+        if qtd <= 0:
+            continue
+        texto_llm = limpar_espacos(str(bruto.get(chave_enq) or ""), 140)
+        saida[chave_enq] = texto_llm or primeiro_titulo(campos_alvo)
+    return saida
+
+
 def _assuntos_fallback_local(pool: list[dict[str, Any]], pautas_nomes: dict[str, str]) -> list[dict[str, Any]]:
     """Agrupamento determinístico caso GEMINI_API_KEY não esteja configurada."""
     por_ator_pauta: dict[tuple[str, str], list[int]] = defaultdict(list)
@@ -237,6 +272,7 @@ def _assuntos_fallback_local(pool: list[dict[str, Any]], pautas_nomes: dict[str,
             "pauta_nome": pautas_nomes[pid],
             "total_itens": len(itens),
             "campos": {c: por_campo[c] for c in CAMPOS_ORDEM if por_campo[c]},
+            "enquadramentos": _montar_enquadramentos_seguros({}, itens, por_campo),
             "redes": redes,
             "itens": [
                 {k: it[k] for k in ("campo", "rede", "canal", "titulo", "url", "metrica")}
@@ -311,6 +347,7 @@ def _gerar_assuntos_do_dia(pool: list[dict[str, Any]], pautas_nomes: dict[str, s
             "pauta_nome": pautas_nomes[pid],
             "total_itens": len(itens),
             "campos": {c: por_campo[c] for c in CAMPOS_ORDEM if por_campo[c]},
+            "enquadramentos": _montar_enquadramentos_seguros(row.get("enquadramentos"), itens, por_campo),
             "redes": redes,
             "itens": [
                 {k: it[k] for k in ("campo", "rede", "canal", "titulo", "url", "metrica")}
@@ -594,7 +631,13 @@ def consolidar(etapas_execucao: list[dict[str, Any]] | None = None) -> dict[str,
         "gerado_em": iso_utc(ref),
         "volumes": quadro["meta"]["volumes"],
         "assuntos": [
-            {"assunto": a["assunto"], "pauta": a["pauta"], "total_itens": a["total_itens"], "campos": a["campos"]}
+            {
+                "assunto": a["assunto"],
+                "pauta": a["pauta"],
+                "total_itens": a["total_itens"],
+                "campos": a["campos"],
+                "enquadramentos": a.get("enquadramentos") or {},
+            }
             for a in assuntos
         ],
         "matriz_youtube": quadro["matriz"]["youtube"]["linhas"],

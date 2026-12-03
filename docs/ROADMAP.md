@@ -15,12 +15,11 @@ Registro consolidado das pendências operacionais e da evolução analítica pla
 
 ## 2. Próximas Evoluções de Produto (Priorizadas)
 
-### Fase A — Enquadramento por Campo nos *Assuntos do Dia* (*Framing*)
-- Aproveitar a chamada única já existente ao Gemini em `motor/consolidador.py` (custo adicional zero) para extrair, em cada *Assunto do Dia* multi-campo:
-  - **Ângulo Esquerda / Base:** síntese de 1 frase de como os canais desse campo narram o episódio.
-  - **Ângulo Direita / Oposição:** síntese de 1 frase do argumento central nesse campo.
-  - **Ângulo Imprensa / Institucional:** foco factual predominante nos veículos e órgãos oficiais.
-- Exibir lado a lado ao clicar no card do assunto na página inicial (`/`).
+### Fase A — Enquadramento por Campo nos *Assuntos do Dia* (*Framing*) ✅ Concluída
+- Implantado em `motor/consolidador.py` e `web/index.html` aproveitando a mesma chamada única do Gemini (custo adicional zero) com trava anti-alucinação (só exibe enquadramento dos campos realmente presentes nos itens do assunto) e filtro clicável de fontes verificáveis:
+  - **Enquadramento Esquerda:** síntese de 1 frase de como os canais desse campo narram o episódio.
+  - **Enquadramento Direita:** síntese de 1 frase do argumento central nesse campo.
+  - **Enquadramento Centro / Imprensa & Institucional:** posicionamento e foco factual nos veículos e órgãos oficiais.
 
 ### Fase B — Memória Temporal: Delta de 24h / 7d e Contágio de Agenda
 - Consumir os retratos históricos já gravados a cada 3h em `s3://radar-arquivo/polbr/arquivo/YYYY-MM-DD/HHMM.json`:

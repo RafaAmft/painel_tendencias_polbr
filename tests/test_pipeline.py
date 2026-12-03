@@ -151,6 +151,11 @@ class TestClassificadorEConsolidador(unittest.TestCase):
             self.assertTrue((saida / "redes.json").exists())
             self.assertTrue((saida / "mercado.json").exists())
             self.assertGreaterEqual(len(quadro["assuntos"]), 1)
+            primeiro = quadro["assuntos"][0]
+            self.assertIn("enquadramentos", primeiro)
+            self.assertIn("esquerda", primeiro["enquadramentos"])
+            self.assertIn("direita", primeiro["enquadramentos"])
+            self.assertNotIn("centro", primeiro["enquadramentos"])
             self.assertEqual(len(quadro["matriz"]["youtube"]["linhas"]), 10)
             self.assertGreaterEqual(len(quadro["pulso"]), 2)
 
