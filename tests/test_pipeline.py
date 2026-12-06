@@ -167,7 +167,72 @@ class TestClassificadorEConsolidador(unittest.TestCase):
             self.assertGreaterEqual(len(an["overperforming"]), 1)
             self.assertEqual(len(an["foco_campos"]), 5)
             self.assertIn("economia_fiscal", an["series_pautas"])
+            self.assertIn("economia_fiscal", an["lead_lag"])
+
+    def test_analytics_v2_1_grade_bluesky_2_estagios_e_blindspots(self) -> None:
+        from motor import analytics
+
+        # 1. Filtro de programas genéricos vs cortes/lives temáticas
+        self.assertTrue(analytics.eh_titulo_programa_generico("FAST NEWS - 2° EDIÇÃO - 06/12/26"))
+        self.assertTrue(analytics.eh_titulo_programa_generico("Assista à íntegra do Jornal da Record | 05/12/2026"))
+        self.assertTrue(analytics.eh_titulo_programa_generico("FAROESTE À BRASILEIRA, MELHORES MOMENTOS | DOMINGO 06/12/26"))
+        self.assertTrue(analytics.eh_titulo_programa_generico("LIVE youtube.com/live/fbeW0lM"))
+        self.assertTrue(analytics.eh_titulo_programa_generico("LULA AO VIVO"))
+        self.assertFalse(analytics.eh_titulo_programa_generico("Gilmar propõe a Fachin regra que pode tirar caso Master da Segunda Turma | BOLETIM CNN"))
+        self.assertFalse(analytics.eh_titulo_programa_generico("Presidente Lula e Janones falam com o Exército"))
+        self.assertFalse(analytics.eh_titulo_programa_generico("Senado aprova projeto que proíbe ultraprocessados em escolas | Jornal da Band"))
+
+        # 2. Contextualização de sinal aberto via Bluesky/Imprensa
+        ctx, pautas_b, atores_b = analytics._contextualizar_termo_com_bluesky_imprensa(
+            "#Escala6x1",
+            midias_enriq=[{
+                "rede": "Bluesky", "tipo": "debate", "campo": "veiculos", "canal": "Folha",
+                "titulo": "Câmara acelera debate sobre PEC do fim da escala 6x1",
+                "over_score": 2.4, "eh_programa_grade": False,
+                "pautas": ["trabalho"], "atores": ["Erika Hilton"],
+            }],
+            manchetes_cl=[],
+        )
+        self.assertIn("Folha", ctx)
+        self.assertEqual(pautas_b, ["trabalho"])
+        self.assertEqual(atores_b, ["Erika Hilton"])
+
+        # 3. Agrupamento em 2 estágios (Ancorar -> Vincular) + Blindspot de episódio concreto
+        pool_mock = [
+            {"campo": "veiculos", "rede": "Imprensa", "canal": "G1", "conta": "g1", "titulo": "Cúpula do Mercosul registra embate entre Lula e Milei", "url": "https://g1", "metrica": "G1", "over_score": 1.0, "baseline_canal": 0.0, "pautas": ["externa"], "atores": ["Lula", "Javier Milei"]},
+            {"campo": "veiculos", "rede": "Bluesky", "canal": "Poder360", "conta": "poder360", "titulo": "Milei reage a discurso de Lula no Mercosul", "url": "https://bsky/1", "metrica": "80 ♥", "over_score": 2.5, "baseline_canal": 25.0, "pautas": ["externa"], "atores": ["Lula", "Javier Milei"]},
+            {"campo": "direita", "rede": "YouTube", "canal": "Canal D1", "conta": "d1", "titulo": "MILEI ENQUADRA LULA AO VIVO NA CÚPULA!", "url": "https://yt/1", "metrica": "4.000/h", "over_score": 3.2, "baseline_canal": 900.0, "pautas": ["externa"], "atores": ["Lula", "Javier Milei"]},
+            {"campo": "direita", "rede": "Telegram", "canal": "Canal D2", "conta": "d2", "titulo": "Recado duro da Argentina no bloco sul-americano", "url": "https://t.me/2", "metrica": "9.000 views", "over_score": 1.9, "baseline_canal": 4000.0, "pautas": ["externa"], "atores": ["Javier Milei"]},
+            {"campo": "esquerda", "rede": "Bluesky", "canal": "Canal E1", "conta": "e1", "titulo": "Debate sobre fim da escala 6x1 avança", "url": "https://bsky/2", "metrica": "120 ♥", "over_score": 2.8, "baseline_canal": 30.0, "pautas": ["trabalho"], "atores": ["Erika Hilton"]},
+            {"campo": "esquerda", "rede": "YouTube", "canal": "Canal E2", "conta": "e2", "titulo": "Trabalhadores pressionam Câmara pela PEC 6x1", "url": "https://yt/2", "metrica": "2.100/h", "over_score": 2.1, "baseline_canal": 800.0, "pautas": ["trabalho"], "atores": ["Erika Hilton"]},
+        ]
+        respostas_llm = [
+            # Estágio 1: descobre episódio Mercosul apenas com itens 0 e 2, deixando 1 e 3 órfãos
+            [{"assunto": "Confronto entre Lula e Milei no Mercosul", "resumo": "Tensão diplomática na cúpula.", "pauta": "externa", "termos_chave": ["mercosul", "milei", "cupula"], "ids": [0, 2], "enquadramentos": {"direita": "Exalta resposta de Milei.", "imprensa_institucional": "Registra tensão diplomática."}}],
+            # Estágio 2: vincula órfãos 1 e 3 ao assunto idx=0
+            {"vinculos": [{"id": 1, "idx": 0}, {"id": 3, "idx": 0}], "enquadramentos_extras": {}},
+        ]
+        with (
+            mock.patch.dict("os.environ", {"GEMINI_API_KEY": "chave-teste"}, clear=False),
+            mock.patch.object(analytics, "_chamar_gemini_json", side_effect=respostas_llm),
+        ):
+            assuntos_v2 = analytics._gerar_assuntos_calibrados(pool_mock, {"externa": "Exterior e geopolítica", "trabalho": "Trabalho e renda"})
+
+        self.assertEqual(len(assuntos_v2), 1)
+        self.assertEqual(assuntos_v2[0]["total_itens"], 4)  # subiu de 2 para 4 graças ao Estágio 2!
+
+        blindspots = analytics._detectar_blindspots(
+            assuntos_calibrados=assuntos_v2,
+            todos_debate=[],
+            pautas_nomes={"externa": "Exterior e geopolítica", "trabalho": "Trabalho e renda"},
+        )
+        self.assertEqual(len(blindspots), 1)
+        self.assertEqual(blindspots[0]["tipo_blindspot"], "episodio")
+        self.assertEqual(blindspots[0]["ponto_cego_de"], "esquerda")
+        self.assertEqual(blindspots[0]["direita_vozes"], 2)
+        self.assertEqual(blindspots[0]["esquerda_vozes"], 0)
 
 
 if __name__ == "__main__":
     unittest.main()
+

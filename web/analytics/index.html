@@ -7,9 +7,80 @@
   <title>Painel Tendências · PolBR — Analytics & Inteligência</title>
   <link rel="stylesheet" href="/assets/estilo.css">
   <style>
+    .barra-guia-topo {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+      background: color-mix(in srgb, var(--primaria) 10%, var(--superficie));
+      border: 1px solid color-mix(in srgb, var(--primaria) 35%, var(--borda));
+      border-radius: var(--raio);
+      padding: 12px 16px;
+      margin-bottom: 16px;
+    }
+    .botao-guia {
+      font: inherit;
+      font-size: 12.5px;
+      font-weight: 700;
+      color: var(--texto);
+      background: var(--superficie-2);
+      border: 1px solid var(--primaria);
+      border-radius: 999px;
+      padding: 6px 14px;
+      cursor: pointer;
+      transition: background 0.15s;
+    }
+    .botao-guia:hover {
+      background: color-mix(in srgb, var(--primaria) 22%, var(--superficie-2));
+    }
+    .grade-guia {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(265px, 1fr));
+      gap: 12px;
+      margin-top: 12px;
+    }
+    .card-guia {
+      background: var(--superficie-2);
+      border: 1px solid var(--borda);
+      border-radius: 8px;
+      padding: 12px 14px;
+      font-size: 12.5px;
+      line-height: 1.48;
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+    }
+    .card-guia strong {
+      color: var(--primaria);
+      font-size: 13px;
+    }
+    details.ajuda-secao {
+      background: color-mix(in srgb, var(--superficie-2) 78%, var(--bg));
+      border: 1px dashed var(--borda);
+      border-radius: 8px;
+      padding: 8px 12px;
+      margin-bottom: 14px;
+      font-size: 12.5px;
+      line-height: 1.5;
+      color: var(--suave);
+    }
+    details.ajuda-secao summary {
+      cursor: pointer;
+      font-weight: 600;
+      color: var(--primaria);
+      user-select: none;
+    }
+    details.ajuda-secao .conteudo-ajuda {
+      margin-top: 8px;
+      color: var(--texto);
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+      gap: 10px;
+    }
     .grade-foco {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      grid-template-columns: repeat(auto-fit, minmax(205px, 1fr));
       gap: 10px;
     }
     .card-foco {
@@ -40,7 +111,7 @@
       margin-bottom: 8px;
       display: flex;
       flex-direction: column;
-      gap: 4px;
+      gap: 5px;
     }
     .alerta-item:last-child {
       margin-bottom: 0;
@@ -81,6 +152,20 @@
       color: var(--primaria);
       border: 1px solid var(--primaria);
     }
+    .faixa-leadlag {
+      background: color-mix(in srgb, var(--primaria) 9%, var(--bg));
+      border: 1px solid var(--borda);
+      border-left: 3px solid var(--primaria);
+      border-radius: 8px;
+      padding: 10px 13px;
+      margin-bottom: 12px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+      font-size: 13px;
+    }
     .grafico-box {
       background: var(--superficie-2);
       border: 1px solid var(--borda);
@@ -105,6 +190,48 @@
     .card-over:hover {
       border-color: var(--primaria);
     }
+    .linha-ator-bayes {
+      display: grid;
+      grid-template-columns: 185px 1fr 135px 250px;
+      align-items: center;
+      gap: 12px;
+      padding: 7px 0;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.04);
+    }
+    .linha-ator-bayes:last-child {
+      border-bottom: none;
+    }
+    @media (max-width: 900px) {
+      .linha-ator-bayes {
+        grid-template-columns: 1fr;
+        gap: 6px;
+      }
+    }
+    .termometro-div {
+      position: relative;
+      height: 8px;
+      border-radius: 999px;
+      background: linear-gradient(90deg, rgba(239,68,68,0.45) 0%, rgba(148,163,184,0.22) 50%, rgba(59,130,246,0.45) 100%);
+      border: 1px solid var(--borda);
+    }
+    .termometro-div::before {
+      content: "";
+      position: absolute;
+      left: 50%;
+      top: -3px;
+      bottom: -3px;
+      width: 1px;
+      background: rgba(255, 255, 255, 0.35);
+    }
+    .ponto-div {
+      position: absolute;
+      top: 50%;
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      transform: translate(-50%, -50%);
+      border: 1.5px solid #fff;
+    }
   </style>
 </head>
 <body>
@@ -114,7 +241,7 @@
     <div id="app" class="aviso-estado">Carregando motor de Analytics & Inteligência…</div>
 
     <footer class="rodape-global">
-      <span><strong>Motor Acadêmico Paralelo:</strong> Overperforming Score (CrowdTangle/Hotham), Teto Paritário 20×20 (máx. 1/conta), Pontos Cegos (Ground News), Z-Score de Explosão e Suavização Bayesiana (α = 25).</span>
+      <span><strong>Motor Acadêmico Paralelo v2.1:</strong> Overperforming Score (média aparada + prior m0=3), Paridade 20×20 (máx. 1/conta, sem programas genéricos), Agrupamento em 2 Estágios, Blindspots por Fato, Z-Score 42h e Suavização Bayesiana (α = 25).</span>
       <span class="mono" id="rodape-meta"></span>
     </footer>
   </main>
@@ -144,14 +271,15 @@
     let filtroEnq = "";
     let pautaGrafico = "politica_institucional";
     let fonteGrafico = "yt"; // "yt" | "rd"
-    let filtroCampoOver = "todos";
+    let filtroCampoOver = "debate_politico";
+    let guiaAberto = localStorage.getItem("polbr_guia_analytics") !== "fechado";
 
     function desenharGraficoSerie(pontos, prefixo) {
       if (!pontos || pontos.length < 2) {
         return `<div style="padding:20px;color:var(--suave);text-align:center">Acumulando rodadas para traçar série temporal…</div>`;
       }
       const larg = 860;
-      const alt = 220;
+      const alt = 225;
       const padL = 42, padR = 16, padT = 16, padB = 28;
       const wUtil = larg - padL - padR;
       const hUtil = alt - padT - padB;
@@ -164,7 +292,8 @@
           ]
         : [
             { k: "rd_esq", cor: "var(--c-esquerda)", nome: "Esquerda (Bluesky+TG)" },
-            { k: "rd_dir", cor: "var(--c-direita)", nome: "Direita (Bluesky+TG)" },
+            { k: "rd_dir", cor: "var(--c-direita)", nome: "Direita (Telegram)" },
+            { k: "rd_veic", cor: "var(--c-veiculos)", nome: "Veículos (Bluesky+TG)" },
           ];
 
       let maxY = 10;
@@ -213,6 +342,52 @@
       `;
     }
 
+    function renderizarGuiaGeral() {
+      const corpo = guiaAberto
+        ? `
+          <div class="grade-guia">
+            <div class="card-guia">
+              <strong>1. Múltiplo Overperforming (ex.: 12,3×)</strong>
+              <span>Compara a tração atual da publicação contra o <em>histórico normal da própria conta</em> (média aparada dos últimos 40 posts). <strong>1,0×</strong> é o desempenho habitual do canal; <strong>5,0×+</strong> significa que aquele tema furou a própria bolha.</span>
+            </div>
+            <div class="card-guia">
+              <strong>2. Paridade 20×20 & Máx. 1 por Conta</strong>
+              <span>Impede que canais que postam 5 vídeos por dia monopolizem a síntese da IA. Entram até 20 vozes da Esquerda e 20 da Direita (piso ≥ 0,75×), sempre de canais distintos, barrando íntegras de TV/lives genéricas sem tema.</span>
+            </div>
+            <div class="card-guia">
+              <strong>3. Sensor Simétrico: Bluesky × Telegram</strong>
+              <span>No Brasil, Imprensa, Instituições e Esquerda usam o <strong>Bluesky</strong> como feed instantâneo (substituto aberto do X), enquanto a Direita concentra texto rápido no <strong>Telegram</strong>. Normalizar cada conta dentro da sua rede coloca ambos na mesma régua.</span>
+            </div>
+            <div class="card-guia">
+              <strong>4. Foco (%) & Entropia Temática (H)</strong>
+              <span>Mede se um campo está falando de um único assunto ou espalhado nas 10 pautas. <strong>Foco ≥ 45%</strong> indica coordenação ou crise dominante; <strong>Foco ≤ 28%</strong> indica agenda pulverizada (comum na imprensa geral).</span>
+            </div>
+            <div class="card-guia">
+              <strong>5. Explosão Temporal (Z-Score em 42h)</strong>
+              <span>Compara a fatia atual de uma pauta com a média e oscilação das últimas 14 rodadas (~42h). <strong>Z ≥ +1,8</strong> aponta aceleração anormal; <strong>Z ≥ +2,3</strong> indica explosão aguda de agenda.</span>
+            </div>
+            <div class="card-guia">
+              <strong>6. Pontos Cegos & Atores Bayesianos</strong>
+              <span><strong>Pontos Cegos</strong> revelam acontecimentos cobertos por imprensa + um campo, mas ignorados pelo campo oposto. Nos <strong>Atores</strong>, o freio Bayesiano (α = 25) evita que 1 menção isolada num grupo pequeno distorça o ranking.</span>
+            </div>
+          </div>
+        `
+        : "";
+
+      return `
+        <div class="barra-guia-topo">
+          <div>
+            <strong style="font-size:14px">Guia de Leitura das Métricas Acadêmicas</strong>
+            <div style="font-size:12.5px;color:var(--suave)">Referência rápida para interpretar cada indicador deste painel paralelo (além das dicas em cada seção).</div>
+          </div>
+          <button type="button" class="botao-guia" id="btn-toggle-guia">
+            ${guiaAberto ? "Ocultar Guia Geral" : "📘 Abrir Guia das Métricas"}
+          </button>
+          ${corpo}
+        </div>
+      `;
+    }
+
     function renderizar() {
       if (!D) return;
       const meta = D.meta || {};
@@ -224,30 +399,31 @@
       const focoHtml = (D.foco_campos || []).map((f) => {
         const cor = MAPA_CAMPO_COR[f.campo] || "var(--primaria)";
         const nome = MAPA_CAMPO_NOME[f.campo] || f.campo;
-        const regime = f.foco_pct >= 45 ? "Foco concentrado" : f.foco_pct >= 28 ? "Moderado" : "Agenda pulverizada";
+        const regime = f.foco_pct >= 45 ? "Agenda concentrada" : f.foco_pct >= 28 ? "Foco moderado" : "Agenda pulverizada";
         return `
           <div class="card-foco" style="--cor-c:${cor}">
             <div style="display:flex;justify-content:space-between;align-items:center">
               <strong style="color:${cor};font-size:12.5px;text-transform:uppercase">${esc(nome)}</strong>
               <span class="mono" style="font-size:13px;font-weight:700">${f.foco_pct.toFixed(0)}% foco</span>
             </div>
-            <div style="font-size:12px;color:var(--suave)">${regime} (H=${f.entropia})</div>
+            <div style="font-size:12px;color:var(--suave)">${regime} · dispersão H=${f.entropia}</div>
             <div style="font-size:12.5px;margin-top:2px">Líder: <strong>${esc(f.pauta_lider)}</strong> (${f.lider_pct}%)</div>
           </div>
         `;
       }).join("");
 
-      // 2. Explosões Temporais (Bursts Z-Score) & Pontos Cegos (Blindspots)
+      // 1b. Explosões Temporais (Bursts Z-Score com gatilho clicável)
       const bursts = D.bursts || [];
       const burstsHtml = bursts.length
         ? bursts.map((b) => {
             const rotuloTipo = b.tipo === "explosao" ? "EXPLOSÃO" : b.tipo === "subindo" ? "ACELERANDO" : "ESFRIANDO";
             const sinal = b.delta_pp > 0 ? "+" : "";
             const corC = MAPA_CAMPO_COR[b.campo] || "var(--c-veiculos)";
+            const gat = b.gatilho;
             return `
               <div class="alerta-item">
                 <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap">
-                  <div style="display:flex;gap:6px;align-items:center">
+                  <div style="display:flex;gap:6px;align-items:center;flex-wrap:wrap">
                     <span class="badge-burst" data-tipo="${esc(b.tipo)}">${rotuloTipo} · Z=${b.z_score > 0 ? "+" : ""}${b.z_score}</span>
                     <span class="tag"><i class="ponto-campo" style="background:${corC}"></i>${esc(MAPA_CAMPO_NOME[b.campo] || b.campo)}</span>
                     <span class="tag">${esc(b.plataforma)}</span>
@@ -255,37 +431,44 @@
                   <span class="mono" style="font-size:12px;font-weight:700">${b.media_base_pct}% → ${b.atual_pct}% (${sinal}${b.delta_pp} pp)</span>
                 </div>
                 <strong style="font-size:13.5px">${esc(b.pauta_nome)}</strong>
+                ${gat ? `<a href="${esc(gat.url)}" target="_blank" rel="noopener" style="font-size:12px;color:var(--suave)">Puxado por: <strong>${esc(gat.canal)}</strong> (${Number(gat.over_score).toFixed(1)}×) — ${esc(gat.titulo)}</a>` : ""}
               </div>
             `;
           }).join("")
         : `<div style="color:var(--suave);font-size:13px">Nenhuma anomalia brusca (|Z| ≥ 1,8) nesta janela; agenda dentro da banda normal das últimas 42h.</div>`;
 
+      // 1c. Pontos Cegos (Blindspots baseados em episódios concretos + consolidado multi-rede)
       const blindspots = D.blindspots || [];
       const blindspotsHtml = blindspots.length
         ? blindspots.map((bl) => {
             const quemIgnora = bl.ponto_cego_de === "esquerda" ? "Ponto Cego na Esquerda" : "Ponto Cego na Direita";
             const corDom = MAPA_CAMPO_COR[bl.dominante];
-            const exLink = (bl.exemplos || [])[0];
+            const ehEpisodio = bl.tipo_blindspot === "episodio";
+            const seloTipo = ehEpisodio ? "Fato Concreto" : "Tema Multi-Rede";
+            const metricaDirEsq = (bl.esquerda_vozes !== undefined && ehEpisodio)
+              ? `<span style="color:var(--c-esquerda)">Esq ${bl.esquerda_vozes}</span> · <span style="color:var(--c-direita)">Dir ${bl.direita_vozes}</span> · <span style="color:var(--suave)">Imp ${bl.imprensa_vozes || 0}</span>`
+              : `<span style="color:var(--c-esquerda)">Esq ${bl.esquerda_pct}%</span> × <span style="color:var(--c-direita)">Dir ${bl.direita_pct}%</span>`;
+            const exsHtml = (bl.exemplos || []).slice(0, 2).map((ex) =>
+              `<a href="${esc(ex.url)}" target="_blank" rel="noopener" style="font-size:12px;color:var(--suave);display:block">↳ ${esc(ex.canal)} — ${esc(ex.titulo)}</a>`
+            ).join("");
             return `
               <div class="alerta-item">
                 <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap">
-                  <div style="display:flex;gap:6px;align-items:center">
+                  <div style="display:flex;gap:6px;align-items:center;flex-wrap:wrap">
                     <span class="selo-disputa">${esc(quemIgnora)}</span>
-                    <span class="tag">${esc(bl.plataforma)}</span>
+                    <span class="tag">${seloTipo}</span>
+                    ${bl.plataforma ? `<span class="tag">${esc(bl.plataforma)}</span>` : ""}
                   </div>
-                  <span class="mono" style="font-size:12px">
-                    <span style="color:var(--c-esquerda)">Esq ${bl.esquerda_pct}%</span> ×
-                    <span style="color:var(--c-direita)">Dir ${bl.direita_pct}%</span>
-                  </span>
+                  <span class="mono" style="font-size:12px">${metricaDirEsq}</span>
                 </div>
-                <strong style="font-size:13.5px;color:${corDom}">${esc(bl.pauta_nome)} (diferença de ${bl.diferenca_pp} pp)</strong>
-                ${exLink ? `<a href="${esc(exLink.url)}" target="_blank" rel="noopener" style="font-size:12px;color:var(--suave)">Exemplo: ${esc(exLink.canal)} — ${esc(exLink.titulo)}</a>` : ""}
+                <strong style="font-size:13.5px;color:${corDom}">${esc(bl.pauta_nome)}</strong>
+                ${exsHtml}
               </div>
             `;
           }).join("")
-        : `<div style="color:var(--suave);font-size:13px">Sem assimetrias extremas de cobertura nesta rodada.</div>`;
+        : `<div style="color:var(--suave);font-size:13px">Todos os episódios principais desta rodada tiveram cobertura bilateral mínima entre Esquerda e Direita.</div>`;
 
-      // 3. Assuntos do Dia Calibrados (Pool Paritário 20x20 + Overperforming + Máx 1/conta)
+      // 2. Assuntos do Dia Calibrados (2 Estágios: Ancorar -> Vincular)
       let secaoAssuntosV2 = "";
       if (assuntos.length) {
         const atual = assuntos[idxAssunto] || assuntos[0];
@@ -355,21 +538,31 @@
         `).join("");
 
         const pc = aud.por_campo || {};
+        const pr = aud.por_rede || {};
+        const totalVozesAgrupadas = assuntos.reduce((s, a) => s + Number(a.total_itens || 0), 0);
         secaoAssuntosV2 = `
           <section class="painel-card">
             <div class="cabecalho-secao">
               <div>
-                <h2>2. Assuntos do Dia — Filtro Acadêmico Calibrado (Paralelo)</h2>
-                <p>Pool sem monopólio de canal (máx. 1/conta, piso ≥ 0,75×): Esq ${pc.esquerda || 0} · Dir ${pc.direita || 0} · Inst ${pc.instituicao || 0} · Veíc ${pc.veiculos || 0} · Sinais ${pc.sinal_aberto || 0}.</p>
+                <h2>2. Assuntos do Dia — Filtro Paritário 20×20 em 2 Estágios</h2>
+                <p>Pool calibrado (${aud.total_pool || 0} itens, máx. 1/conta, ${aud.filtrados_programa_grade || 0} programas genéricos barrados): Esq ${pc.esquerda || 0} · Dir ${pc.direita || 0} · Centro ${pc.centro || 0} · Inst ${pc.instituicao || 0} · Veíc ${pc.veiculos || 0} · Sinais ${pc.sinal_aberto || 0} | Bluesky ${pr.Bluesky || 0} · Telegram ${pr.Telegram || 0} · YT ${pr.YouTube || 0}.</p>
               </div>
-              <span class="tag">${assuntos.length} assuntos calibrados</span>
+              <span class="tag">${assuntos.length} assuntos · ${totalVozesAgrupadas} vozes conectadas</span>
             </div>
+            <details class="ajuda-secao">
+              <summary>💡 Como ler esta seção (Agrupamento em 2 Estágios + Enquadramento)</summary>
+              <div class="conteudo-ajuda">
+                <div><strong>Estágio 1 (Ancoragem):</strong> A IA identifica os acontecimentos concretos do dia cruzando imprensa, Bluesky, Trends e vídeos que bateram a meta do próprio canal.</div>
+                <div><strong>Estágio 2 (Vinculação):</strong> Uma segunda passagem varre as reações irônicas ou laterais do pool (usando atores + contexto) para conectar todas as bolhas ao mesmo card.</div>
+                <div><strong>Interação:</strong> Clique em qualquer card de assunto e depois clique num dos blocos de <em>Enquadramento</em> (Esquerda, Direita, Imprensa) para filtrar as fontes daquele lado.</div>
+              </div>
+            </details>
             <div class="grade-assuntos">${cardsAssuntos}</div>
             <div class="caixa-proveniencia">
               ${enqHtml}
               <div class="cabecalho-secao" style="margin-bottom:8px">
-                <strong>Fontes verificáveis com múltiplo Overperforming</strong>
-                <span class="mono" style="font-size:12px;color:var(--suave)">${fontesLista.length} canais distintos</span>
+                <strong>Fontes verificáveis conectadas a este episódio ${eixoAtivo ? `(filtrado: ${esc(eixoAtivo.rotulo)})` : ""}</strong>
+                <span class="mono" style="font-size:12px;color:var(--suave)">exibindo ${fontesLista.length} de ${atual.total_itens} canais distintos</span>
               </div>
               <div>${fontesHtml}</div>
             </div>
@@ -377,56 +570,84 @@
         `;
       }
 
-      // 4. Série Temporal & Lead-Lag (Quem Pautou Quem)
+      // 3. Série Temporal & Lead-Lag (Quem Pautou Quem)
       const pautasOficiais = D.pautas_oficiais || [];
       if (!pautasOficiais.some((p) => p.id === pautaGrafico) && pautasOficiais.length) {
         pautaGrafico = pautasOficiais[0].id;
       }
       const serieAtual = ((D.series_pautas || {})[pautaGrafico]) || [];
+      const infoLeadLag = (((D.lead_lag || {})[pautaGrafico]) || {})[fonteGrafico] || {};
+      const deltas12h = infoLeadLag.deltas_12h || {};
+      const chavesDelta = fonteGrafico === "yt"
+        ? [["yt_esq", "Esq", "var(--c-esquerda)"], ["yt_dir", "Dir", "var(--c-direita)"], ["yt_veic", "Veíc", "var(--c-veiculos)"]]
+        : [["rd_esq", "Esq", "var(--c-esquerda)"], ["rd_dir", "Dir", "var(--c-direita)"], ["rd_veic", "Veíc (Bluesky+TG)", "var(--c-veiculos)"]];
+
+      const pillsDelta = chavesDelta.map(([k, rot, cor]) => {
+        const d = Number(deltas12h[k] || 0);
+        const seta = d > 0.4 ? "▲ +" : d < -0.4 ? "▼ " : "• ";
+        return `<span class="tag mono"><i class="ponto-campo" style="background:${cor}"></i>${rot} 12h: ${seta}${d.toFixed(1)} pp</span>`;
+      }).join("");
+
       const opcoesPauta = pautasOficiais.map(
         (p) => `<option value="${esc(p.id)}" ${p.id === pautaGrafico ? "selected" : ""}>${esc(p.nome)}</option>`
       ).join("");
 
-      // 5. Leaderboard Overperforming (Quem furou a própria bolha)
-      const listaOver = (D.overperforming || []).filter(
-        (it) => filtroCampoOver === "todos" || it.campo === filtroCampoOver
-      );
-      const overHtml = listaOver.map((it) => {
-        const cor = MAPA_CAMPO_COR[it.campo] || "var(--c-veiculos)";
-        return `
-          <a class="card-over" href="${esc(it.url)}" target="_blank" rel="noopener">
-            <div style="display:flex;justify-content:space-between;align-items:center;gap:8px">
-              <div style="display:flex;gap:5px;align-items:center">
-                <span class="tag"><strong>${esc(it.rede)}</strong></span>
-                <span class="tag"><i class="ponto-campo" style="background:${cor}"></i>${esc(MAPA_CAMPO_NOME[it.campo] || it.campo)}</span>
-              </div>
-              <span class="badge-over">${Number(it.over_score).toFixed(2)}× média</span>
-            </div>
-            <strong style="font-size:13.5px;line-height:1.35">${esc(it.titulo)}</strong>
-            <div style="display:flex;justify-content:space-between;align-items:center;font-size:11.5px;color:var(--suave);margin-top:auto">
-              <span>${esc(it.canal)}</span>
-              <span class="mono">atual ${esc(it.metrica)} · base ${Number(it.baseline_canal).toLocaleString("pt-BR")} (n=${it.n_historico})</span>
-            </div>
-          </a>
-        `;
-      }).join("");
+      // 4. Leaderboard Overperforming (padrão: Debate Político sem programas genéricos)
+      const listaOver = (D.overperforming || []).filter((it) => {
+        if (filtroCampoOver === "todos") return true;
+        if (filtroCampoOver === "debate_politico") return ["esquerda", "centro", "direita"].includes(it.campo);
+        return it.campo === filtroCampoOver;
+      });
+      const overHtml = listaOver.length
+        ? listaOver.map((it) => {
+            const cor = MAPA_CAMPO_COR[it.campo] || "var(--c-veiculos)";
+            return `
+              <a class="card-over" href="${esc(it.url)}" target="_blank" rel="noopener">
+                <div style="display:flex;justify-content:space-between;align-items:center;gap:8px">
+                  <div style="display:flex;gap:5px;align-items:center">
+                    <span class="tag"><strong>${esc(it.rede)}</strong></span>
+                    <span class="tag"><i class="ponto-campo" style="background:${cor}"></i>${esc(MAPA_CAMPO_NOME[it.campo] || it.campo)}</span>
+                  </div>
+                  <span class="badge-over">${Number(it.over_score).toFixed(2)}× média</span>
+                </div>
+                <strong style="font-size:13.5px;line-height:1.35">${esc(it.titulo)}</strong>
+                <div style="display:flex;justify-content:space-between;align-items:center;font-size:11.5px;color:var(--suave);margin-top:auto">
+                  <span>${esc(it.canal)}</span>
+                  <span class="mono">atual ${esc(it.metrica)} · normal ${Number(it.baseline_canal).toLocaleString("pt-BR")} (n=${it.n_historico})</span>
+                </div>
+              </a>
+            `;
+          }).join("")
+        : `<div style="color:var(--suave);font-size:13px">Nenhum item neste recorte na rodada atual.</div>`;
 
-      // 6. Atores com Suavização Bayesiana
+      // 5. Atores com Suavização Bayesiana + Termômetro Divergente Visual
       const atores = D.atores_bayesianos || [];
       const maxInd = Math.max(1, ...atores.map((a) => Number(a.indice_bayes || 0)));
       const atoresHtml = atores.map((a) => {
         const larg = (v) => ((Number(v || 0) / maxInd) * 100).toFixed(1) + "%";
         const inc = Number(a.inclinacao_dir_esq || 0);
-        const txtInc = inc > 0.45 ? `Dir +${inc.toFixed(1)}` : inc < -0.45 ? `Esq ${inc.toFixed(1)}` : "Transversal";
-        const corInc = inc > 0.45 ? "var(--c-direita)" : inc < -0.45 ? "var(--c-esquerda)" : "var(--suave)";
+        const pos = a.posicao_barra !== undefined ? Number(a.posicao_barra) : Math.round(50 + Math.max(-42, Math.min(42, (inc / 3) * 42)));
+        const corPonto = inc > 0.45 ? "var(--c-direita)" : inc < -0.45 ? "var(--c-esquerda)" : "#e2e8f0";
+        const rotuloHum = a.rotulo_inclinacao || (inc > 0.45 ? `Mais na Direita` : inc < -0.45 ? `Mais na Esquerda` : "Transversal");
         return `
-          <div class="linha-ator">
-            <div style="font-weight:600;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">${esc(a.nome)}</div>
-            <div class="barra-empilhada">
-              ${CAMPOS.map((c) => `<div title="${c.nome}: ${a[c.id]}% (suavizado)" style="width:${larg(a[c.id])};background:${c.cor}"></div>`).join("")}
+          <div class="linha-ator-bayes">
+            <div style="font-weight:600;overflow:hidden;text-overflow:ellipsis;white-space:nowrap" title="${esc(a.nome)}">
+              ${esc(a.nome)}
             </div>
-            <div class="mono" style="font-size:11.5px;text-align:right;color:${corInc}">
-              ${txtInc} <span style="color:var(--suave)">(${a.mencoes_brutas})</span>
+            <div class="barra-empilhada" title="Participação suavizada somando os 5 campos (índice=${a.indice_bayes})">
+              ${CAMPOS.map((c) => `<div title="${c.nome}: ${a[c.id]}% dos posts desse campo" style="width:${larg(a[c.id])};background:${c.cor}"></div>`).join("")}
+            </div>
+            <div title="Balanço Esquerda (vermelho) vs Direita (azul)">
+              <div style="display:flex;justify-content:space-between;font-size:10px;color:var(--suave);margin-bottom:2px">
+                <span>Esq</span><span>Dir</span>
+              </div>
+              <div class="termometro-div">
+                <span class="ponto-div" style="left:${pos}%;background:${corPonto}"></span>
+              </div>
+            </div>
+            <div style="font-size:12px;text-align:right;color:${corPonto}">
+              <strong>${esc(rotuloHum)}</strong>
+              <span class="mono" style="color:var(--suave);margin-left:4px">(${a.mencoes_brutas} menções)</span>
             </div>
           </div>
         `;
@@ -435,18 +656,28 @@
       const app = document.getElementById("app");
       app.className = "";
       app.innerHTML = `
+        ${renderizarGuiaGeral()}
+
         <section class="painel-card">
           <div class="cabecalho-secao">
             <div>
               <h2>1. Temperatura, Explosões Temporais & Pontos Cegos</h2>
-              <p>Entropia temática (CAP), anomalias sobre a média móvel de 42h (Kleinberg/Z-Score) e assimetrias Esq × Dir (Ground News).</p>
+              <p>Grau de foco de cada campo, mudanças bruscas nas últimas 42h e fatos ignorados por um dos polos.</p>
             </div>
-            <span class="tag">${meta.rodadas_na_serie || 0} rodadas na série · ${meta.contas_com_baseline || 0} canais com baseline</span>
+            <span class="tag">${meta.rodadas_na_serie || 0} rodadas na série · ${meta.contas_com_baseline || 0} canais com histórico</span>
           </div>
+          <details class="ajuda-secao">
+            <summary>💡 Como ler Foco, Bursts e Pontos Cegos</summary>
+            <div class="conteudo-ajuda">
+              <div><strong>Cartões de Foco (%):</strong> Mostram quão concentrado cada campo está no YouTube. Acima de <strong>45%</strong> significa que quase metade da tração daquele campo girou em torno de 1 única pauta; abaixo de <strong>28%</strong> indica pauta espalhada (H próximo de 1).</div>
+              <div><strong>Mudanças Bruscas (Bursts Z):</strong> Comparam o percentual de agora com a faixa normal das últimas 42h. <strong>Z ≥ +2,3 (EXPLOSÃO)</strong> é um salto raro fora da curva; abaixo aparece o link exato que puxou a alta.</div>
+              <div><strong>Pontos Cegos (Blindspots):</strong> Priorizam <em>Fatos Concretos</em> cobertos por ≥ 3 vozes (Imprensa + um campo) onde o campo adversário ficou em silêncio (0 menções ou razão ≥ 4:1), evitando distorções de redes pequenas.</div>
+            </div>
+          </details>
           <div class="grade-foco" style="margin-bottom:16px">${focoHtml}</div>
           <div class="grade-dupla">
             <div>
-              <h3 style="margin:0 0 8px;font-size:13.5px;color:var(--suave);text-transform:uppercase;letter-spacing:0.04em">Mudanças Bruscas de Ritmo (Bursts)</h3>
+              <h3 style="margin:0 0 8px;font-size:13.5px;color:var(--suave);text-transform:uppercase;letter-spacing:0.04em">Mudanças Bruscas de Ritmo (Bursts 42h)</h3>
               ${burstsHtml}
             </div>
             <div>
@@ -462,7 +693,7 @@
           <div class="cabecalho-secao">
             <div>
               <h2>3. Evolução Temporal & Quem Pautou Quem (Lead-Lag)</h2>
-              <p>Trajetória da fatia de atenção (%) por campo ao longo das rodadas de 3h.</p>
+              <p>Trajetória da fatia de atenção (%) a cada 3h e leitura automática de qual campo acelerou primeiro.</p>
             </div>
             <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center">
               <select id="sel-pauta-grafico">${opcoesPauta}</select>
@@ -472,11 +703,23 @@
               </div>
             </div>
           </div>
+          <details class="ajuda-secao">
+            <summary>💡 Como ler este gráfico e as duas fontes</summary>
+            <div class="conteudo-ajuda">
+              <div><strong>Eixo vertical (%):</strong> Fatia da atenção daquele campo dedicada à pauta selecionada em cada rodada de 3h (de 0% a 100%).</div>
+              <div><strong>YouTube vs. Bluesky+Telegram:</strong> Em <em>Bluesky+Telegram</em>, a curva de Veículos e Esquerda reflete o pulso instantâneo do Bluesky, enquanto a Direita reflete os canais do Telegram — ideal para ver se uma notícia nasceu na imprensa/texto antes de virar vídeo no YouTube.</div>
+              <div><strong>Variação 12h (pp):</strong> Diferença em pontos percentuais frente a 4 rodadas atrás (12 horas).</div>
+            </div>
+          </details>
+          <div class="faixa-leadlag">
+            <div><strong>Leitura 48h:</strong> ${esc(infoLeadLag.resumo || "Selecione uma pauta para inspecionar a trajetória.")}</div>
+            <div style="display:flex;gap:6px;flex-wrap:wrap">${pillsDelta}</div>
+          </div>
           <div class="grafico-box">
-            <div style="display:flex;gap:14px;margin-bottom:8px;font-size:12px;color:var(--suave)">
+            <div style="display:flex;gap:14px;margin-bottom:8px;font-size:12px;color:var(--suave);flex-wrap:wrap">
               <span><i class="ponto-campo" style="background:var(--c-esquerda);margin-right:5px"></i>Esquerda</span>
               <span><i class="ponto-campo" style="background:var(--c-direita);margin-right:5px"></i>Direita</span>
-              ${fonteGrafico === "yt" ? `<span><i class="ponto-campo" style="background:var(--c-veiculos);margin-right:5px"></i>Veículos</span>` : ""}
+              <span><i class="ponto-campo" style="background:var(--c-veiculos);margin-right:5px"></i>Veículos ${fonteGrafico === "rd" ? "(Bluesky + Telegram)" : "(YouTube)"}</span>
             </div>
             ${desenharGraficoSerie(serieAtual, fonteGrafico)}
           </div>
@@ -486,26 +729,49 @@
           <div class="cabecalho-secao">
             <div>
               <h2>4. Radar Overperforming — Quem Furou a Própria Bolha</h2>
-              <p>Publicações ranqueadas pelo múltiplo sobre a média aparada histórica do próprio canal (máx. 1 por conta).</p>
+              <p>Publicações temáticas que mais superaram o desempenho normal do próprio canal (sem íntegras/programas genéricos de grade).</p>
             </div>
             <div class="grupo-botoes">
+              <button type="button" class="botao-chip" data-ativo="${filtroCampoOver === 'debate_politico'}" data-co="debate_politico">Debate Político (Esq·Centro·Dir)</button>
               <button type="button" class="botao-chip" data-ativo="${filtroCampoOver === 'todos'}" data-co="todos">Todos</button>
               ${CAMPOS.map((c) => `<button type="button" class="botao-chip" data-ativo="${filtroCampoOver === c.id}" data-co="${c.id}">${esc(c.nome)}</button>`).join("")}
             </div>
           </div>
+          <details class="ajuda-secao">
+            <summary>💡 Como ler os cartões de Overperforming</summary>
+            <div class="conteudo-ajuda">
+              <div><strong>Selo verde (ex.: 12,3× média):</strong> Quantas vezes a publicação atual superou o ritmo habitual daquele mesmo perfil (suavizado para contas com poucos posts, <code>n</code>).</div>
+              <div><strong>Filtro padrão (Debate Político):</strong> Foca direto em políticos, influenciadores e mídia engajada (Esq · Centro · Dir) para que campanhas oficiais ou portais gigantes não escondam quem está viralizando na disputa política.</div>
+              <div><strong>Higiene de dados:</strong> Títulos genéricos de expediente (ex.: <em>"Íntegra do Jornal"</em>, <em>"Fast News - 2ª Edição"</em>, <em>"Live"</em> sem pauta) são removidos automaticamente.</div>
+            </div>
+          </details>
           <div class="grade-over">${overHtml}</div>
         </section>
 
         <section class="painel-card">
           <div class="cabecalho-secao">
             <div>
-              <h2>5. Atores em Evidência — Suavização Bayesiana (Empirical Bayes α=25)</h2>
-              <p>Elimina falsos picos em amostras pequenas e mede a inclinação relativa entre Direita e Esquerda.</p>
+              <h2>5. Atores em Evidência — Peso Real & Balanço Esquerda × Direita</h2>
+              <p>Ranking com freio estatístico contra amostras pequenas (Empirical Bayes α = 25) e termômetro de quem está pautando cada nome.</p>
             </div>
           </div>
+          <details class="ajuda-secao">
+            <summary>💡 Como ler a Barra Colorida e o Termômetro Esq × Dir</summary>
+            <div class="conteudo-ajuda">
+              <div><strong>Barra colorida (esquerda):</strong> Mostra o tamanho real do ator na agenda somando os 5 campos. Graças ao amortecedor Bayesiano (+25 posts de piso), 1 menção isolada num grupo pequeno não infla a barra artificialmente.</div>
+              <div><strong>Termômetro Esq ◄──●──► Dir:</strong> Quando a bolinha está no centro, os dois polos falam do ator na mesma proporção (<strong>Transversal</strong>, ex.: Lula). Bolinha à direita = assunto puxado muito mais pela Direita; à esquerda = puxado mais pela Esquerda.</div>
+              <div><strong>Rótulo em vezes (ex.: 4,5×):</strong> Traduz exatamente quantas vezes mais um campo está citando aquele personagem em relação ao campo adversário nesta rodada.</div>
+            </div>
+          </details>
           <div>${atoresHtml}</div>
         </section>
       `;
+
+      document.getElementById("btn-toggle-guia")?.addEventListener("click", () => {
+        guiaAberto = !guiaAberto;
+        localStorage.setItem("polbr_guia_analytics", guiaAberto ? "aberto" : "fechado");
+        renderizar();
+      });
 
       app.querySelectorAll("[data-idx]").forEach((b) =>
         b.addEventListener("click", () => {
@@ -544,10 +810,10 @@
         const m = D.meta || {};
         atualizarStatusGlobal(
           m.gerado_em,
-          `Analytics Paralelo · ${m.rodadas_na_serie || 0} rodadas históricas · ${m.contas_com_baseline || 0} canais calibrados`
+          `Analytics v2.1 · ${m.rodadas_na_serie || 0} rodadas históricas · ${m.contas_com_baseline || 0} canais calibrados`
         );
         document.getElementById("rodape-meta").textContent =
-          `Paridade 20×20 · Piso ≥ 0,75× · Máx 1/conta · Bayes α=25`;
+          `Paridade 20×20 · 2 Estágios LLM · Sem grade genérica · Bayes α = 25`;
         renderizar();
       } catch (erro) {
         document.getElementById("app").textContent = `Aguardando dados em /api/analytics: ${erro.message}`;
