@@ -69,6 +69,7 @@ export function montarCabecalhoGlobal(paginaAtiva) {
   if (!el) return;
   const abas = [
     { id: "quadro", rotulo: "Quadro Geral", href: "/" },
+    { id: "analytics", rotulo: "Analytics", href: "/analytics/" },
     { id: "redes", rotulo: "Redes (72h)", href: "/redes/" },
     { id: "mercado", rotulo: "Mercado & Imprensa", href: "/mercado/" },
   ];

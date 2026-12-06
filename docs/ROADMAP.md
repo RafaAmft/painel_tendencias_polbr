@@ -21,10 +21,11 @@ Registro consolidado das pendências operacionais e da evolução analítica pla
   - **Enquadramento Direita:** síntese de 1 frase do argumento central nesse campo.
   - **Enquadramento Centro / Imprensa & Institucional:** posicionamento e foco factual nos veículos e órgãos oficiais.
 
-### Fase B — Memória Temporal: Delta de 24h / 7d e Contágio de Agenda
-- Consumir os retratos históricos já gravados a cada 3h em `s3://radar-arquivo/polbr/arquivo/YYYY-MM-DD/HHMM.json`:
-  - Mostrar variação percentual (`▲ +X,X pp vs 24h`) nas células da **Matriz Pauta × Campo** e no ranking de **Atores em Evidência**.
-  - Criar visão `/historico/` com série temporal das 10 pautas (7d / 30d) e identificação de qual campo/rede puxou cada pauta primeiro.
+### Fase B — Painel Acadêmico Paralelo & Memória Temporal (`/analytics/`) ✅ Em operação paralela
+- Implantado em `motor/analytics.py` e `web/analytics/index.html` (`/analytics/` + `/api/analytics`), rodando lado a lado com o Quadro Geral (`/`) na mesma coleta de 3h e pré-semeado com 33 rodadas reais (`dados/semente/`):
+  - **Filtro Acadêmico Calibrado nos Assuntos do Dia:** paridade `20 Esquerda × 20 Direita` com piso mínimo de tração (`≥ 0,75×`), teto anti-monopólio (`máx. 1 item por conta`) e *Overperforming Score* por canal com suavização Empirical Bayes ($m_0 = 3$).
+  - **Sinais de Inteligência & Dinâmica de Agenda:** Termômetro de Foco/Entropia de Shannon por campo (CAP), detecção de explosões temporais (*Bursts* via Z-Score em janela móvel de 42h), *Pontos Cegos* (*Blindspots* `Esq × Dir`), gráfico interativo de evolução temporal (*Lead-Lag*), ranking *Overperforming* e Atores com suavização Empirical Bayes ($\alpha = 25$).
+- **Próximo passo da Fase B:** após período de observação comparativa entre `/` e `/analytics/`, avaliar unificação do filtro calibrado no Quadro Geral principal e adição de deltas de 7d/30d nas células da Matriz Pauta × Campo.
 
 ### Fase C — Alertas Ativos de "Furo de Bolha" (Bot Privado no Telegram)
 - Disparar resumo curto via Bot API do Telegram apenas em anomalias relevantes:

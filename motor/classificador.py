@@ -221,8 +221,8 @@ class ClassificadorAgenda:
                 if exc.code == 429 and tent < 2:
                     time.sleep(15 * (tent + 1))
                     continue
-                if exc.code in (500, 502, 503, 504) and tent == 0:
-                    time.sleep(3)
+                if exc.code in (500, 502, 503, 504) and tent < 2:
+                    time.sleep(6 * (tent + 1))
                     continue
                 detalhe = " ".join(exc.read().decode("utf-8", errors="replace").split())[:220]
                 print(f"[classificador] aviso HTTP {exc.code}: {detalhe}")
@@ -257,6 +257,7 @@ class ClassificadorAgenda:
         dia = self._dia_utc()
         novos = 0
         chamadas_rodada = 0
+        erros_consecutivos = 0
 
         for ini in range(0, len(chaves), TAMANHO_LOTE):
             if self._chamadas_hoje() >= self.teto_dia:
@@ -276,8 +277,12 @@ class ClassificadorAgenda:
             if resposta is None:
                 self.metricas_sessao["erros"] += 1
                 self._somar_uso(chamadas=1, erros=1)
-                break
+                erros_consecutivos += 1
+                if erros_consecutivos >= 2:
+                    break
+                continue
 
+            erros_consecutivos = 0
             self._somar_uso(chamadas=1, itens=len(resposta))
             for idx, k in enumerate(fatia):
                 if idx in resposta:

@@ -3,6 +3,8 @@ from __future__ import annotations
 
 import json
 import os
+import time
+import urllib.error
 import urllib.parse
 import urllib.request
 from collections import Counter, defaultdict
@@ -303,20 +305,31 @@ def _gerar_assuntos_do_dia(pool: list[dict[str, Any]], pautas_nomes: dict[str, s
         "contents": [{"role": "user", "parts": [{"text": json.dumps(entrada, ensure_ascii=False)}]}],
         "generationConfig": {"responseMimeType": "application/json"},
     }
-    try:
-        req = urllib.request.Request(
-            url,
-            data=json.dumps(corpo, ensure_ascii=False).encode("utf-8"),
-            headers={"Content-Type": "application/json"},
-            method="POST",
-        )
-        with urllib.request.urlopen(req, timeout=50) as resp:
-            bruto = json.loads(resp.read().decode("utf-8"))
-        arr = json.loads(bruto["candidates"][0]["content"]["parts"][0]["text"])
-        if not isinstance(arr, list):
-            return _assuntos_fallback_local(pool, pautas_nomes)
-    except Exception as exc:  # noqa: BLE001
-        print(f"[consolidador] aviso agrupamento Gemini falhou ({exc}); usando agrupamento local.")
+    arr: list[Any] | None = None
+    for tentativa in range(3):
+        try:
+            req = urllib.request.Request(
+                url,
+                data=json.dumps(corpo, ensure_ascii=False).encode("utf-8"),
+                headers={"Content-Type": "application/json"},
+                method="POST",
+            )
+            with urllib.request.urlopen(req, timeout=55) as resp:
+                bruto = json.loads(resp.read().decode("utf-8"))
+            parsed = json.loads(bruto["candidates"][0]["content"]["parts"][0]["text"])
+            if isinstance(parsed, list):
+                arr = parsed
+            break
+        except urllib.error.HTTPError as exc:
+            if exc.code in (429, 500, 502, 503, 504) and tentativa < 2:
+                time.sleep(6 * (tentativa + 1))
+                continue
+            print(f"[consolidador] aviso agrupamento Gemini HTTP {exc.code}; usando agrupamento local.")
+            break
+        except Exception as exc:  # noqa: BLE001
+            print(f"[consolidador] aviso agrupamento Gemini falhou ({exc}); usando agrupamento local.")
+            break
+    if not arr:
         return _assuntos_fallback_local(pool, pautas_nomes)
 
     assuntos: list[dict[str, Any]] = []
@@ -496,7 +509,7 @@ def consolidar(etapas_execucao: list[dict[str, Any]] | None = None) -> dict[str,
         lote_textos.append((g.get("termo") or "", g.get("contexto") or []))
     for x in x_raw:
         lote_textos.append(x.get("termo") or "")
-    for m in manchetes_raw[:45]:
+    for m in manchetes_raw:
         lote_textos.append((m.get("titulo") or "", [m.get("resumo") or ""]))
 
     clf.preparar_lote(lote_textos)
@@ -651,6 +664,26 @@ def consolidar(etapas_execucao: list[dict[str, Any]] | None = None) -> dict[str,
         ],
     }
     gravar_json(pasta_arq / f"{ref.strftime('%H%M')}.json", retrato)
+
+    # 5. Painel Paralelo de Analytics Acadêmico (/analytics/ -> polbr/analytics.json)
+    try:
+        from .analytics import gerar_painel_analytics
+
+        gerar_painel_analytics(
+            ref_dt=ref,
+            pautas_nomes=clf.pautas_nomes,
+            yt_cl=yt_cl,
+            kwai_cl=kwai_cl,
+            tiktok_cl=tiktok_cl,
+            redes_cl=redes_cl,
+            google_cl=google_cl,
+            x_cl=x_cl,
+            manchetes_cl=manchetes_cl,
+            quadro_matriz=quadro["matriz"],
+            pasta_saida=PASTA_SAIDA,
+        )
+    except Exception as exc:  # noqa: BLE001
+        print(f"[consolidador] aviso em analytics paralelo ({type(exc).__name__}: {exc})")
 
     print(
         f"[consolidador] pronto: {len(assuntos)} assuntos (pool={len(pool_assuntos)}), "

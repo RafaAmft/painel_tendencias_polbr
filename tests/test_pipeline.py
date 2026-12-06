@@ -148,6 +148,9 @@ class TestClassificadorEConsolidador(unittest.TestCase):
                 quadro = consolidador.consolidar(etapas_execucao=[{"etapa": "teste", "ok": True}])
 
             self.assertTrue((saida / "quadro.json").exists())
+            self.assertTrue((saida / "analytics.json").exists())
+            self.assertTrue((saida / "baselines_canais.json").exists())
+            self.assertTrue((saida / "serie_historica.jsonl").exists())
             self.assertTrue((saida / "redes.json").exists())
             self.assertTrue((saida / "mercado.json").exists())
             self.assertGreaterEqual(len(quadro["assuntos"]), 1)
@@ -158,6 +161,12 @@ class TestClassificadorEConsolidador(unittest.TestCase):
             self.assertNotIn("centro", primeiro["enquadramentos"])
             self.assertEqual(len(quadro["matriz"]["youtube"]["linhas"]), 10)
             self.assertGreaterEqual(len(quadro["pulso"]), 2)
+
+            an = json.loads((saida / "analytics.json").read_text(encoding="utf-8"))
+            self.assertEqual(an["meta"]["auditoria_pool"]["max_por_conta"], 1)
+            self.assertGreaterEqual(len(an["overperforming"]), 1)
+            self.assertEqual(len(an["foco_campos"]), 5)
+            self.assertIn("economia_fiscal", an["series_pautas"])
 
 
 if __name__ == "__main__":

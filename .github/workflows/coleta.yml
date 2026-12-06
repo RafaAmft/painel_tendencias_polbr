@@ -52,7 +52,7 @@ jobs:
             polbr-estado-${{ github.ref_name }}-
             polbr-estado-main-
 
-      - name: Restaurar histórico rodadas.jsonl do R2 (se configurado)
+      - name: Restaurar estado acumulativo (rodadas, baselines e série) do R2
         if: vars.R2_BUCKET != ''
         continue-on-error: true
         env:
@@ -66,8 +66,10 @@ jobs:
           R2_PREFIX: ${{ vars.R2_PREFIX || 'polbr' }}
         run: |
           mkdir -p dados/saida
-          aws s3 cp "s3://$R2_BUCKET/$R2_PREFIX/rodadas.jsonl" dados/saida/rodadas.jsonl \
-            --endpoint-url "$R2_ENDPOINT" --no-progress || true
+          for arq in rodadas.jsonl baselines_canais.json serie_historica.jsonl; do
+            aws s3 cp "s3://$R2_BUCKET/$R2_PREFIX/$arq" "dados/saida/$arq" \
+              --endpoint-url "$R2_ENDPOINT" --no-progress || true
+          done
 
       - name: Executar ciclo completo de coleta e consolidação
         env:
@@ -101,7 +103,7 @@ jobs:
           if [ "${{ github.ref_name }}" != "main" ]; then
             DESTINO="${R2_PREFIX}-preview"
           fi
-          for arq in quadro.json redes.json mercado.json saude.json rodadas.jsonl; do
+          for arq in quadro.json analytics.json redes.json mercado.json saude.json rodadas.jsonl baselines_canais.json serie_historica.jsonl; do
             if [ -f "dados/saida/$arq" ]; then
               aws s3 cp "dados/saida/$arq" "s3://$R2_BUCKET/$DESTINO/$arq" \
                 --endpoint-url "$R2_ENDPOINT" --no-progress

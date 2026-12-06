@@ -7,6 +7,7 @@ import { responderJsonR2 } from "./lib/edge_r2.js";
 
 const ARQUIVOS_ROTA = {
   quadro: { arquivo: "quadro.json", ttl: 120 },
+  analytics: { arquivo: "analytics.json", ttl: 120 },
   redes: { arquivo: "redes.json", ttl: 120 },
   mercado: { arquivo: "mercado.json", ttl: 120 },
   saude: { arquivo: "saude.json", ttl: 60 },
