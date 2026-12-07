@@ -15,7 +15,7 @@ from . import (
     coletor_youtube,
     consolidador,
 )
-from .comum import PASTA_SAIDA, agora_utc, gravar_json, iso_utc, ler_json
+from .comum import PASTA_COLETA, PASTA_SAIDA, agora_utc, gravar_json, iso_utc, ler_json
 
 
 def _executar_etapa(nome: str, fn: Callable[[], dict[str, Any]]) -> dict[str, Any]:
@@ -46,6 +46,30 @@ def _executar_etapa(nome: str, fn: Callable[[], dict[str, Any]]) -> dict[str, An
         }
 
 
+def _cobertura_redes(inicio_ciclo: Any) -> tuple[dict[str, Any] | None, list[dict[str, Any]]]:
+    """Lê o diagnóstico por conta que o coletor de redes gravou nesta rodada (None se a etapa falhou)."""
+    pacote = ler_json(PASTA_COLETA / "redes.json") or {}
+    # Um redes.json de rodada anterior não descreve esta rodada
+    if (pacote.get("gerado_em") or "") < iso_utc(inicio_ciclo):
+        return None, []
+    return pacote.get("cobertura"), pacote.get("diagnostico_contas") or []
+
+
+def _cobertura_compacta(cobertura: dict[str, Any] | None) -> dict[str, Any] | None:
+    """Só os números, para o histórico de rodadas ficar enxuto."""
+    if not cobertura:
+        return None
+    return {
+        "versao_coletor": cobertura.get("versao_coletor"),
+        "por_rede": {
+            rede: {k: r[k] for k in ("monitoradas", "entregaram", "itens", "por_status")}
+            | {"entregaram_por_campo": {c: v["entregaram"] for c, v in r["por_campo"].items()}}
+            for rede, r in (cobertura.get("por_rede") or {}).items()
+        },
+        "alertas": len(cobertura.get("alertas") or []),
+    }
+
+
 def executar_ciclo(pular_kwai: bool = False, forcar_tiktok: bool = False) -> dict[str, Any]:
     inicio_ciclo = agora_utc()
     t0_total = time.monotonic()
@@ -73,6 +97,7 @@ def executar_ciclo(pular_kwai: bool = False, forcar_tiktok: bool = False) -> dic
     })
 
     fim_ciclo = agora_utc()
+    cobertura_redes, diagnostico_redes = _cobertura_redes(inicio_ciclo)
     registro_rodada = {
         "iniciado_em": iso_utc(inicio_ciclo),
         "concluido_em": iso_utc(fim_ciclo),
@@ -82,6 +107,7 @@ def executar_ciclo(pular_kwai: bool = False, forcar_tiktok: bool = False) -> dic
         "volumes": quadro["meta"]["volumes"],
         "classificador": quadro["meta"]["classificador"],
         "etapas": etapas,
+        "cobertura_redes": _cobertura_compacta(cobertura_redes),
     }
 
     # Mantém histórico enxuto em rodadas.jsonl (últimas 240 rodadas ≈ 30 dias em ritmo de 3h)
@@ -108,6 +134,10 @@ def executar_ciclo(pular_kwai: bool = False, forcar_tiktok: bool = False) -> dic
         "status": "ok" if registro_rodada["etapas_ok"] >= len(etapas) - 1 else "degradado",
         "ultima_rodada": registro_rodada,
         "historico_recente": historico[-16:],
+        # Por que cada conta de Bluesky/Telegram entregou ou não itens nesta rodada (ver coletor_redes.py)
+        "cobertura_redes": cobertura_redes,
+        "alertas_cobertura": (cobertura_redes or {}).get("alertas") or [],
+        "diagnostico_contas_redes": diagnostico_redes,
     }
     gravar_json(PASTA_SAIDA / "saude.json", saude, indent=2)
     print(f"\n=== Ciclo concluído em {registro_rodada['duracao_total_s']}s ({registro_rodada['etapas_ok']}/{len(etapas)} etapas OK) ===")
