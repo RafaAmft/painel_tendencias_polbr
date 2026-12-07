@@ -15,23 +15,33 @@ from . import (
     coletor_youtube,
     consolidador,
 )
-from .comum import PASTA_COLETA, PASTA_SAIDA, agora_utc, gravar_json, iso_utc, ler_json
+from .comum import PASTA_SAIDA, agora_utc, gravar_json, iso_utc
 
 
-def _executar_etapa(nome: str, fn: Callable[[], dict[str, Any]]) -> dict[str, Any]:
+def _executar_etapa(nome: str, fn: Callable[[], dict[str, Any]], pacotes: dict[str, dict[str, Any]]) -> dict[str, Any]:
+    """Roda um coletor isolando falhas. Guarda o pacote devolvido em `pacotes[nome]`."""
     t0 = time.monotonic()
     print(f"\n=== Etapa: {nome} ===")
     try:
         res = fn() or {}
+        pacotes[nome] = res
         dur = round(time.monotonic() - t0, 2)
         qtd = len(res.get("itens") or res.get("indicadores") or res.get("google_trends") or [])
-        return {
+        etapa = {
             "etapa": nome,
             "ok": True,
             "ativo": bool(res.get("ativo", True)),
             "duracao_s": dur,
             "itens": qtd,
         }
+        # A etapa terminou sem exceção, mas a fonte pode ter falhado por dentro (ver motor/diagnostico.py)
+        saude = res.get("saude_fonte")
+        if saude:
+            etapa["fonte"] = saude.get("status")
+            if saude.get("motivo"):
+                etapa["fonte_motivo"] = saude["motivo"]
+                print(f"[rodar_ciclo] {nome}: fonte {saude.get('status')} ({saude['motivo']})")
+        return etapa
     except Exception as exc:  # noqa: BLE001
         dur = round(time.monotonic() - t0, 2)
         erro_txt = f"{type(exc).__name__}: {str(exc)[:160]}"
@@ -40,19 +50,30 @@ def _executar_etapa(nome: str, fn: Callable[[], dict[str, Any]]) -> dict[str, An
             "etapa": nome,
             "ok": False,
             "ativo": False,
+            "fonte": "falhou",
             "duracao_s": dur,
             "itens": 0,
             "erro": erro_txt,
         }
 
 
-def _cobertura_redes(inicio_ciclo: Any) -> tuple[dict[str, Any] | None, list[dict[str, Any]]]:
-    """Lê o diagnóstico por conta que o coletor de redes gravou nesta rodada (None se a etapa falhou)."""
-    pacote = ler_json(PASTA_COLETA / "redes.json") or {}
-    # Um redes.json de rodada anterior não descreve esta rodada
-    if (pacote.get("gerado_em") or "") < iso_utc(inicio_ciclo):
-        return None, []
-    return pacote.get("cobertura"), pacote.get("diagnostico_contas") or []
+# Fontes com diagnóstico por conta (cobertura + diagnostico_contas no pacote do coletor)
+FONTES_POR_CONTA = ("youtube", "kwai", "redes")
+
+
+def _cobertura_fontes(pacotes: dict[str, dict[str, Any]], inicio_ciclo: Any) -> dict[str, Any]:
+    """Cobertura e diagnóstico por conta de cada fonte, só do que foi coletado nesta rodada."""
+    saida: dict[str, Any] = {}
+    for fonte in FONTES_POR_CONTA:
+        pacote = pacotes.get(fonte) or {}
+        # Um pacote reaproveitado de rodada anterior (ex.: YouTube sem chave) não descreve esta rodada
+        if not pacote.get("cobertura") or (pacote.get("gerado_em") or "") < iso_utc(inicio_ciclo):
+            continue
+        saida[fonte] = {"cobertura": pacote["cobertura"], "diagnostico_contas": pacote.get("diagnostico_contas") or []}
+    tiktok = (pacotes.get("tiktok") or {}).get("diagnostico_fonte")
+    if tiktok:
+        saida["tiktok"] = {"diagnostico_fonte": tiktok}
+    return saida
 
 
 def _cobertura_compacta(cobertura: dict[str, Any] | None) -> dict[str, Any] | None:
@@ -84,7 +105,8 @@ def executar_ciclo(pular_kwai: bool = False, forcar_tiktok: bool = False) -> dic
     if not pular_kwai:
         lista_coletores.insert(2, ("kwai", coletor_kwai.coletar))
 
-    etapas = [_executar_etapa(nome, fn) for nome, fn in lista_coletores]
+    pacotes: dict[str, dict[str, Any]] = {}
+    etapas = [_executar_etapa(nome, fn, pacotes) for nome, fn in lista_coletores]
 
     t0_cons = time.monotonic()
     quadro = consolidador.consolidar(etapas_execucao=etapas)
@@ -97,7 +119,11 @@ def executar_ciclo(pular_kwai: bool = False, forcar_tiktok: bool = False) -> dic
     })
 
     fim_ciclo = agora_utc()
-    cobertura_redes, diagnostico_redes = _cobertura_redes(inicio_ciclo)
+    cobertura = _cobertura_fontes(pacotes, inicio_ciclo)
+    cobertura_redes = (cobertura.get("redes") or {}).get("cobertura")
+    diagnostico_redes = (cobertura.get("redes") or {}).get("diagnostico_contas") or []
+    alertas_cobertura = [a for f in cobertura.values() for a in ((f.get("cobertura") or {}).get("alertas") or [])]
+    fontes_com_problema = [e["etapa"] for e in etapas if e.get("fonte") in ("degradado", "falhou")]
     registro_rodada = {
         "iniciado_em": iso_utc(inicio_ciclo),
         "concluido_em": iso_utc(fim_ciclo),
@@ -107,7 +133,14 @@ def executar_ciclo(pular_kwai: bool = False, forcar_tiktok: bool = False) -> dic
         "volumes": quadro["meta"]["volumes"],
         "classificador": quadro["meta"]["classificador"],
         "etapas": etapas,
+        "fontes_com_problema": fontes_com_problema,
         "cobertura_redes": _cobertura_compacta(cobertura_redes),
+        "cobertura_fontes": {
+            f: (_cobertura_compacta(v.get("cobertura")) if v.get("cobertura") else {
+                k: v["diagnostico_fonte"].get(k) for k in ("origem", "idade_dados_h", "itens", "itens_fora_janela_agora", "http")
+            })
+            for f, v in cobertura.items()
+        },
     }
 
     # Mantém histórico enxuto em rodadas.jsonl (últimas 240 rodadas ≈ 30 dias em ritmo de 3h)
@@ -131,16 +164,25 @@ def executar_ciclo(pular_kwai: bool = False, forcar_tiktok: bool = False) -> dic
     )
 
     saude = {
-        "status": "ok" if registro_rodada["etapas_ok"] >= len(etapas) - 1 else "degradado",
+        # Antes, uma etapa quebrada ainda contava como "ok"; agora qualquer etapa ou fonte com problema degrada a rodada
+        "status": "ok" if registro_rodada["etapas_ok"] == len(etapas) and not fontes_com_problema else "degradado",
+        "fontes_com_problema": [
+            {"etapa": e["etapa"], "fonte": e.get("fonte"), "motivo": e.get("fonte_motivo") or e.get("erro")}
+            for e in etapas if e.get("fonte") in ("degradado", "falhou")
+        ],
         "ultima_rodada": registro_rodada,
         "historico_recente": historico[-16:],
         # Por que cada conta de Bluesky/Telegram entregou ou não itens nesta rodada (ver coletor_redes.py)
         "cobertura_redes": cobertura_redes,
-        "alertas_cobertura": (cobertura_redes or {}).get("alertas") or [],
+        "alertas_cobertura": alertas_cobertura,
         "diagnostico_contas_redes": diagnostico_redes,
+        # Todas as fontes: {fonte: {cobertura, diagnostico_contas}} e, para o TikTok, {diagnostico_fonte}
+        "cobertura_fontes": cobertura,
     }
     gravar_json(PASTA_SAIDA / "saude.json", saude, indent=2)
     print(f"\n=== Ciclo concluído em {registro_rodada['duracao_total_s']}s ({registro_rodada['etapas_ok']}/{len(etapas)} etapas OK) ===")
+    for f in saude["fontes_com_problema"]:
+        print(f"[rodar_ciclo] fonte com problema: {f['etapa']} ({f['fonte']}): {f['motivo']}")
     return saude
 
 

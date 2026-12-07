@@ -2,11 +2,8 @@
 from __future__ import annotations
 
 import html
-import os
 import re
-import urllib.error
 import urllib.parse
-from collections import Counter
 from concurrent.futures import ThreadPoolExecutor, as_completed
 from datetime import timedelta
 from typing import Any
@@ -23,6 +20,15 @@ from .comum import (
     limpar_espacos,
     parse_iso_utc,
 )
+from .diagnostico import (
+    MIN_CONTAS_ATIVAS_CAMPO,
+    marcar_ultimo,
+    novo_diag,
+    registrar_erro,
+    saude_por_diagnostico,
+    status_por_conteudo,
+)
+from .diagnostico import resumir_cobertura as _resumir
 
 JANELA_HORAS = 72
 BSKY_API = "https://public.api.bsky.app/xrpc/app.bsky.feed.getAuthorFeed"
@@ -31,18 +37,8 @@ TG_ULTIMOS_BLOCOS = 18
 # Versão da regra de coleta: muda quando a coleta passa a trazer outro volume (paginação, filtros),
 # para a série histórica saber onde a comparação entre rodadas deixa de valer.
 VERSAO_COLETOR = 1
-# Abaixo deste número de contas que entregaram algo, o campo ganha um alerta de cobertura.
-MIN_CONTAS_ATIVAS_CAMPO = int(os.environ.get("MIN_CONTAS_ATIVAS_CAMPO", "2") or 2)
-
-# Status por conta (o motivo de cada conta entregar ou não entregar itens):
-#   ok              entregou itens
-#   ok_limite       entregou itens, mas o que foi lido estava todo na janela: a conta publicou mais do que o coletor lê
-#   inativa         tem posts próprios, mas nenhum nas últimas JANELA_HORAS
-#   so_reposts      o que foi lido eram só reposts de terceiros
-#   sem_texto       publicou na janela, mas só mídia sem texto (descartada)
-#   vazia           a fonte respondeu sem nenhum post
-#   nao_encontrada  perfil inexistente (Bluesky) ou canal sem prévia pública (Telegram)
-#   erro            falha de rede, HTTP ou formato
+# Status por conta: ver motor/diagnostico.py (nao_encontrada = perfil inexistente no Bluesky ou canal sem prévia
+# pública no Telegram).
 
 _RE_TG_POST = re.compile(r'data-post="([^"]+)"')
 _RE_TG_TEXTO = re.compile(r'<div[^>]*class="[^"]*tgme_widget_message_text[^"]*"[^>]*>([\s\S]*?)</div>')
@@ -69,51 +65,18 @@ def _converter_views_curto(txt: str) -> int:
 
 
 def _diag(ator: dict[str, str], rede: str) -> dict[str, Any]:
-    return {
-        "rede": rede,
-        "conta": ator.get("conta", ""),
-        "nome": ator.get("nome", ""),
-        "campo": ator.get("campo", ""),
-        "status": "erro",
-        "itens": 0,
-        "lidos": 0,
-        "descartados": {"repost": 0, "fora_janela": 0, "sem_texto": 0},
-        "ultimo_post": None,
-        "ultimo_post_h": None,
-        "http": None,
-        "erro": None,
-    }
+    diag = novo_diag(rede, ator.get("conta", ""), ator.get("nome", ""), ator.get("campo", ""))
+    diag["descartados"] = {"repost": 0, "fora_janela": 0, "sem_texto": 0}
+    return diag
 
 
-def _registrar_erro(diag: dict[str, Any], exc: Exception) -> None:
-    if isinstance(exc, urllib.error.HTTPError):
-        diag["http"] = exc.code
-        try:
-            corpo = exc.read().decode("utf-8", errors="replace")
-        except Exception:  # noqa: BLE001
-            corpo = ""
-        diag["erro"] = limpar_espacos(f"HTTP {exc.code}: {corpo}", 160)
-    else:
-        diag["erro"] = limpar_espacos(f"{type(exc).__name__}: {exc}", 160)
-    diag["status"] = "erro"
+_registrar_erro = registrar_erro
 
 
 def _fechar_diag(diag: dict[str, Any], itens: list[dict[str, Any]], ultimo: Any, ref_agora: Any, limite: bool) -> None:
     diag["itens"] = len(itens)
-    if ultimo:
-        diag["ultimo_post"] = iso_utc(ultimo)
-        diag["ultimo_post_h"] = round((ref_agora - ultimo).total_seconds() / 3600.0, 1)
-    desc = diag["descartados"]
-    if itens:
-        diag["status"] = "ok_limite" if limite else "ok"
-    elif diag["lidos"] == 0:
-        diag["status"] = "vazia"
-    elif desc["sem_texto"]:
-        diag["status"] = "sem_texto"
-    elif desc["repost"] == diag["lidos"]:
-        diag["status"] = "so_reposts"
-    else:
-        diag["status"] = "inativa"
+    marcar_ultimo(diag, ultimo, ref_agora)
+    diag["status"] = status_por_conteudo(diag, limite)
 
 
 def _coletar_bluesky(ator: dict[str, str], corte_dt: Any, ref_agora: Any) -> tuple[list[dict[str, Any]], dict[str, Any]]:
@@ -274,33 +237,16 @@ def _coletar_telegram(ator: dict[str, str], corte_dt: Any, ref_agora: Any) -> tu
 
 def resumir_cobertura(diagnosticos: list[dict[str, Any]], minimo_campo: int = MIN_CONTAS_ATIVAS_CAMPO) -> dict[str, Any]:
     """Resumo por rede e por campo: quantas contas existem, quantas entregaram itens e por que as outras não."""
-    por_rede: dict[str, Any] = {}
-    alertas: list[str] = []
-    for rede in sorted({d["rede"] for d in diagnosticos}):
-        dd = [d for d in diagnosticos if d["rede"] == rede]
-        campos: dict[str, dict[str, int]] = {}
-        for d in dd:
-            c = campos.setdefault(d.get("campo") or "sem_campo", {"monitoradas": 0, "entregaram": 0, "itens": 0})
-            c["monitoradas"] += 1
-            c["entregaram"] += 1 if d["itens"] else 0
-            c["itens"] += d["itens"]
-        for campo, c in sorted(campos.items()):
-            if c["entregaram"] < minimo_campo:
-                alertas.append(f"{rede}: campo '{campo}' com {c['entregaram']} de {c['monitoradas']} contas entregando itens")
-        por_rede[rede] = {
-            "monitoradas": len(dd),
-            "entregaram": sum(1 for d in dd if d["itens"]),
-            "itens": sum(d["itens"] for d in dd),
-            "por_status": dict(Counter(d["status"] for d in dd).most_common()),
-            "por_campo": campos,
-        }
-    return {
-        "janela_horas": JANELA_HORAS,
-        "versao_coletor": VERSAO_COLETOR,
-        "minimo_contas_por_campo": minimo_campo,
-        "por_rede": por_rede,
-        "alertas": alertas,
-    }
+    return _resumir(diagnosticos, minimo_campo, janela_horas=JANELA_HORAS, versao_coletor=VERSAO_COLETOR)
+
+
+def _saude_redes(diagnosticos: list[dict[str, Any]]) -> dict[str, Any]:
+    """Pior saúde entre Bluesky e Telegram."""
+    ordem = {"ok": 0, "degradado": 1, "falhou": 2}
+    saudes = [saude_por_diagnostico([d for d in diagnosticos if d["rede"] == r], r) for r in ("Bluesky", "Telegram")]
+    pior = max(saudes, key=lambda x: ordem[x["status"]])
+    motivos = [x["motivo"] for x in saudes if x["motivo"]]
+    return {"status": pior["status"], "motivo": "; ".join(motivos) or None}
 
 
 def coletar() -> dict[str, Any]:
@@ -340,6 +286,7 @@ def coletar() -> dict[str, Any]:
         "contas_ativas_72h": contas_ativas,
         "cobertura": cobertura,
         "diagnostico_contas": diagnosticos,
+        "saude_fonte": _saude_redes(diagnosticos),
         "itens": itens,
     }
     gravar_json(arq_saida, pacote)
