@@ -131,7 +131,7 @@ class TestResumoCobertura(unittest.TestCase):
         bsky = res["por_rede"]["Bluesky"]
         self.assertEqual(bsky["entregaram"], 2)
         self.assertEqual(bsky["itens"], 8)
-        self.assertEqual(bsky["por_campo"]["direita"], {"monitoradas": 2, "entregaram": 0, "itens": 0})
+        self.assertEqual(bsky["por_campo"]["direita"], {"monitoradas": 2, "entregaram": 0, "itens": 0, "pausadas": 0})
         self.assertEqual(len(res["alertas"]), 1)
         self.assertIn("direita", res["alertas"][0])
 

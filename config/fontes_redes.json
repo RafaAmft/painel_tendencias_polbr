@@ -18,14 +18,20 @@
     "conta": "felipeneto.com.br",
     "nome": "Felipe Neto",
     "grupo": "esquerda",
-    "campo": "esquerda"
+    "campo": "esquerda",
+    "ativo": false,
+    "pausada_em": "2026-12-07",
+    "motivo_pausa": "sem posts há 782 dias na revisão de 07/12/2026"
   },
   {
     "rede": "Bluesky",
     "conta": "guilhermeboulos.bsky.social",
     "nome": "Guilherme Boulos",
     "grupo": "esquerda",
-    "campo": "esquerda"
+    "campo": "esquerda",
+    "ativo": false,
+    "pausada_em": "2026-12-07",
+    "motivo_pausa": "sem posts há 655 dias na revisão de 07/12/2026"
   },
   {
     "rede": "Bluesky",
@@ -53,14 +59,20 @@
     "conta": "metropoles.com",
     "nome": "Metrópoles",
     "grupo": "veiculos",
-    "campo": "veiculos"
+    "campo": "veiculos",
+    "ativo": false,
+    "pausada_em": "2026-12-07",
+    "motivo_pausa": "sem posts há 363 dias na revisão de 07/12/2026"
   },
   {
     "rede": "Bluesky",
     "conta": "demori.bsky.social",
     "nome": "Leandro Demori",
     "grupo": "esquerda",
-    "campo": "esquerda"
+    "campo": "esquerda",
+    "ativo": false,
+    "pausada_em": "2026-12-07",
+    "motivo_pausa": "sem posts há 221 dias na revisão de 07/12/2026"
   },
   {
     "rede": "Bluesky",
@@ -109,7 +121,10 @@
     "conta": "marinasilva.bsky.social",
     "nome": "Marina Silva",
     "grupo": "centro-esquerda",
-    "campo": "esquerda"
+    "campo": "esquerda",
+    "ativo": false,
+    "pausada_em": "2026-12-07",
+    "motivo_pausa": "sem posts há 438 dias na revisão de 07/12/2026"
   },
   {
     "rede": "Bluesky",
@@ -130,21 +145,30 @@
     "conta": "eduardomoreira.bsky.social",
     "nome": "Eduardo Moreira",
     "grupo": "esquerda",
-    "campo": "esquerda"
+    "campo": "esquerda",
+    "ativo": false,
+    "pausada_em": "2026-12-07",
+    "motivo_pausa": "sem posts há 738 dias na revisão de 07/12/2026"
   },
   {
     "rede": "Bluesky",
     "conta": "globo-news.bsky.social",
     "nome": "GloboNews",
     "grupo": "veiculos",
-    "campo": "veiculos"
+    "campo": "veiculos",
+    "ativo": false,
+    "pausada_em": "2026-12-07",
+    "motivo_pausa": "sem posts há 287 dias na revisão de 07/12/2026"
   },
   {
     "rede": "Bluesky",
     "conta": "dilma.com.br",
     "nome": "Dilma Rousseff",
     "grupo": "esquerda",
-    "campo": "esquerda"
+    "campo": "esquerda",
+    "ativo": false,
+    "pausada_em": "2026-12-07",
+    "motivo_pausa": "sem posts há 817 dias na revisão de 07/12/2026"
   },
   {
     "rede": "Bluesky",
@@ -165,7 +189,10 @@
     "conta": "gleisi.bsky.social",
     "nome": "Gleisi Hoffmann",
     "grupo": "esquerda",
-    "campo": "esquerda"
+    "campo": "esquerda",
+    "ativo": false,
+    "pausada_em": "2026-12-07",
+    "motivo_pausa": "sem posts há 460 dias na revisão de 07/12/2026"
   },
   {
     "rede": "Bluesky",
@@ -179,63 +206,90 @@
     "conta": "randolfe.bsky.social",
     "nome": "Randolfe Rodrigues",
     "grupo": "esquerda",
-    "campo": "esquerda"
+    "campo": "esquerda",
+    "ativo": false,
+    "pausada_em": "2026-12-07",
+    "motivo_pausa": "sem posts há 916 dias na revisão de 07/12/2026"
   },
   {
     "rede": "Bluesky",
     "conta": "lindberghfarias.bsky.social",
     "nome": "Lindbergh Farias",
     "grupo": "esquerda",
-    "campo": "esquerda"
+    "campo": "esquerda",
+    "ativo": false,
+    "pausada_em": "2026-12-07",
+    "motivo_pausa": "sem posts há 608 dias na revisão de 07/12/2026"
   },
   {
     "rede": "Bluesky",
     "conta": "ianneves.bsky.social",
     "nome": "Ian Neves",
     "grupo": "esquerda",
-    "campo": "esquerda"
+    "campo": "esquerda",
+    "ativo": false,
+    "pausada_em": "2026-12-07",
+    "motivo_pausa": "sem posts há 761 dias na revisão de 07/12/2026"
   },
   {
     "rede": "Bluesky",
     "conta": "pirulla25.bsky.social",
     "nome": "Pirula",
     "grupo": "centro-esquerda",
-    "campo": "esquerda"
+    "campo": "esquerda",
+    "ativo": false,
+    "pausada_em": "2026-12-07",
+    "motivo_pausa": "sem posts há 573 dias na revisão de 07/12/2026"
   },
   {
     "rede": "Bluesky",
     "conta": "kalencar.bsky.social",
     "nome": "Kennedy Alencar",
     "grupo": "veiculos",
-    "campo": "veiculos"
+    "campo": "veiculos",
+    "ativo": false,
+    "pausada_em": "2026-12-07",
+    "motivo_pausa": "sem posts há 644 dias na revisão de 07/12/2026"
   },
   {
     "rede": "Bluesky",
     "conta": "andrejanones.bsky.social",
     "nome": "André Janones",
     "grupo": "esquerda",
-    "campo": "esquerda"
+    "campo": "esquerda",
+    "ativo": false,
+    "pausada_em": "2026-12-07",
+    "motivo_pausa": "sem posts há 812 dias na revisão de 07/12/2026"
   },
   {
     "rede": "Bluesky",
     "conta": "falamuka.bsky.social",
     "nome": "Muka",
     "grupo": "esquerda",
-    "campo": "esquerda"
+    "campo": "esquerda",
+    "ativo": false,
+    "pausada_em": "2026-12-07",
+    "motivo_pausa": "sem posts há 696 dias na revisão de 07/12/2026"
   },
   {
     "rede": "Bluesky",
     "conta": "eduardopaesoficial.bsky.social",
     "nome": "Eduardo Paes",
     "grupo": "centro",
-    "campo": "centro"
+    "campo": "centro",
+    "ativo": false,
+    "pausada_em": "2026-12-07",
+    "motivo_pausa": "sem posts há 824 dias na revisão de 07/12/2026"
   },
   {
     "rede": "Bluesky",
     "conta": "pedrodoria.bsky.social",
     "nome": "Pedro Doria",
     "grupo": "centro",
-    "campo": "centro"
+    "campo": "centro",
+    "ativo": false,
+    "pausada_em": "2026-12-07",
+    "motivo_pausa": "sem posts há 796 dias na revisão de 07/12/2026"
   },
   {
     "rede": "Bluesky",
@@ -249,14 +303,20 @@
     "conta": "thiagodosreis.bsky.social",
     "nome": "Thiago dos Reis",
     "grupo": "esquerda",
-    "campo": "esquerda"
+    "campo": "esquerda",
+    "ativo": false,
+    "pausada_em": "2026-12-07",
+    "motivo_pausa": "sem posts há 766 dias na revisão de 07/12/2026"
   },
   {
     "rede": "Bluesky",
     "conta": "beneditadasilva.bsky.social",
     "nome": "Benedita da Silva",
     "grupo": "esquerda",
-    "campo": "esquerda"
+    "campo": "esquerda",
+    "ativo": false,
+    "pausada_em": "2026-12-07",
+    "motivo_pausa": "sem posts há 623 dias na revisão de 07/12/2026"
   },
   {
     "rede": "Bluesky",
@@ -291,21 +351,30 @@
     "conta": "fernandohaddad.bsky.social",
     "nome": "Fernando Haddad",
     "grupo": "esquerda",
-    "campo": "esquerda"
+    "campo": "esquerda",
+    "ativo": false,
+    "pausada_em": "2026-12-07",
+    "motivo_pausa": "sem posts há 452 dias na revisão de 07/12/2026"
   },
   {
     "rede": "Bluesky",
     "conta": "rogeriocorreia.bsky.social",
     "nome": "Rogério Correia",
     "grupo": "esquerda",
-    "campo": "esquerda"
+    "campo": "esquerda",
+    "ativo": false,
+    "pausada_em": "2026-12-07",
+    "motivo_pausa": "sem posts há 258 dias na revisão de 07/12/2026"
   },
   {
     "rede": "Bluesky",
     "conta": "miriamleitao7.bsky.social",
     "nome": "Miriam Leitão",
     "grupo": "veiculos",
-    "campo": "veiculos"
+    "campo": "veiculos",
+    "ativo": false,
+    "pausada_em": "2026-12-07",
+    "motivo_pausa": "sem posts há 638 dias na revisão de 07/12/2026"
   },
   {
     "rede": "Bluesky",
@@ -319,7 +388,10 @@
     "conta": "humbertomatos.bsky.social",
     "nome": "Humberto Matos",
     "grupo": "esquerda",
-    "campo": "esquerda"
+    "campo": "esquerda",
+    "ativo": false,
+    "pausada_em": "2026-12-07",
+    "motivo_pausa": "sem posts há 782 dias na revisão de 07/12/2026"
   },
   {
     "rede": "Bluesky",
@@ -333,7 +405,10 @@
     "conta": "midianinjaoficial.bsky.social",
     "nome": "Mídia Ninja",
     "grupo": "esquerda",
-    "campo": "esquerda"
+    "campo": "esquerda",
+    "ativo": false,
+    "pausada_em": "2026-12-07",
+    "motivo_pausa": "sem posts há 676 dias na revisão de 07/12/2026"
   },
   {
     "rede": "Bluesky",
@@ -354,7 +429,10 @@
     "conta": "natuzanery.bsky.social",
     "nome": "Natuza Nery",
     "grupo": "veiculos",
-    "campo": "veiculos"
+    "campo": "veiculos",
+    "ativo": false,
+    "pausada_em": "2026-12-07",
+    "motivo_pausa": "sem posts há 696 dias na revisão de 07/12/2026"
   },
   {
     "rede": "Bluesky",
@@ -372,17 +450,13 @@
   },
   {
     "rede": "Bluesky",
-    "conta": "presidencia.gov.br",
-    "nome": "Presidência da República",
-    "grupo": "instituicao",
-    "campo": "instituicao"
-  },
-  {
-    "rede": "Bluesky",
     "conta": "secom.gov.br",
     "nome": "Secom",
     "grupo": "instituicao",
-    "campo": "instituicao"
+    "campo": "instituicao",
+    "ativo": false,
+    "pausada_em": "2026-12-07",
+    "motivo_pausa": "sem posts há 682 dias na revisão de 07/12/2026"
   },
   {
     "rede": "Bluesky",
@@ -396,7 +470,10 @@
     "conta": "henriquevieira.bsky.social",
     "nome": "Pastor Henrique Vieira",
     "grupo": "esquerda",
-    "campo": "esquerda"
+    "campo": "esquerda",
+    "ativo": false,
+    "pausada_em": "2026-12-07",
+    "motivo_pausa": "sem posts há 529 dias na revisão de 07/12/2026"
   },
   {
     "rede": "Bluesky",
@@ -410,7 +487,10 @@
     "conta": "pablomarcal.bsky.social",
     "nome": "Pablo Marçal",
     "grupo": "direita",
-    "campo": "direita"
+    "campo": "direita",
+    "ativo": false,
+    "pausada_em": "2026-12-07",
+    "motivo_pausa": "sem posts há 970 dias na revisão de 07/12/2026"
   },
   {
     "rede": "Bluesky",
@@ -431,14 +511,20 @@
     "conta": "ruicostaoficial.bsky.social",
     "nome": "Rui Costa",
     "grupo": "esquerda",
-    "campo": "esquerda"
+    "campo": "esquerda",
+    "ativo": false,
+    "pausada_em": "2026-12-07",
+    "motivo_pausa": "sem posts há 184 dias na revisão de 07/12/2026"
   },
   {
     "rede": "Bluesky",
     "conta": "felipedurante.bsky.social",
     "nome": "Felipe Durante",
     "grupo": "esquerda",
-    "campo": "esquerda"
+    "campo": "esquerda",
+    "ativo": false,
+    "pausada_em": "2026-12-07",
+    "motivo_pausa": "sem posts há 681 dias na revisão de 07/12/2026"
   },
   {
     "rede": "Bluesky",
@@ -473,7 +559,10 @@
     "conta": "laurabdecarvalho.bsky.social",
     "nome": "Laura Carvalho",
     "grupo": "esquerda",
-    "campo": "esquerda"
+    "campo": "esquerda",
+    "ativo": false,
+    "pausada_em": "2026-12-07",
+    "motivo_pausa": "sem posts há 796 dias na revisão de 07/12/2026"
   },
   {
     "rede": "Bluesky",
@@ -501,7 +590,10 @@
     "conta": "minfazenda.bsky.social",
     "nome": "Ministério da Fazenda",
     "grupo": "instituicao",
-    "campo": "instituicao"
+    "campo": "instituicao",
+    "ativo": false,
+    "pausada_em": "2026-12-07",
+    "motivo_pausa": "sem posts há 215 dias na revisão de 07/12/2026"
   },
   {
     "rede": "Bluesky",
@@ -515,7 +607,10 @@
     "conta": "inmet.bsky.social",
     "nome": "INMET",
     "grupo": "instituicao",
-    "campo": "instituicao"
+    "campo": "instituicao",
+    "ativo": false,
+    "pausada_em": "2026-12-07",
+    "motivo_pausa": "sem posts há 824 dias na revisão de 07/12/2026"
   },
   {
     "rede": "Bluesky",
@@ -536,14 +631,20 @@
     "conta": "renancalheiros.bsky.social",
     "nome": "Renan Calheiros",
     "grupo": "centro",
-    "campo": "centro"
+    "campo": "centro",
+    "ativo": false,
+    "pausada_em": "2026-12-07",
+    "motivo_pausa": "sem posts há 385 dias na revisão de 07/12/2026"
   },
   {
     "rede": "Bluesky",
     "conta": "rconstantino.bsky.social",
     "nome": "Rodrigo Constantino",
     "grupo": "direita",
-    "campo": "direita"
+    "campo": "direita",
+    "ativo": false,
+    "pausada_em": "2026-12-07",
+    "motivo_pausa": "sem posts há 791 dias na revisão de 07/12/2026"
   },
   {
     "rede": "Bluesky",
@@ -578,7 +679,10 @@
     "conta": "samiabomfim.bsky.social",
     "nome": "Sâmia Bomfim",
     "grupo": "esquerda",
-    "campo": "esquerda"
+    "campo": "esquerda",
+    "ativo": false,
+    "pausada_em": "2026-12-07",
+    "motivo_pausa": "sem posts há 960 dias na revisão de 07/12/2026"
   },
   {
     "rede": "Bluesky",
@@ -599,28 +703,40 @@
     "conta": "pedagolitica.bsky.social",
     "nome": "Pedagolítica",
     "grupo": "esquerda",
-    "campo": "esquerda"
+    "campo": "esquerda",
+    "ativo": false,
+    "pausada_em": "2026-12-07",
+    "motivo_pausa": "sem posts há 337 dias na revisão de 07/12/2026"
   },
   {
     "rede": "Bluesky",
     "conta": "alessandrovieira.bsky.social",
     "nome": "Alessandro Vieira",
     "grupo": "centro",
-    "campo": "centro"
+    "campo": "centro",
+    "ativo": false,
+    "pausada_em": "2026-12-07",
+    "motivo_pausa": "sem posts há 600 dias na revisão de 07/12/2026"
   },
   {
     "rede": "Bluesky",
     "conta": "exame.com",
     "nome": "Exame",
     "grupo": "veiculos",
-    "campo": "veiculos"
+    "campo": "veiculos",
+    "ativo": false,
+    "pausada_em": "2026-12-07",
+    "motivo_pausa": "sem posts há 770 dias na revisão de 07/12/2026"
   },
   {
     "rede": "Bluesky",
     "conta": "taliriapetrone.bsky.social",
     "nome": "Talíria Petrone",
     "grupo": "esquerda",
-    "campo": "esquerda"
+    "campo": "esquerda",
+    "ativo": false,
+    "pausada_em": "2026-12-07",
+    "motivo_pausa": "sem posts há 787 dias na revisão de 07/12/2026"
   },
   {
     "rede": "Bluesky",
@@ -634,28 +750,40 @@
     "conta": "kimpaim.bsky.social",
     "nome": "Kim Paim",
     "grupo": "direita",
-    "campo": "direita"
+    "campo": "direita",
+    "ativo": false,
+    "pausada_em": "2026-12-07",
+    "motivo_pausa": "sem posts há 824 dias na revisão de 07/12/2026"
   },
   {
     "rede": "Bluesky",
     "conta": "fatimabezerra.bsky.social",
     "nome": "Fátima Bezerra",
     "grupo": "esquerda",
-    "campo": "esquerda"
+    "campo": "esquerda",
+    "ativo": false,
+    "pausada_em": "2026-12-07",
+    "motivo_pausa": "sem posts há 704 dias na revisão de 07/12/2026"
   },
   {
     "rede": "Bluesky",
     "conta": "jeronimorodrigues.bsky.social",
     "nome": "Jerônimo Rodrigues",
     "grupo": "esquerda",
-    "campo": "esquerda"
+    "campo": "esquerda",
+    "ativo": false,
+    "pausada_em": "2026-12-07",
+    "motivo_pausa": "sem posts há 369 dias na revisão de 07/12/2026"
   },
   {
     "rede": "Bluesky",
     "conta": "felipemourabrasil.bsky.social",
     "nome": "Felipe Moura Brasil",
     "grupo": "direita",
-    "campo": "direita"
+    "campo": "direita",
+    "ativo": false,
+    "pausada_em": "2026-12-07",
+    "motivo_pausa": "sem posts há 826 dias na revisão de 07/12/2026"
   },
   {
     "rede": "Bluesky",
@@ -669,14 +797,20 @@
     "conta": "sidoniopalmeira.bsky.social",
     "nome": "Sidônio Palmeira",
     "grupo": "esquerda",
-    "campo": "esquerda"
+    "campo": "esquerda",
+    "ativo": false,
+    "pausada_em": "2026-12-07",
+    "motivo_pausa": "sem posts há 691 dias na revisão de 07/12/2026"
   },
   {
     "rede": "Bluesky",
     "conta": "jaqueswagneroficial.com.br",
     "nome": "Jaques Wagner",
     "grupo": "esquerda",
-    "campo": "esquerda"
+    "campo": "esquerda",
+    "ativo": false,
+    "pausada_em": "2026-12-07",
+    "motivo_pausa": "sem posts há 745 dias na revisão de 07/12/2026"
   },
   {
     "rede": "Bluesky",
@@ -697,14 +831,20 @@
     "conta": "samiabomfimpsol",
     "nome": "Sâmia Bomfim",
     "grupo": "esquerda",
-    "campo": "esquerda"
+    "campo": "esquerda",
+    "ativo": false,
+    "pausada_em": "2026-12-07",
+    "motivo_pausa": "sem posts há 1054 dias na revisão de 07/12/2026"
   },
   {
     "rede": "Telegram",
     "conta": "dudasalabert",
     "nome": "Duda Salabert",
     "grupo": "esquerda",
-    "campo": "esquerda"
+    "campo": "esquerda",
+    "ativo": false,
+    "pausada_em": "2026-12-07",
+    "motivo_pausa": "sem posts há 1318 dias na revisão de 07/12/2026"
   },
   {
     "rede": "Telegram",
@@ -718,7 +858,10 @@
     "conta": "simonetebet",
     "nome": "Simone Tebet",
     "grupo": "centro",
-    "campo": "centro"
+    "campo": "centro",
+    "ativo": false,
+    "pausada_em": "2026-12-07",
+    "motivo_pausa": "sem posts há 1498 dias na revisão de 07/12/2026"
   },
   {
     "rede": "Telegram",
@@ -739,7 +882,10 @@
     "conta": "jairbolsonarobrasil",
     "nome": "Jair Bolsonaro",
     "grupo": "direita",
-    "campo": "direita"
+    "campo": "direita",
+    "ativo": false,
+    "pausada_em": "2026-12-07",
+    "motivo_pausa": "sem posts há 508 dias na revisão de 07/12/2026"
   },
   {
     "rede": "Telegram",
@@ -795,7 +941,10 @@
     "conta": "Romeu_Zema",
     "nome": "Romeu Zema",
     "grupo": "direita",
-    "campo": "direita"
+    "campo": "direita",
+    "ativo": false,
+    "pausada_em": "2026-12-07",
+    "motivo_pausa": "sem posts há 261 dias na revisão de 07/12/2026"
   },
   {
     "rede": "Telegram",
@@ -830,7 +979,10 @@
     "conta": "jonesmanoel",
     "nome": "Jones Manoel",
     "grupo": "esquerda",
-    "campo": "esquerda"
+    "campo": "esquerda",
+    "ativo": false,
+    "pausada_em": "2026-12-07",
+    "motivo_pausa": "sem posts há 352 dias na revisão de 07/12/2026"
   },
   {
     "rede": "Telegram",
@@ -844,7 +996,10 @@
     "conta": "monarkbanido",
     "nome": "Monark",
     "grupo": "direita",
-    "campo": "direita"
+    "campo": "direita",
+    "ativo": false,
+    "pausada_em": "2026-12-07",
+    "motivo_pausa": "sem posts há 443 dias na revisão de 07/12/2026"
   },
   {
     "rede": "Telegram",
@@ -872,7 +1027,10 @@
     "conta": "bkuster",
     "nome": "Bernardo Küster",
     "grupo": "direita",
-    "campo": "direita"
+    "campo": "direita",
+    "ativo": false,
+    "pausada_em": "2026-12-07",
+    "motivo_pausa": "sem posts há 185 dias na revisão de 07/12/2026"
   },
   {
     "rede": "Telegram",
@@ -893,7 +1051,10 @@
     "conta": "folha",
     "nome": "Folha de S.Paulo",
     "grupo": "veiculos",
-    "campo": "veiculos"
+    "campo": "veiculos",
+    "ativo": false,
+    "pausada_em": "2026-12-07",
+    "motivo_pausa": "sem posts há 1056 dias na revisão de 07/12/2026"
   },
   {
     "rede": "Telegram",
@@ -907,7 +1068,10 @@
     "conta": "noticiasuol",
     "nome": "UOL",
     "grupo": "veiculos",
-    "campo": "veiculos"
+    "campo": "veiculos",
+    "ativo": false,
+    "pausada_em": "2026-12-07",
+    "motivo_pausa": "sem posts há 1292 dias na revisão de 07/12/2026"
   },
   {
     "rede": "Telegram",
@@ -956,7 +1120,10 @@
     "conta": "oantagonista",
     "nome": "O Antagonista",
     "grupo": "centro-direita",
-    "campo": "direita"
+    "campo": "direita",
+    "ativo": false,
+    "pausada_em": "2026-12-07",
+    "motivo_pausa": "sem posts há 764 dias na revisão de 07/12/2026"
   },
   {
     "rede": "Telegram",
@@ -977,14 +1144,20 @@
     "conta": "canalRevistaForum",
     "nome": "Revista Fórum",
     "grupo": "esquerda",
-    "campo": "esquerda"
+    "campo": "esquerda",
+    "ativo": false,
+    "pausada_em": "2026-12-07",
+    "motivo_pausa": "sem posts há 1609 dias na revisão de 07/12/2026"
   },
   {
     "rede": "Telegram",
     "conta": "dcm_noticias",
     "nome": "DCM",
     "grupo": "esquerda",
-    "campo": "esquerda"
+    "campo": "esquerda",
+    "ativo": false,
+    "pausada_em": "2026-12-07",
+    "motivo_pausa": "sem posts há 539 dias na revisão de 07/12/2026"
   },
   {
     "rede": "Telegram",
@@ -1005,7 +1178,10 @@
     "conta": "mepoupenaweb",
     "nome": "Me Poupe!",
     "grupo": "veiculos",
-    "campo": "veiculos"
+    "campo": "veiculos",
+    "ativo": false,
+    "pausada_em": "2026-12-07",
+    "motivo_pausa": "sem posts há 1644 dias na revisão de 07/12/2026"
   },
   {
     "rede": "Telegram",
@@ -1019,7 +1195,10 @@
     "conta": "investidorsardinha",
     "nome": "Investidor Sardinha",
     "grupo": "veiculos",
-    "campo": "veiculos"
+    "campo": "veiculos",
+    "ativo": false,
+    "pausada_em": "2026-12-07",
+    "motivo_pausa": "sem posts há 922 dias na revisão de 07/12/2026"
   },
   {
     "rede": "Telegram",
@@ -1040,7 +1219,10 @@
     "conta": "malafaiasemcensura",
     "nome": "Silas Malafaia",
     "grupo": "direita",
-    "campo": "direita"
+    "campo": "direita",
+    "ativo": false,
+    "pausada_em": "2026-12-07",
+    "motivo_pausa": "sem posts há 446 dias na revisão de 07/12/2026"
   },
   {
     "rede": "Telegram",
@@ -1054,14 +1236,20 @@
     "conta": "andrevaladao",
     "nome": "André Valadão",
     "grupo": "direita",
-    "campo": "direita"
+    "campo": "direita",
+    "ativo": false,
+    "pausada_em": "2026-12-07",
+    "motivo_pausa": "sem posts há 1862 dias na revisão de 07/12/2026"
   },
   {
     "rede": "Telegram",
     "conta": "deiveleonardo",
     "nome": "Deive Leonardo",
     "grupo": "veiculos",
-    "campo": "veiculos"
+    "campo": "veiculos",
+    "ativo": false,
+    "pausada_em": "2026-12-07",
+    "motivo_pausa": "sem posts há 427 dias na revisão de 07/12/2026"
   },
   {
     "rede": "Telegram",
@@ -1082,7 +1270,10 @@
     "conta": "receitafederaloficial",
     "nome": "Receita Federal",
     "grupo": "instituicao",
-    "campo": "instituicao"
+    "campo": "instituicao",
+    "ativo": false,
+    "pausada_em": "2026-12-07",
+    "motivo_pausa": "sem posts há 2347 dias na revisão de 07/12/2026"
   },
   {
     "rede": "Telegram",
@@ -1096,19 +1287,15 @@
     "conta": "tsejus",
     "nome": "TSE",
     "grupo": "instituicao",
-    "campo": "instituicao"
+    "campo": "instituicao",
+    "ativo": false,
+    "pausada_em": "2026-12-07",
+    "motivo_pausa": "sem posts há 1120 dias na revisão de 07/12/2026"
   },
   {
     "rede": "Telegram",
     "conta": "stjnoticias",
     "nome": "STJ",
-    "grupo": "instituicao",
-    "campo": "instituicao"
-  },
-  {
-    "rede": "Telegram",
-    "conta": "ministeriopublicofederal",
-    "nome": "PGR / MPF",
     "grupo": "instituicao",
     "campo": "instituicao"
   },
@@ -1145,7 +1332,10 @@
     "conta": "robertomottaoficial",
     "nome": "Roberto Motta",
     "grupo": "direita",
-    "campo": "direita"
+    "campo": "direita",
+    "ativo": false,
+    "pausada_em": "2026-12-07",
+    "motivo_pausa": "sem posts há 522 dias na revisão de 07/12/2026"
   },
   {
     "rede": "Telegram",
@@ -1194,14 +1384,20 @@
     "conta": "movimentosemterra",
     "nome": "MST - Movimento dos Trabalhadores Sem Terra",
     "grupo": "esquerda",
-    "campo": "esquerda"
+    "campo": "esquerda",
+    "ativo": false,
+    "pausada_em": "2026-12-07",
+    "motivo_pausa": "sem posts há 210 dias na revisão de 07/12/2026"
   },
   {
     "rede": "Telegram",
     "conta": "valorinveste",
     "nome": "Valor Investe",
     "grupo": "veiculos",
-    "campo": "veiculos"
+    "campo": "veiculos",
+    "ativo": false,
+    "pausada_em": "2026-12-07",
+    "motivo_pausa": "sem posts há 1032 dias na revisão de 07/12/2026"
   },
   {
     "rede": "Telegram",
@@ -1215,7 +1411,10 @@
     "conta": "institutomises",
     "nome": "Instituto Mises Brasil",
     "grupo": "direita",
-    "campo": "direita"
+    "campo": "direita",
+    "ativo": false,
+    "pausada_em": "2026-12-07",
+    "motivo_pausa": "sem posts há 1273 dias na revisão de 07/12/2026"
   },
   {
     "rede": "Telegram",
@@ -1229,21 +1428,30 @@
     "conta": "unidadepopular",
     "nome": "Unidade Popular (UP)",
     "grupo": "esquerda",
-    "campo": "esquerda"
+    "campo": "esquerda",
+    "ativo": false,
+    "pausada_em": "2026-12-07",
+    "motivo_pausa": "sem posts há 1287 dias na revisão de 07/12/2026"
   },
   {
     "rede": "Telegram",
     "conta": "plnacional",
     "nome": "PL Nacional",
     "grupo": "direita",
-    "campo": "direita"
+    "campo": "direita",
+    "ativo": false,
+    "pausada_em": "2026-12-07",
+    "motivo_pausa": "sem posts há 770 dias na revisão de 07/12/2026"
   },
   {
     "rede": "Telegram",
     "conta": "braziljournal",
     "nome": "Brazil Journal",
     "grupo": "centro-direita",
-    "campo": "direita"
+    "campo": "direita",
+    "ativo": false,
+    "pausada_em": "2026-12-07",
+    "motivo_pausa": "sem posts há 1498 dias na revisão de 07/12/2026"
   },
   {
     "rede": "Telegram",
@@ -1257,20 +1465,29 @@
     "conta": "cut_brasil",
     "nome": "CUT Brasil",
     "grupo": "esquerda",
-    "campo": "esquerda"
+    "campo": "esquerda",
+    "ativo": false,
+    "pausada_em": "2026-12-07",
+    "motivo_pausa": "sem posts há 494 dias na revisão de 07/12/2026"
   },
   {
     "rede": "Telegram",
     "conta": "frentebrasilpopular",
     "nome": "Frente Brasil Popular",
     "grupo": "esquerda",
-    "campo": "esquerda"
+    "campo": "esquerda",
+    "ativo": false,
+    "pausada_em": "2026-12-07",
+    "motivo_pausa": "sem posts há 526 dias na revisão de 07/12/2026"
   },
   {
     "rede": "Telegram",
     "conta": "clubefii",
     "nome": "Clube FII",
     "grupo": "veiculos",
-    "campo": "veiculos"
+    "campo": "veiculos",
+    "ativo": false,
+    "pausada_em": "2026-12-07",
+    "motivo_pausa": "sem posts há 1892 dias na revisão de 07/12/2026"
   }
 ]

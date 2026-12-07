@@ -25,6 +25,7 @@ from .diagnostico import (
     registrar_erro,
     resumir_cobertura,
     saude_por_diagnostico,
+    separar_pausadas,
     status_por_conteudo,
 )
 
@@ -169,7 +170,7 @@ def _enriquecer_estatisticas(
 def coletar() -> dict[str, Any]:
     arq_saida = PASTA_COLETA / "youtube.json"
     api_key = os.environ.get("YOUTUBE_API_KEY", "").strip()
-    canais = ler_json(PASTA_CONFIG / "fontes_youtube.json", [])
+    canais, pausadas = separar_pausadas(ler_json(PASTA_CONFIG / "fontes_youtube.json", []), "YouTube")
 
     if not api_key:
         anterior = ler_json(arq_saida)
@@ -223,12 +224,15 @@ def coletar() -> dict[str, Any]:
             descartar(d, "sem_estatistica_ou_duplicado", achados - d["itens"])
         d["status"] = status_por_conteudo(d, limite)
     diagnosticos.sort(key=lambda d: (d["status"], d["nome"] or ""))
-    cobertura = resumir_cobertura(diagnosticos, janela_horas=JANELA_HORAS, versao_coletor=VERSAO_COLETOR)
+    cobertura = resumir_cobertura(
+        diagnosticos, pausadas=pausadas, janela_horas=JANELA_HORAS, versao_coletor=VERSAO_COLETOR
+    )
     pacote = {
         "gerado_em": iso_utc(ref),
         "ativo": True,
         "canais_total": len(canais),
         "canais_ativos_72h": canais_com_item,
+        "pausadas": len(pausadas),
         "cobertura": cobertura,
         "diagnostico_contas": diagnosticos,
         "saude_fonte": saude_por_diagnostico(diagnosticos, "YouTube"),

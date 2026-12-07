@@ -29,6 +29,7 @@ from .diagnostico import (
     status_por_conteudo,
 )
 from .diagnostico import resumir_cobertura as _resumir
+from .diagnostico import separar_pausadas
 
 JANELA_HORAS = 72
 BSKY_API = "https://public.api.bsky.app/xrpc/app.bsky.feed.getAuthorFeed"
@@ -235,9 +236,13 @@ def _coletar_telegram(ator: dict[str, str], corte_dt: Any, ref_agora: Any) -> tu
     return saida, diag
 
 
-def resumir_cobertura(diagnosticos: list[dict[str, Any]], minimo_campo: int = MIN_CONTAS_ATIVAS_CAMPO) -> dict[str, Any]:
+def resumir_cobertura(
+    diagnosticos: list[dict[str, Any]],
+    minimo_campo: int = MIN_CONTAS_ATIVAS_CAMPO,
+    pausadas: list[dict[str, Any]] | None = None,
+) -> dict[str, Any]:
     """Resumo por rede e por campo: quantas contas existem, quantas entregaram itens e por que as outras não."""
-    return _resumir(diagnosticos, minimo_campo, janela_horas=JANELA_HORAS, versao_coletor=VERSAO_COLETOR)
+    return _resumir(diagnosticos, minimo_campo, pausadas, janela_horas=JANELA_HORAS, versao_coletor=VERSAO_COLETOR)
 
 
 def _saude_redes(diagnosticos: list[dict[str, Any]]) -> dict[str, Any]:
@@ -251,7 +256,7 @@ def _saude_redes(diagnosticos: list[dict[str, Any]]) -> dict[str, Any]:
 
 def coletar() -> dict[str, Any]:
     arq_saida = PASTA_COLETA / "redes.json"
-    contas = ler_json(PASTA_CONFIG / "fontes_redes.json", [])
+    contas, pausadas = separar_pausadas(ler_json(PASTA_CONFIG / "fontes_redes.json", []))
     ref = agora_utc()
     corte = ref - timedelta(hours=JANELA_HORAS)
 
@@ -278,11 +283,12 @@ def coletar() -> dict[str, Any]:
 
     itens.sort(key=lambda x: x["publicado_em"], reverse=True)
     diagnosticos.sort(key=lambda d: (d["rede"], d["status"], d["nome"] or ""))
-    cobertura = resumir_cobertura(diagnosticos)
+    cobertura = resumir_cobertura(diagnosticos, pausadas=pausadas)
     pacote = {
         "gerado_em": iso_utc(ref),
         "ativo": True,
         "contas_monitoradas": len(contas),
+        "contas_pausadas": len(pausadas),
         "contas_ativas_72h": contas_ativas,
         "cobertura": cobertura,
         "diagnostico_contas": diagnosticos,

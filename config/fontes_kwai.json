@@ -63,13 +63,6 @@
     "nicho": "politica"
   },
   {
-    "conta": "fabioterueloficial",
-    "nome": "Fábio Teruel",
-    "grupo": "centro",
-    "campo": "centro",
-    "nicho": "politica"
-  },
-  {
     "conta": "IbaneisOficial",
     "nome": "Ibaneis Rocha",
     "grupo": "centro",
@@ -102,28 +95,40 @@
     "nome": "Júlia Zanatta",
     "grupo": "direita",
     "campo": "direita",
-    "nicho": "politica"
+    "nicho": "politica",
+    "ativo": false,
+    "pausada_em": "2026-12-07",
+    "motivo_pausa": "sem posts há 621 dias na revisão de 07/12/2026"
   },
   {
     "conta": "Portal_g1",
     "nome": "g1",
     "grupo": "sem grupo",
     "campo": "veiculos",
-    "nicho": "jornalismo"
+    "nicho": "jornalismo",
+    "ativo": false,
+    "pausada_em": "2026-12-07",
+    "motivo_pausa": "sem posts há 608 dias na revisão de 07/12/2026"
   },
   {
     "conta": "estadao",
     "nome": "Estadão",
     "grupo": "sem grupo",
     "campo": "veiculos",
-    "nicho": "jornalismo"
+    "nicho": "jornalismo",
+    "ativo": false,
+    "pausada_em": "2026-12-07",
+    "motivo_pausa": "sem posts há 270 dias na revisão de 07/12/2026"
   },
   {
     "conta": "uoloficial",
     "nome": "UOL",
     "grupo": "sem grupo",
     "campo": "veiculos",
-    "nicho": "jornalismo"
+    "nicho": "jornalismo",
+    "ativo": false,
+    "pausada_em": "2026-12-07",
+    "motivo_pausa": "sem posts há 264 dias na revisão de 07/12/2026"
   },
   {
     "conta": "cnnbrasil",
@@ -158,7 +163,10 @@
     "nome": "RedeTV",
     "grupo": "sem grupo",
     "campo": "veiculos",
-    "nicho": "jornalismo"
+    "nicho": "jornalismo",
+    "ativo": false,
+    "pausada_em": "2026-12-07",
+    "motivo_pausa": "sem posts há 202 dias na revisão de 07/12/2026"
   },
   {
     "conta": "Metropolesoficial",
@@ -172,7 +180,10 @@
     "nome": "Jovem Pan News",
     "grupo": "direita",
     "campo": "direita",
-    "nicho": "jornalismo"
+    "nicho": "jornalismo",
+    "ativo": false,
+    "pausada_em": "2026-12-07",
+    "motivo_pausa": "sem posts há 216 dias na revisão de 07/12/2026"
   },
   {
     "conta": "brasil_247",
@@ -200,14 +211,20 @@
     "nome": "Secom",
     "grupo": "instituicao",
     "campo": "instituicao",
-    "nicho": "institucional"
+    "nicho": "institucional",
+    "ativo": false,
+    "pausada_em": "2026-12-07",
+    "motivo_pausa": "sem posts há 684 dias na revisão de 07/12/2026"
   },
   {
     "conta": "tvbrasil",
     "nome": "TV Brasil",
     "grupo": "instituicao",
     "campo": "instituicao",
-    "nicho": "institucional"
+    "nicho": "institucional",
+    "ativo": false,
+    "pausada_em": "2026-12-07",
+    "motivo_pausa": "sem posts há 220 dias na revisão de 07/12/2026"
   },
   {
     "conta": "minfazenda",
@@ -250,13 +267,6 @@
     "grupo": "sem grupo",
     "campo": "veiculos",
     "nicho": "comentario"
-  },
-  {
-    "conta": "techcontraflavio",
-    "nome": "Comunidade Tech contra Flávio Bolsonaro",
-    "grupo": "esquerda",
-    "campo": "esquerda",
-    "nicho": "militancia"
   },
   {
     "conta": "lpzxk642",
