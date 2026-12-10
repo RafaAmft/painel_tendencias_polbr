@@ -12,7 +12,7 @@ from unittest import mock
 
 from motor import coletor_kwai, coletor_tiktok, coletor_youtube, rodar_ciclo
 from motor.comum import agora_utc, iso_utc
-from motor.diagnostico import saude_por_diagnostico
+from motor.diagnostico import resumir_cobertura, saude_por_diagnostico, separar_pausadas
 
 REF = agora_utc()
 CORTE = REF - timedelta(hours=72)
@@ -184,3 +184,59 @@ class TestSaudeEOrquestrador(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class TestContasPausadas(unittest.TestCase):
+    def test_separar_pausadas(self) -> None:
+        contas = [CANAL, {**CANAL, "handle": "parado", "ativo": False, "pausada_em": "2026-12-07", "motivo_pausa": "x"}]
+        ativas, pausadas = separar_pausadas(contas, "YouTube")
+        self.assertEqual([c["handle"] for c in ativas], ["canal1"])
+        self.assertEqual(pausadas, [{"rede": "YouTube", "conta": "parado", "campo": "direita",
+                                     "pausada_em": "2026-12-07", "motivo_pausa": "x"}])
+
+    def test_campo_so_com_pausadas_continua_no_resumo_com_alerta(self) -> None:
+        cob = resumir_cobertura([], pausadas=[{"rede": "Bluesky", "conta": "a", "campo": "direita"}])
+        campo = cob["por_rede"]["Bluesky"]["por_campo"]["direita"]
+        self.assertEqual(campo, {"monitoradas": 0, "entregaram": 0, "itens": 0, "pausadas": 1})
+        self.assertEqual(cob["alertas"], ["Bluesky: campo 'direita' com 0 de 0 contas entregando itens (1 pausadas)"])
+
+    def test_coletor_nao_le_conta_pausada(self) -> None:
+        canais = [CANAL, {**CANAL, "handle": "parado", "channel_id": "UCparado", "ativo": False}]
+        urls: list[str] = []
+
+        def resposta(url, **_):
+            urls.append(url)
+            if "playlistItems" in url:
+                return _playlist([2])
+            return {"items": [{"id": "v0", "statistics": {"viewCount": "100"}, "snippet": {}}]}
+
+        with tempfile.TemporaryDirectory() as tmp, \
+                mock.patch.object(coletor_youtube, "PASTA_COLETA", Path(tmp)), \
+                mock.patch.object(coletor_youtube, "ler_json", return_value=canais), \
+                mock.patch.object(coletor_youtube, "http_json", side_effect=resposta), \
+                mock.patch.dict("os.environ", {"YOUTUBE_API_KEY": "x"}):
+            pacote = coletor_youtube.coletar()
+        self.assertFalse(any("UUparado" in u for u in urls))
+        self.assertEqual([d["conta"] for d in pacote["diagnostico_contas"]], ["canal1"])
+        self.assertEqual(pacote["pausadas"], 1)
+        self.assertEqual(pacote["cobertura"]["por_rede"]["YouTube"]["pausadas"], 1)
+
+
+class TestConfigContas(unittest.TestCase):
+    """As listas reais: chaves obrigatórias, campos válidos, sem duplicatas e pausas com data e motivo."""
+
+    def test_listas(self) -> None:
+        from motor.comum import CAMPOS_ORDEM, PASTA_CONFIG
+        for arquivo, chave in (("fontes_youtube.json", "handle"), ("fontes_kwai.json", "conta"), ("fontes_redes.json", "conta")):
+            contas = json.loads((PASTA_CONFIG / arquivo).read_text(encoding="utf-8"))
+            vistos = set()
+            for c in contas:
+                with self.subTest(arquivo=arquivo, conta=c.get(chave)):
+                    self.assertIn(c["campo"], CAMPOS_ORDEM)
+                    k = (c.get("rede"), c[chave].lower())
+                    self.assertNotIn(k, vistos)
+                    vistos.add(k)
+                    if c.get("ativo", True) is False:
+                        self.assertTrue(c.get("pausada_em") and c.get("motivo_pausa"))
+                    else:
+                        self.assertNotIn("pausada_em", c)

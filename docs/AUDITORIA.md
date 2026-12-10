@@ -68,6 +68,38 @@ python3 ferramentas/auditoria_fontes.py
 Ela lê até 100 posts por conta no Bluesky e grava o resultado conta a conta em `dados/auditoria/redes.json`
 (fora do git). Não usa chave nem login.
 
+## Contas pausadas
+
+Uma conta parada há mais de 6 meses fica na config com `"ativo": false`, `pausada_em` e `motivo_pausa`. Os coletores
+não a leem; ela aparece só na contagem `pausadas` da cobertura (por rede e por campo), e um campo que ficou só com contas
+pausadas continua recebendo alerta. Para saber se alguma voltou a publicar:
+
+```bash
+python3 ferramentas/revisar_pausadas.py            # VOLTOU = post nos últimos 30 dias (--dias muda o limite)
+```
+
+O resultado vai para `dados/auditoria/pausadas.json`. Para reativar uma conta, apague as três chaves na config.
+
+### Revisão de 07/12/2026
+
+- **Pausadas (99):** Bluesky 47, Telegram 30, YouTube 14 e Kwai 8, todas sem posts há mais de 180 dias (a mais
+  recente, 184 dias). Contas paradas entre 30 e 180 dias continuam ativas.
+- **Removidas (5), por identidade:** Kwai `techcontraflavio` (hoje "Patakorí TV") e `fabioterueloficial` (hoje
+  "jovem09", parado há 345 dias); Bluesky `presidencia.gov.br` (não existe); Telegram `ministeriopublicofederal`
+  (249 inscritos, parado desde 2018, não parece oficial); YouTube `ocalheiros` (hoje "Anarcofino Inc.").
+- **Bluesky sem direita nem centro:** depois da pausa, os dois campos ficam com 0 contas ativas. Uma busca pelos 107
+  nomes de direita e centro das outras listas só achou perfis abandonados (cerca de 800 dias) ou homônimos; os únicos
+  candidatos ativos são veículos (Gazeta do Povo e Congresso em Foco). O Bluesky mede a agenda da esquerda, da imprensa e
+  das instituições, e não serve para comparar lados.
+
+Contas ativas por campo depois da revisão:
+
+| Campo | YouTube | Kwai | Bluesky | Telegram |
+|---|---|---|---|---|
+| Esquerda | 81 de 87 | 11 de 11 | 29 de 59 | 8 de 17 |
+| Direita | 79 de 83 | 5 de 7 | 0 de 4 | 26 de 37 |
+| Centro | 11 de 13 | 3 de 3 | 0 de 4 | 2 de 3 |
+
 ## Retrato de referência (06/12/2026, domingo à noite)
 
 | | Bluesky | Telegram |
@@ -95,6 +127,6 @@ entregando vídeos (os outros 90 sem motivo registrado), Kwai com 91 vídeos sem
 Problemas abertos, para os próximos PRs:
 
 1. Paginação no Bluesky e no Telegram até o limite das 72 h (o coletor perde cerca de 70% dos posts do Bluesky).
-2. Revisão da lista de contas: as paradas há mais de 6 meses, `presidencia.gov.br` (perfil inexistente) e a falta de
-   contas ativas de direita e centro no Bluesky.
+2. ~~Revisão da lista de contas~~ (feita em 07/12/2026, acima). Falta: parar de comparar lados no Bluesky e criar o
+   campo `religioso` para os 18 canais religiosos do YouTube, hoje espalhados entre direita, instituição e veículos.
 3. TikTok: renovar o `APIFY_TOKEN` e decidir se dados reaproveitados fora da janela devem continuar entrando no painel.

@@ -28,6 +28,7 @@ from .diagnostico import (
     registrar_erro,
     resumir_cobertura,
     saude_por_diagnostico,
+    separar_pausadas,
     status_por_conteudo,
 )
 
@@ -129,7 +130,7 @@ def _saude_kwai(diagnosticos: list[dict[str, Any]]) -> dict[str, Any]:
 
 def coletar() -> dict[str, Any]:
     arq_saida = PASTA_COLETA / "kwai.json"
-    perfis = ler_json(PASTA_CONFIG / "fontes_kwai.json", [])
+    perfis, pausadas = separar_pausadas(ler_json(PASTA_CONFIG / "fontes_kwai.json", []), "Kwai")
     max_perfis = env_int("KWAI_MAX_PERFIS", len(perfis))
     pausa_s = env_float("KWAI_PAUSA_S", PAUSA_REQ_S)
 
@@ -206,12 +207,15 @@ def coletar() -> dict[str, Any]:
 
     itens.sort(key=lambda x: (-x["vph"], -x["views"]))
     diagnosticos.sort(key=lambda d: (d["status"], d["nome"] or ""))
-    cobertura = resumir_cobertura(diagnosticos, janela_horas=JANELA_HORAS, versao_coletor=VERSAO_COLETOR)
+    cobertura = resumir_cobertura(
+        diagnosticos, pausadas=pausadas, janela_horas=JANELA_HORAS, versao_coletor=VERSAO_COLETOR
+    )
     pacote = {
         "gerado_em": iso_utc(ref),
         "ativo": True,
         "perfis_monitorados": min(len(perfis), max_perfis),
         "perfis_atualizados_rede": requisicoes_rede,
+        "pausadas": len(pausadas),
         "cobertura": cobertura,
         "diagnostico_contas": diagnosticos,
         "saude_fonte": _saude_kwai(diagnosticos),

@@ -77,7 +77,10 @@
     "nome": "Renan Calheiros",
     "grupo": "centro",
     "campo": "centro",
-    "nicho": "politica"
+    "nicho": "politica",
+    "ativo": false,
+    "pausada_em": "2026-12-07",
+    "motivo_pausa": "sem posts há 2920 dias na revisão de 07/12/2026"
   },
   {
     "handle": "AecionevesBr",
@@ -101,7 +104,10 @@
     "nome": "Otto Alencar",
     "grupo": "centro",
     "campo": "centro",
-    "nicho": "politica"
+    "nicho": "politica",
+    "ativo": false,
+    "pausada_em": "2026-12-07",
+    "motivo_pausa": "sem posts há 606 dias na revisão de 07/12/2026"
   },
   {
     "handle": "panicojovempan",
@@ -157,7 +163,10 @@
     "nome": "Danilo Gentili",
     "grupo": "centro-direita",
     "campo": "direita",
-    "nicho": "comentario"
+    "nicho": "comentario",
+    "ativo": false,
+    "pausada_em": "2026-12-07",
+    "motivo_pausa": "sem posts há 515 dias na revisão de 07/12/2026"
   },
   {
     "handle": "FernandoUlrichCanal",
@@ -205,7 +214,10 @@
     "nome": "Eduardo Leite",
     "grupo": "centro-direita",
     "campo": "direita",
-    "nicho": "politica"
+    "nicho": "politica",
+    "ativo": false,
+    "pausada_em": "2026-12-07",
+    "motivo_pausa": "sem posts há 451 dias na revisão de 07/12/2026"
   },
   {
     "handle": "RatinhoJunioroficial",
@@ -213,7 +225,10 @@
     "nome": "Ratinho Júnior",
     "grupo": "centro-direita",
     "campo": "direita",
-    "nicho": "politica"
+    "nicho": "politica",
+    "ativo": false,
+    "pausada_em": "2026-12-07",
+    "motivo_pausa": "sem posts há 910 dias na revisão de 07/12/2026"
   },
   {
     "handle": "TerezaCristinaMS",
@@ -261,7 +276,10 @@
     "nome": "Henry Bugalho",
     "grupo": "centro-esquerda",
     "campo": "esquerda",
-    "nicho": "comentario"
+    "nicho": "comentario",
+    "ativo": false,
+    "pausada_em": "2026-12-07",
+    "motivo_pausa": "sem posts há 201 dias na revisão de 07/12/2026"
   },
   {
     "handle": "blablalogia",
@@ -317,7 +335,10 @@
     "nome": "Jair Bolsonaro",
     "grupo": "direita",
     "campo": "direita",
-    "nicho": "politica"
+    "nicho": "politica",
+    "ativo": false,
+    "pausada_em": "2026-12-07",
+    "motivo_pausa": "sem posts há 508 dias na revisão de 07/12/2026"
   },
   {
     "handle": "ospingosnosis",
@@ -1101,7 +1122,10 @@
     "nome": "Sabrina Fernandes (Tese Onze)",
     "grupo": "esquerda",
     "campo": "esquerda",
-    "nicho": "comentario"
+    "nicho": "comentario",
+    "ativo": false,
+    "pausada_em": "2026-12-07",
+    "motivo_pausa": "sem posts há 1235 dias na revisão de 07/12/2026"
   },
   {
     "handle": "gustavogaiofato",
@@ -1125,7 +1149,10 @@
     "nome": "Reinaldo Azevedo",
     "grupo": "esquerda",
     "campo": "esquerda",
-    "nicho": "jornalismo"
+    "nicho": "jornalismo",
+    "ativo": false,
+    "pausada_em": "2026-12-07",
+    "motivo_pausa": "sem posts há 357 dias na revisão de 07/12/2026"
   },
   {
     "handle": "oalgoritmodaimagem",
@@ -1237,7 +1264,10 @@
     "nome": "Carolline Sardá",
     "grupo": "esquerda",
     "campo": "esquerda",
-    "nicho": "comentario"
+    "nicho": "comentario",
+    "ativo": false,
+    "pausada_em": "2026-12-07",
+    "motivo_pausa": "sem posts há 401 dias na revisão de 07/12/2026"
   },
   {
     "handle": "TVGrabois",
@@ -1381,7 +1411,10 @@
     "nome": "Duplo Expresso",
     "grupo": "esquerda",
     "campo": "esquerda",
-    "nicho": "jornalismo"
+    "nicho": "jornalismo",
+    "ativo": false,
+    "pausada_em": "2026-12-07",
+    "motivo_pausa": "sem posts há 1402 dias na revisão de 07/12/2026"
   },
   {
     "handle": "RogerioCorreiaPT",
@@ -1429,15 +1462,10 @@
     "nome": "Dilma Rousseff",
     "grupo": "esquerda",
     "campo": "esquerda",
-    "nicho": "politica"
-  },
-  {
-    "handle": "ocalheiros",
-    "channel_id": "UCRQr-UwNfMx-5HzW_GOC1_A",
-    "nome": "Orlando Calheiros",
-    "grupo": "esquerda",
-    "campo": "esquerda",
-    "nicho": "comentario"
+    "nicho": "politica",
+    "ativo": false,
+    "pausada_em": "2026-12-07",
+    "motivo_pausa": "sem posts há 2956 dias na revisão de 07/12/2026"
   },
   {
     "handle": "LadoBdoRio",
@@ -1805,7 +1833,10 @@
     "nome": "INMET",
     "grupo": "instituicao",
     "campo": "instituicao",
-    "nicho": "institucional"
+    "nicho": "institucional",
+    "ativo": false,
+    "pausada_em": "2026-12-07",
+    "motivo_pausa": "sem posts há 940 dias na revisão de 07/12/2026"
   },
   {
     "handle": "fpagropecuaria",
@@ -1821,7 +1852,10 @@
     "nome": "Fórum Brasileiro de Segurança Pública",
     "grupo": "instituicao",
     "campo": "instituicao",
-    "nicho": "depois-seguranca"
+    "nicho": "depois-seguranca",
+    "ativo": false,
+    "pausada_em": "2026-12-07",
+    "motivo_pausa": "sem posts há 369 dias na revisão de 07/12/2026"
   },
   {
     "handle": "AprosojaBrasil",

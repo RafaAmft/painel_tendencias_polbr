@@ -85,29 +85,61 @@ def status_por_conteudo(diag: dict[str, Any], limite: bool) -> str:
     return "inativa"
 
 
+def separar_pausadas(contas: list[dict[str, Any]], rede: str | None = None) -> tuple[list[dict[str, Any]], list[dict[str, Any]]]:
+    """Divide a lista da config em contas a coletar e contas pausadas (`"ativo": false`).
+
+    As pausadas não são lidas pelo coletor; entram só na contagem da cobertura, para o campo não sumir do resumo, e
+    são reconferidas por `ferramentas/revisar_pausadas.py`. `rede` preenche a rede quando a config não traz o campo.
+    """
+    ativas: list[dict[str, Any]] = []
+    pausadas: list[dict[str, Any]] = []
+    for c in contas:
+        if c.get("ativo", True) is False:
+            pausadas.append({"rede": c.get("rede") or rede, "conta": c.get("conta") or c.get("handle"),
+                             "campo": c.get("campo") or "", "pausada_em": c.get("pausada_em"),
+                             "motivo_pausa": c.get("motivo_pausa")})
+        else:
+            ativas.append(c)
+    return ativas, pausadas
+
+
 def resumir_cobertura(
     diagnosticos: list[dict[str, Any]],
     minimo_campo: int = MIN_CONTAS_ATIVAS_CAMPO,
+    pausadas: list[dict[str, Any]] | None = None,
     **meta: Any,
 ) -> dict[str, Any]:
-    """Resumo por rede e por campo: quantas contas existem, quantas entregaram itens e por que as outras não."""
+    """Resumo por rede e por campo: quantas contas existem, quantas entregaram itens e por que as outras não.
+
+    `pausadas` (de `separar_pausadas`) aparecem à parte: não contam como monitoradas, mas um campo que só tem contas
+    pausadas continua no resumo e recebe alerta.
+    """
+    pausadas = pausadas or []
     por_rede: dict[str, Any] = {}
     alertas: list[str] = []
-    for rede in sorted({d["rede"] for d in diagnosticos}):
+    for rede in sorted({d["rede"] for d in diagnosticos} | {p["rede"] for p in pausadas}):
         dd = [d for d in diagnosticos if d["rede"] == rede]
+        pp = [p for p in pausadas if p["rede"] == rede]
         campos: dict[str, dict[str, int]] = {}
+        novo = lambda: {"monitoradas": 0, "entregaram": 0, "itens": 0, "pausadas": 0}  # noqa: E731
         for d in dd:
-            c = campos.setdefault(d.get("campo") or "sem_campo", {"monitoradas": 0, "entregaram": 0, "itens": 0})
+            c = campos.setdefault(d.get("campo") or "sem_campo", novo())
             c["monitoradas"] += 1
             c["entregaram"] += 1 if d["itens"] else 0
             c["itens"] += d["itens"]
+        for p in pp:
+            campos.setdefault(p.get("campo") or "sem_campo", novo())["pausadas"] += 1
         for campo, c in sorted(campos.items()):
             if c["entregaram"] < minimo_campo:
-                alertas.append(f"{rede}: campo '{campo}' com {c['entregaram']} de {c['monitoradas']} contas entregando itens")
+                extra = f" ({c['pausadas']} pausadas)" if c["pausadas"] else ""
+                alertas.append(
+                    f"{rede}: campo '{campo}' com {c['entregaram']} de {c['monitoradas']} contas entregando itens{extra}"
+                )
         por_rede[rede] = {
             "monitoradas": len(dd),
             "entregaram": sum(1 for d in dd if d["itens"]),
             "itens": sum(d["itens"] for d in dd),
+            "pausadas": len(pp),
             "por_status": dict(Counter(d["status"] for d in dd).most_common()),
             "por_campo": campos,
         }
