@@ -17,6 +17,7 @@ from .comum import (
     PASTA_DADOS,
     PASTA_SAIDA,
     agora_utc,
+    compara_lados,
     gravar_json,
     iso_utc,
     ler_json,
@@ -24,7 +25,7 @@ from .comum import (
 )
 
 INSTRUCAO_ASSUNTOS = """Você é o editor-chefe de um observatório apartidário da agenda pública brasileira.
-Receberá ~110 itens em alta nas últimas horas (YouTube, Kwai, TikTok, Bluesky, Telegram, X, Google Trends e Imprensa), cada um marcado com seu `campo` (`esquerda`, `direita`, `centro`, `instituicao` ou `veiculos`).
+Receberá ~110 itens em alta nas últimas horas (YouTube, Kwai, TikTok, Bluesky, Telegram, X, Google Trends e Imprensa), cada um marcado com seu `campo` (`esquerda`, `direita`, `centro`, `religioso`, `instituicao` ou `veiculos`).
 Agrupe os acontecimentos e embates concretos mais relevantes em **6 a 9 "Assuntos do Dia"**:
 - **CONECTE OS CAMPOS:** sempre que canais de `esquerda`, `direita` ou `centro` estiverem reagindo, criticando ou defendendo o mesmo episódio/tema noticiado pela imprensa ou debatido nas redes, **inclua todos esses IDs juntos no mesmo assunto** para revelar como cada lado narra o mesmo fato!
 - `assunto`: título claro e específico do episódio ou embate (4 a 10 palavras, ex.: "PEC da Segurança Pública e cotação de Alckmin", "Debate sobre fim da escala 6x1 na Câmara").
@@ -35,9 +36,10 @@ Agrupe os acontecimentos e embates concretos mais relevantes em **6 a 9 "Assunto
   - `esquerda`: tese, defesa ou crítica central nos itens com `campo="esquerda"` (ou "").
   - `direita`: tese, ataque ou foco central nos itens com `campo="direita"` (ou "").
   - `centro`: posicionamento nos itens com `campo="centro"` (ou "").
+  - `religioso`: leitura dos líderes e canais religiosos nos itens com `campo="religioso"` (ou "").
   - `imprensa_institucional`: foco factual nos itens com `campo="veiculos"` ou `"instituicao"` (ou "").
 - Proibido criar sacolões vagos como "Giro de notícias" e proibido inventar enquadramento de campo ausente nos `ids`.
-- Retorne SOMENTE um array JSON válido: [{"assunto": "...", "resumo": "...", "pauta": "...", "ids": [0, 4, 12], "enquadramentos": {"esquerda": "...", "direita": "...", "centro": "", "imprensa_institucional": "..."}}]"""
+- Retorne SOMENTE um array JSON válido: [{"assunto": "...", "resumo": "...", "pauta": "...", "ids": [0, 4, 12], "enquadramentos": {"esquerda": "...", "direita": "...", "centro": "", "religioso": "", "imprensa_institucional": "..."}}]"""
 
 
 def _fmt_metrica_curta(item: dict[str, Any]) -> str:
@@ -168,13 +170,14 @@ def _selecionar_pool_assuntos(
             "atores": atores,
         })
 
-    # 1. YouTube: até 10 mais fortes por campo ideológico (até 50 itens)
+    # 1. YouTube: até 10 mais fortes por campo (5 para religiosos), até 55 itens
+    tetos_yt = {"religioso": 5}
     por_campo_yt: dict[str, list[dict[str, Any]]] = defaultdict(list)
     for v in yt:
         if v.get("tipo") == "debate" and v.get("pautas"):
             por_campo_yt[v.get("campo") or "veiculos"].append(v)
     for c in CAMPOS_ORDEM:
-        for v in sorted(por_campo_yt[c], key=lambda x: -int(x.get("vph") or 0))[:10]:
+        for v in sorted(por_campo_yt[c], key=lambda x: -int(x.get("vph") or 0))[:tetos_yt.get(c, 10)]:
             adicionar(c, "YouTube", v["canal"], v["titulo"], v["url"], v["vph"], _fmt_metrica_curta(v), v["pautas"], v["atores"])
 
     # 2. Kwai + TikTok: top 20 vídeos de debate
@@ -223,6 +226,7 @@ def _montar_enquadramentos_seguros(
         ("esquerda", ("esquerda",)),
         ("direita", ("direita",)),
         ("centro", ("centro",)),
+        ("religioso", ("religioso",)),
         ("imprensa_institucional", ("veiculos", "instituicao")),
     )
     for chave_enq, campos_alvo in regras:
@@ -578,7 +582,10 @@ def consolidar(etapas_execucao: list[dict[str, Any]] | None = None) -> dict[str,
         "matriz": {
             "youtube": _construir_matriz_bloco(yt_cl, clf.pautas_nomes, True, "YouTube (72h)"),
             "curtos": _construir_matriz_bloco(curtos_cl, clf.pautas_nomes, True, "Kwai + TikTok (72h)"),
-            "redes": _construir_matriz_bloco(redes_cl, clf.pautas_nomes, False, "Bluesky + Telegram (72h)"),
+            "redes": _construir_matriz_bloco(
+                [r for r in redes_cl if compara_lados(r)], clf.pautas_nomes, False,
+                "Telegram + Bluesky só de veículos e instituições (72h; o Bluesky não tem direita nem centro ativos)",
+            ),
         },
         "pulso": _montar_pulso(yt_cl, curtos_cl, google_cl, x_cl, clf.pautas_nomes),
         "atores": _calcular_atores_evidencia(todos_debate),

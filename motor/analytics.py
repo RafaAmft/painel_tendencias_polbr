@@ -29,6 +29,8 @@ from .comum import (
     CAMPOS_ORDEM,
     PASTA_DADOS,
     PASTA_SAIDA,
+    VERSAO_CAMPOS,
+    compara_lados,
     gravar_json,
     iso_utc,
     ler_json,
@@ -93,7 +95,7 @@ _STOPWORDS_CURTAS = {
 
 INSTRUCAO_ASSUNTOS_V2_ANCORA = """Você é o editor-chefe de um observatório científico e apartidário da agenda pública brasileira.
 Receberá ~85 itens pré-selecionados com paridade estrita entre campos e no máximo 1 publicação por canal.
-Cada item traz `id`, `campo` (`esquerda`, `direita`, `centro`, `instituicao`, `veiculos` ou `sinal_aberto`), `rede`, `over` (múltiplo sobre a média do canal), `pauta`, `atores` e `texto`.
+Cada item traz `id`, `campo` (`esquerda`, `direita`, `centro`, `religioso`, `instituicao`, `veiculos` ou `sinal_aberto`), `rede`, `over` (múltiplo sobre a média do canal), `pauta`, `atores` e `texto`.
 
 ESTÁGIO 1 — Descubra e agrupe os **6 a 9 acontecimentos ou embates concretos** mais importantes da rodada:
 - **CONECTE TODAS AS REAÇÕES AO MESMO FATO:** criadores de `esquerda` e `direita` frequentemente comentam a mesma notícia usando ironia, apelidos ou foco lateral. Use `atores`, `pauta` e `texto` para reunir TODOS os IDs que tratam ou reagem ao mesmo episódio!
@@ -106,6 +108,7 @@ ESTÁGIO 1 — Descubra e agrupe os **6 a 9 acontecimentos ou embates concretos*
   - `esquerda`: argumento central nos itens com `campo="esquerda"` (ou "").
   - `direita`: argumento central nos itens com `campo="direita"` (ou "").
   - `centro`: posicionamento nos itens com `campo="centro"` (ou "").
+  - `religioso`: leitura dos líderes e canais religiosos nos itens com `campo="religioso"` (ou "").
   - `imprensa_institucional`: registro factual nos itens com `campo="veiculos"` ou `"instituicao"` (ou "").
 - Retorne SOMENTE um JSON array válido."""
 
@@ -117,7 +120,7 @@ Receberá:
 TAREFA (ESTÁGIO 2):
 - Examine cada publicação em `orfaos`. Se ela claramente noticia, comenta, ironiza, critica ou defende o MESMO episódio específico de algum item em `assuntos`, vincule-a informando `{"id": <id_do_orfao>, "idx": <idx_do_assunto>}`.
 - NÃO force vínculos vagos (só vincule quando tratar do mesmo episódio/embate concreto, não apenas do mesmo político em outro tema desconexo).
-- Para os assuntos que receberem novas vozes de campos antes ausentes, envie em `enquadramentos_extras` (chave = string do `idx`) uma frase curta (máx. 135 caracteres) sintetizando o argumento daquele campo (`esquerda`, `direita`, `centro` ou `imprensa_institucional`).
+- Para os assuntos que receberem novas vozes de campos antes ausentes, envie em `enquadramentos_extras` (chave = string do `idx`) uma frase curta (máx. 135 caracteres) sintetizando o argumento daquele campo (`esquerda`, `direita`, `centro`, `religioso` ou `imprensa_institucional`).
 - Retorne SOMENTE um JSON objeto válido no formato:
 {"vinculos": [{"id": 12, "idx": 0}], "enquadramentos_extras": {"0": {"esquerda": "...", "direita": "..."}}}"""
 
@@ -372,6 +375,7 @@ def selecionar_pool_calibrado(
         "esquerda": (20, 8, 4, 8),
         "direita": (20, 8, 4, 8),
         "centro": (8, 4, 2, 2),
+        "religioso": (6, 4, 1, 1),
         "instituicao": (12, 5, 3, 4),
         "veiculos": (16, 5, 3, 8),  # prioriza 8 slots para Bluesky/Telegram dos veículos em tempo real
     }
@@ -497,6 +501,7 @@ def _enquadramentos_validados(enq_bruto: Any, itens: list[dict[str, Any]], por_c
         ("esquerda", ("esquerda",)),
         ("direita", ("direita",)),
         ("centro", ("centro",)),
+        ("religioso", ("religioso",)),
         ("imprensa_institucional", ("veiculos", "instituicao")),
     ):
         if sum(por_campo[c] for c in alvos) <= 0:
@@ -512,7 +517,7 @@ def _selecionar_itens_proveniencia(itens: list[dict[str, Any]], limite: int = 18
     escolhidos: list[dict[str, Any]] = []
     usados: set[int] = set()
     # Primeiro garante até 2 representantes de cada campo presente no assunto
-    for c_alvo in ("esquerda", "direita", "centro", "veiculos", "instituicao", "sinal_aberto"):
+    for c_alvo in ("esquerda", "direita", "centro", "religioso", "veiculos", "instituicao", "sinal_aberto"):
         n_c = 0
         for idx, it in enumerate(ordenados):
             if it["campo"] == c_alvo and idx not in usados:
@@ -990,6 +995,7 @@ def _buscar_gatilho_burst(
         if it.get("tipo") == "debate"
         and not it.get("eh_programa_grade")
         and it.get("rede") in redes_aba
+        and compara_lados(it)
         and it.get("campo") == campo
         and pauta_id in (it.get("pautas") or [])
     ]
@@ -1016,7 +1022,7 @@ def _calcular_resumo_lead_lag(
         info_pauta: dict[str, Any] = {}
         for pref, nomes_chaves in (
             ("yt", [("yt_veic", "Veículos"), ("yt_esq", "Esquerda"), ("yt_dir", "Direita")]),
-            ("rd", [("rd_veic", "Veículos (Bluesky+TG)"), ("rd_esq", "Esquerda (Bluesky+TG)"), ("rd_dir", "Direita (Bluesky+TG)")]),
+            ("rd", [("rd_veic", "Veículos (Bluesky+TG)"), ("rd_esq", "Esquerda (Telegram)"), ("rd_dir", "Direita (Telegram)")]),
         ):
             if len(Janela) < 4:
                 info_pauta[pref] = {"resumo": "Acumulando rodadas para medir precedência temporal.", "deltas_12h": {}}
@@ -1096,11 +1102,15 @@ def _atualizar_serie_e_detectar_bursts(
             for r in ((quadro_matriz.get(aba) or {}).get("linhas") or [])
         }
 
+    # Só pontos da mesma composição de campos e abas entram em bursts, curvas e leitura de 48h (VERSAO_CAMPOS em
+    # motor/comum.py). Os antigos ficam no arquivo, fora dos cálculos.
+    comparaveis = [h for h in historico if int(h.get("versao_campos") or 1) == VERSAO_CAMPOS]
+
     # Detecta bursts comparando a rodada atual contra as últimas 14 rodadas (~42h) ANTES de empilhar a atual
     bursts: list[dict[str, Any]] = []
-    janela_hist = historico[-14:]
+    janela_hist = comparaveis[-14:]
     if len(janela_hist) >= 6:
-        for aba, rotulo_aba in (("youtube", "YouTube"), ("redes", "Bluesky + Telegram")):
+        for aba, rotulo_aba in (("youtube", "YouTube"), ("redes", "Telegram")):
             atual_aba = snap_pautas.get(aba) or {}
             for pid, nome_pauta in pautas_nomes.items():
                 for campo in ("esquerda", "direita", "veiculos"):
@@ -1144,13 +1154,19 @@ def _atualizar_serie_e_detectar_bursts(
 
     novo_ponto = {
         "gerado_em": iso_agora,
+        "versao_campos": VERSAO_CAMPOS,
         "pautas": snap_pautas,
         "atores_mencoes": atores_mencoes,
     }
     if historico and historico[-1].get("gerado_em") == iso_agora:
         historico[-1] = novo_ponto
+        if comparaveis and comparaveis[-1].get("gerado_em") == iso_agora:
+            comparaveis[-1] = novo_ponto
+        else:
+            comparaveis.append(novo_ponto)
     else:
         historico.append(novo_ponto)
+        comparaveis.append(novo_ponto)
     historico = historico[-MAX_RODADAS_SERIE:]
 
     arq_serie.parent.mkdir(parents=True, exist_ok=True)
@@ -1159,7 +1175,7 @@ def _atualizar_serie_e_detectar_bursts(
         encoding="utf-8",
     )
 
-    ultimas = historico[-40:]
+    ultimas = comparaveis[-40:]
     series_ui: dict[str, list[dict[str, Any]]] = {}
     for pid in pautas_nomes:
         pts: list[dict[str, Any]] = []
@@ -1178,7 +1194,7 @@ def _atualizar_serie_e_detectar_bursts(
         series_ui[pid] = pts
 
     lead_lag = _calcular_resumo_lead_lag(series_ui)
-    return bursts[:12], series_ui, lead_lag, len(historico)
+    return bursts[:12], series_ui, lead_lag, len(comparaveis)
 
 
 def _top_overperforming(midias_enriq: list[dict[str, Any]]) -> list[dict[str, Any]]:

@@ -263,6 +263,7 @@
       { chave: "esquerda", rotulo: "Enquadramento Esquerda", cor: "var(--c-esquerda)", campos: ["esquerda"] },
       { chave: "direita", rotulo: "Enquadramento Direita", cor: "var(--c-direita)", campos: ["direita"] },
       { chave: "centro", rotulo: "Enquadramento Centro", cor: "var(--c-centro)", campos: ["centro"] },
+      { chave: "religioso", rotulo: "Enquadramento Religiosos", cor: "var(--c-religioso)", campos: ["religioso"] },
       { chave: "imprensa_institucional", rotulo: "Imprensa & Institucional", cor: "var(--c-instituicao)", campos: ["veiculos", "instituicao"] },
     ];
 
@@ -291,7 +292,7 @@
             { k: "yt_veic", cor: "var(--c-veiculos)", nome: "Veículos" },
           ]
         : [
-            { k: "rd_esq", cor: "var(--c-esquerda)", nome: "Esquerda (Bluesky+TG)" },
+            { k: "rd_esq", cor: "var(--c-esquerda)", nome: "Esquerda (Telegram)" },
             { k: "rd_dir", cor: "var(--c-direita)", nome: "Direita (Telegram)" },
             { k: "rd_veic", cor: "var(--c-veiculos)", nome: "Veículos (Bluesky+TG)" },
           ];
@@ -545,7 +546,7 @@
             <div class="cabecalho-secao">
               <div>
                 <h2>2. Assuntos do Dia — Filtro Paritário 20×20 em 2 Estágios</h2>
-                <p>Pool calibrado (${aud.total_pool || 0} itens, máx. 1/conta, ${aud.filtrados_programa_grade || 0} programas genéricos barrados): Esq ${pc.esquerda || 0} · Dir ${pc.direita || 0} · Centro ${pc.centro || 0} · Inst ${pc.instituicao || 0} · Veíc ${pc.veiculos || 0} · Sinais ${pc.sinal_aberto || 0} | Bluesky ${pr.Bluesky || 0} · Telegram ${pr.Telegram || 0} · YT ${pr.YouTube || 0}.</p>
+                <p>Pool calibrado (${aud.total_pool || 0} itens, máx. 1/conta, ${aud.filtrados_programa_grade || 0} programas genéricos barrados): Esq ${pc.esquerda || 0} · Dir ${pc.direita || 0} · Centro ${pc.centro || 0} · Relig ${pc.religioso || 0} · Inst ${pc.instituicao || 0} · Veíc ${pc.veiculos || 0} · Sinais ${pc.sinal_aberto || 0} | Bluesky ${pr.Bluesky || 0} · Telegram ${pr.Telegram || 0} · YT ${pr.YouTube || 0}.</p>
               </div>
               <span class="tag">${assuntos.length} assuntos · ${totalVozesAgrupadas} vozes conectadas</span>
             </div>
@@ -707,7 +708,7 @@
             <summary>💡 Como ler este gráfico e as duas fontes</summary>
             <div class="conteudo-ajuda">
               <div><strong>Eixo vertical (%):</strong> Fatia da atenção daquele campo dedicada à pauta selecionada em cada rodada de 3h (de 0% a 100%).</div>
-              <div><strong>YouTube vs. Bluesky+Telegram:</strong> Em <em>Bluesky+Telegram</em>, a curva de Veículos e Esquerda reflete o pulso instantâneo do Bluesky, enquanto a Direita reflete os canais do Telegram — ideal para ver se uma notícia nasceu na imprensa/texto antes de virar vídeo no YouTube.</div>
+              <div><strong>YouTube vs. Bluesky+Telegram:</strong> Em <em>Bluesky+Telegram</em>, Esquerda e Direita vêm só do Telegram: o Bluesky não tem direita nem centro ativos, então comparar os lados ali seria comparar plataformas. O Bluesky entra só na curva de Veículos, junto com o Telegram — ideal para ver se uma notícia nasceu na imprensa/texto antes de virar vídeo no YouTube.</div>
               <div><strong>Variação 12h (pp):</strong> Diferença em pontos percentuais frente a 4 rodadas atrás (12 horas).</div>
             </div>
           </details>

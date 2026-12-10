@@ -4,6 +4,7 @@ export const CAMPOS = [
   { id: "esquerda", nome: "Esquerda", cor: "var(--c-esquerda)" },
   { id: "direita", nome: "Direita", cor: "var(--c-direita)" },
   { id: "centro", nome: "Centro", cor: "var(--c-centro)" },
+  { id: "religioso", nome: "Religiosos", cor: "var(--c-religioso)" },
   { id: "instituicao", nome: "Instituições", cor: "var(--c-instituicao)" },
   { id: "veiculos", nome: "Veículos", cor: "var(--c-veiculos)" },
 ];

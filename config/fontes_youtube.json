@@ -130,7 +130,7 @@
     "channel_id": "UCT8yKUrnFmq5COl15dasxog",
     "nome": "Pastor Hernandes Dias Lopes",
     "grupo": "centro-direita",
-    "campo": "direita",
+    "campo": "religioso",
     "nicho": "religiao"
   },
   {
@@ -154,7 +154,7 @@
     "channel_id": "UCLTm_zVTXi5WINfIrEwETdg",
     "nome": "Pastor Lucinho Barreto",
     "grupo": "centro-direita",
-    "campo": "direita",
+    "campo": "religioso",
     "nicho": "religiao"
   },
   {
@@ -433,7 +433,7 @@
     "channel_id": "UCP6L9TPS3pHccVRiDB_cvqQ",
     "nome": "Padre Paulo Ricardo",
     "grupo": "direita",
-    "campo": "direita",
+    "campo": "religioso",
     "nicho": "religiao"
   },
   {
@@ -441,7 +441,7 @@
     "channel_id": "UCEoslUVXeGLIFtyp9ZfnGug",
     "nome": "Silas Malafaia",
     "grupo": "direita",
-    "campo": "direita",
+    "campo": "religioso",
     "nicho": "religiao"
   },
   {
@@ -537,7 +537,7 @@
     "channel_id": "UCNNy0H6nBf9MNu889VvsCUw",
     "nome": "André Valadão",
     "grupo": "direita",
-    "campo": "direita",
+    "campo": "religioso",
     "nicho": "religiao"
   },
   {
@@ -825,7 +825,7 @@
     "channel_id": "UCA0aqdkBHj5G4eS0raaeZhg",
     "nome": "Padre Kelmon",
     "grupo": "direita",
-    "campo": "direita",
+    "campo": "religioso",
     "nicho": "religiao"
   },
   {
@@ -1560,7 +1560,7 @@
     "channel_id": "UC4Cdx80wVil5cVCxhAC8V8w",
     "nome": "Edir Macedo / Universal",
     "grupo": "instituicao",
-    "campo": "instituicao",
+    "campo": "religioso",
     "nicho": "religiao"
   },
   {
@@ -1696,7 +1696,7 @@
     "channel_id": "UCxfekMH-WelNkVckwJ0C0cw",
     "nome": "CNBB",
     "grupo": "instituicao",
-    "campo": "instituicao",
+    "campo": "religioso",
     "nicho": "religiao"
   },
   {
@@ -1870,7 +1870,7 @@
     "channel_id": "UCVNouUw3d3l5JYVCxhAQXKA",
     "nome": "Bispo Bruno Leonardo",
     "grupo": "sem grupo",
-    "campo": "veiculos",
+    "campo": "religioso",
     "nicho": "religiao"
   },
   {
@@ -1878,7 +1878,7 @@
     "channel_id": "UCbh6_TmFnAJLI56aAQeD3qw",
     "nome": "Frei Gilson",
     "grupo": "sem grupo",
-    "campo": "veiculos",
+    "campo": "religioso",
     "nicho": "religiao"
   },
   {
@@ -1934,7 +1934,7 @@
     "channel_id": "UCLOqStDCKZNvN_8Oqu2emGA",
     "nome": "Padre Reginaldo Manzotti",
     "grupo": "sem grupo",
-    "campo": "veiculos",
+    "campo": "religioso",
     "nicho": "religiao"
   },
   {
@@ -1958,7 +1958,7 @@
     "channel_id": "UCp4scJVG8IeQnPBrQrflaKg",
     "nome": "Padre Marcelo Rossi",
     "grupo": "sem grupo",
-    "campo": "veiculos",
+    "campo": "religioso",
     "nicho": "religiao"
   },
   {
@@ -1966,7 +1966,7 @@
     "channel_id": "UCWkaQBuWlLoRSPP2311ERSA",
     "nome": "Tiago Brunet",
     "grupo": "sem grupo",
-    "campo": "veiculos",
+    "campo": "religioso",
     "nicho": "religiao"
   },
   {
@@ -1998,7 +1998,7 @@
     "channel_id": "UCK4bL-Le7m4QlRSr8AWKS8g",
     "nome": "Padre Fábio de Melo",
     "grupo": "sem grupo",
-    "campo": "veiculos",
+    "campo": "religioso",
     "nicho": "religiao"
   },
   {
@@ -2022,7 +2022,7 @@
     "channel_id": "UCRXDOX4CbmrZsiom6e5Yj8g",
     "nome": "Cláudio Duarte",
     "grupo": "sem grupo",
-    "campo": "veiculos",
+    "campo": "religioso",
     "nicho": "religiao"
   },
   {
@@ -2038,7 +2038,7 @@
     "channel_id": "UCnDVISAZRpOdTrAy7WZyakw",
     "nome": "Valdemiro Santiago",
     "grupo": "sem grupo",
-    "campo": "veiculos",
+    "campo": "religioso",
     "nicho": "religiao"
   },
   {
@@ -2102,7 +2102,7 @@
     "channel_id": "UCWN8Aq3It3npH9-RaTrmLDQ",
     "nome": "R. R. Soares",
     "grupo": "sem grupo",
-    "campo": "veiculos",
+    "campo": "religioso",
     "nicho": "religiao"
   },
   {
@@ -2118,7 +2118,7 @@
     "channel_id": "UCEM5v04NVhae3ypC6FxWK-A",
     "nome": "Padre Patrick Fernandes",
     "grupo": "sem grupo",
-    "campo": "veiculos",
+    "campo": "religioso",
     "nicho": "religiao"
   },
   {
