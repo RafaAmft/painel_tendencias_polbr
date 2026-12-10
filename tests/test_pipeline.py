@@ -165,7 +165,7 @@ class TestClassificadorEConsolidador(unittest.TestCase):
             an = json.loads((saida / "analytics.json").read_text(encoding="utf-8"))
             self.assertEqual(an["meta"]["auditoria_pool"]["max_por_conta"], 1)
             self.assertGreaterEqual(len(an["overperforming"]), 1)
-            self.assertEqual(len(an["foco_campos"]), 5)
+            self.assertEqual(len(an["foco_campos"]), 6)
             self.assertIn("economia_fiscal", an["series_pautas"])
             self.assertIn("economia_fiscal", an["lead_lag"])
 

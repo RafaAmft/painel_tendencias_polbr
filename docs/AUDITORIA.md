@@ -100,6 +100,21 @@ Contas ativas por campo depois da revisão:
 | Direita | 79 de 83 | 5 de 7 | 0 de 4 | 26 de 37 |
 | Centro | 11 de 13 | 3 de 3 | 0 de 4 | 2 de 3 |
 
+## Campos e comparação entre lados (desde 10/12/2026)
+
+- **Campo `religioso`:** os 18 canais do YouTube com `nicho: religiao` e 3 canais do Telegram dos mesmos líderes
+  (Bispo Macedo, Frei Gilson e Padre Paulo Ricardo) saíram de direita (7), instituição (3) e veículos (11). Antes, os
+  devocionais contavam como imprensa. O `grupo` de cada conta continua com a inclinação política original. O campo tem
+  enquadramento próprio nos Assuntos do Dia e teto menor no pool do Gemini (5 vídeos no consolidador, 6 itens no
+  analytics), para não tirar espaço da imprensa.
+- **Bluesky fora da comparação entre lados:** posts de esquerda, direita e centro do Bluesky não entram na matriz
+  "Bluesky + Telegram", nas curvas de esquerda e direita dessa aba nem nos bursts dela; lá, os lados vêm só do Telegram.
+  O Bluesky continua na linha do tempo, nos Assuntos do Dia e na curva de veículos (`REDES_SEM_COMPARACAO_LADOS` em
+  `motor/comum.py`).
+- **Quebra de série:** cada ponto de `serie_historica.jsonl` grava `versao_campos` (hoje 2). Bursts, curvas e a leitura
+  de 48 h usam só pontos da versão atual; os anteriores ficam no arquivo. Depois da mudança, as curvas recomeçam e os
+  bursts voltam após 6 rodadas (cerca de 18 h).
+
 ## Retrato de referência (06/12/2026, domingo à noite)
 
 | | Bluesky | Telegram |
@@ -127,6 +142,7 @@ entregando vídeos (os outros 90 sem motivo registrado), Kwai com 91 vídeos sem
 Problemas abertos, para os próximos PRs:
 
 1. Paginação no Bluesky e no Telegram até o limite das 72 h (o coletor perde cerca de 70% dos posts do Bluesky).
-2. ~~Revisão da lista de contas~~ (feita em 07/12/2026, acima). Falta: parar de comparar lados no Bluesky e criar o
-   campo `religioso` para os 18 canais religiosos do YouTube, hoje espalhados entre direita, instituição e veículos.
+2. ~~Revisão da lista de contas~~ (07/12/2026), ~~campo `religioso` e Bluesky fora da comparação entre lados~~
+   (10/12/2026). Ainda comparam lados somando todas as redes, com o Bluesky dentro: atores (índice bayesiano) e pontos
+   cegos por macro-pauta.
 3. TikTok: renovar o `APIFY_TOKEN` e decidir se dados reaproveitados fora da janela devem continuar entrando no painel.

@@ -20,7 +20,20 @@ PASTA_CACHE = PASTA_DADOS / "cache"
 PASTA_COLETA = PASTA_DADOS / "coleta"
 PASTA_SAIDA = PASTA_DADOS / "saida"
 
-CAMPOS_ORDEM = ("esquerda", "direita", "centro", "instituicao", "veiculos")
+CAMPOS_ORDEM = ("esquerda", "direita", "centro", "religioso", "instituicao", "veiculos")
+# Campos políticos comparados entre si ("lados"). Religiosos, instituições e veículos ficam fora da comparação.
+CAMPOS_LADOS = ("esquerda", "direita", "centro")
+# Redes onde só um lado está presente: os itens de esquerda/direita/centro delas não entram nas comparações entre
+# lados por rede, senão a diferença entre lados seria diferença entre plataformas. No Bluesky não há direita nem centro
+# ativos (docs/AUDITORIA.md, revisão de 07/12/2026).
+REDES_SEM_COMPARACAO_LADOS = ("Bluesky",)
+# Muda quando a composição dos campos ou das abas muda; pontos de série de versões diferentes não se comparam.
+VERSAO_CAMPOS = 2
+
+
+def compara_lados(item: dict[str, Any]) -> bool:
+    """False para itens de um lado político vindos de rede sem comparação entre lados (hoje, o Bluesky)."""
+    return not (item.get("rede") in REDES_SEM_COMPARACAO_LADOS and item.get("campo") in CAMPOS_LADOS)
 
 USER_AGENT = (
     "Mozilla/5.0 (Windows NT 10.0; Win64; x64) "

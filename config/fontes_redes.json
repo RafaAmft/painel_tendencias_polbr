@@ -1229,7 +1229,7 @@
     "conta": "BispoMacedoOficial",
     "nome": "Bispo Macedo",
     "grupo": "instituicao",
-    "campo": "instituicao"
+    "campo": "religioso"
   },
   {
     "rede": "Telegram",
@@ -1256,14 +1256,14 @@
     "conta": "freigilson_somdomonte",
     "nome": "Frei Gilson",
     "grupo": "veiculos",
-    "campo": "veiculos"
+    "campo": "religioso"
   },
   {
     "rede": "Telegram",
     "conta": "padrepauloricardo",
     "nome": "Padre Paulo Ricardo",
     "grupo": "direita",
-    "campo": "direita"
+    "campo": "religioso"
   },
   {
     "rede": "Telegram",
