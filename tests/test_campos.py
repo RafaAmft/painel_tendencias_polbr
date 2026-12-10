@@ -72,3 +72,31 @@ class TestVersaoDaSerie(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class TestPoolDosAssuntos(unittest.TestCase):
+    def _post(self, rede: str, conta: str, engaj: int, i: int) -> dict:
+        return {"rede": rede, "campo": "esquerda", "tipo": "debate", "pautas": ["trabalho"], "atores": [],
+                "canal": conta, "conta": conta, "titulo": f"post {rede} {conta} número {i}", "url": "",
+                "engajamento": engaj, "views": engaj}
+
+    def test_bluesky_tem_vagas_e_conta_tem_teto(self) -> None:
+        from motor.consolidador import MAX_POOL_POR_CONTA, _composicao_pool, _selecionar_pool_assuntos
+        tg = [self._post("Telegram", f"tg{i % 3}", 50000 - i, i) for i in range(30)]
+        bsky = [self._post("Bluesky", f"bs{i}", 20 + i, i) for i in range(4)]
+        pool = _selecionar_pool_assuntos([], [], tg + bsky, [], [], [])
+        comp = _composicao_pool(pool)
+        self.assertEqual(comp["por_rede"]["Bluesky"], 4)
+        # 3 contas de Telegram x 2 itens no máximo cada
+        self.assertEqual(comp["por_rede"]["Telegram"], 3 * MAX_POOL_POR_CONTA)
+
+    def test_imprensa_entra_antes_dos_termos(self) -> None:
+        from motor.consolidador import TAMANHO_POOL, _selecionar_pool_assuntos
+        termos = [{"termo": f"termo {i} qualquer", "tipo": "debate", "url": "", "volume": "", "posts_num": 1,
+                   "pautas": [], "atores": []} for i in range(15)]
+        google = [{**t, "termo": f"busca {i} qualquer"} for i, t in enumerate(termos * 10)]
+        manchetes = [{"titulo": f"Manchete política {i}", "tipo": "debate", "pautas": ["trabalho"], "atores": [],
+                      "veiculo": "Folha", "url": ""} for i in range(15)]
+        pool = _selecionar_pool_assuntos([], [], [], google, termos, manchetes)
+        self.assertEqual(len(pool), TAMANHO_POOL)
+        self.assertEqual(sum(1 for it in pool if it["rede"] == "Imprensa"), 15)

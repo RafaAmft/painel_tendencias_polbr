@@ -115,6 +115,19 @@ Contas ativas por campo depois da revisão:
   de 48 h usam só pontos da versão atual; os anteriores ficam no arquivo. Depois da mudança, as curvas recomeçam e os
   bursts voltam após 6 rodadas (cerca de 18 h).
 
+## Seleção dos Assuntos do Dia (quadro 1, desde 10/12/2026)
+
+O Gemini agrupa os assuntos a partir de uma seleção de até 115 itens (`_selecionar_pool_assuntos` em
+`motor/consolidador.py`). Correções:
+
+- Bluesky e Telegram têm 10 vagas cada, ranqueadas dentro da própria rede. Antes disputavam 20 vagas num ranking único,
+  em que as views do Telegram (milhares) venciam as curtidas do Bluesky (dezenas).
+- No máximo 2 itens por conta em cada bloco (YouTube por campo, Kwai + TikTok, Bluesky, Telegram).
+- As manchetes da imprensa entram antes dos termos do Google Trends e do X, que são os primeiros a sair no corte.
+
+A composição da seleção sai no log (`[consolidador] pool dos assuntos: ...`) e em `quadro.json`
+(`meta.composicao_pool_assuntos`).
+
 ## Retrato de referência (06/12/2026, domingo à noite)
 
 | | Bluesky | Telegram |
