@@ -721,6 +721,24 @@ def consolidar(etapas_execucao: list[dict[str, Any]] | None = None) -> dict[str,
     }
     gravar_json(pasta_arq / f"{ref.strftime('%H%M')}.json", retrato)
 
+    # 6. Em alta no X (/x/ -> polbr/x.json), versão sem a API do X
+    try:
+        from .painel_x import gerar_painel_x
+
+        gerar_painel_x(
+            ref_iso=iso_utc(ref),
+            x_cl=x_cl,
+            yt_cl=yt_cl,
+            curtos_cl=curtos_cl,
+            redes_cl=redes_cl,
+            google_cl=google_cl,
+            manchetes_cl=manchetes_cl,
+            pautas_nomes=clf.pautas_nomes,
+            destino=PASTA_SAIDA,
+        )
+    except Exception as exc:  # noqa: BLE001
+        print(f"[consolidador] aviso no painel do X ({type(exc).__name__}: {exc})")
+
     # 5. Painel Paralelo de Analytics Acadêmico (/analytics/ -> polbr/analytics.json)
     try:
         from .analytics import gerar_painel_analytics

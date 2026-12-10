@@ -152,6 +152,7 @@ class TestClassificadorEConsolidador(unittest.TestCase):
             self.assertTrue((saida / "baselines_canais.json").exists())
             self.assertTrue((saida / "serie_historica.jsonl").exists())
             self.assertTrue((saida / "redes.json").exists())
+            self.assertTrue((saida / "x.json").exists())
             self.assertTrue((saida / "mercado.json").exists())
             self.assertGreaterEqual(len(quadro["assuntos"]), 1)
             primeiro = quadro["assuntos"][0]

@@ -16,8 +16,9 @@ painel_tendencias_polbr/
 │   ├── coletor_sinais.py    # Google Trends BR (RSS + trendspyg) + X Brasil (trends24)
 │   ├── coletor_mercado.py   # Indicadores (Yahoo Finance + BCB SGS/PTAX) + Manchetes RSS da imprensa
 │   ├── consolidador.py      # Pool ampliado (~115 itens) -> Assuntos do Dia, Matriz Pauta×Campo, Redes e Mercado
+│   ├── painel_x.py          # Em alta no X: termos do trends24 explicados pelas outras fontes (sem a API do X)
 │   └── rodar_ciclo.py       # Orquestrador tolerante a falhas parciais + saúde operacional
-├── web/                     # Interface estática (/, /redes/, /mercado/)
+├── web/                     # Interface estática (/, /analytics/, /redes/, /x/, /mercado/)
 ├── worker.js                # Worker unificado: API (/api/* via R2), páginas estáticas e gatilho Cron de 3h
 └── wrangler.jsonc           # Configuração declarativa do Worker, binding R2 (radar-arquivo) e Cron (5 */3 * * *)
 ```
@@ -40,8 +41,8 @@ painel_tendencias_polbr/
 ## Deploy e Gatilho de 3h no Cloudflare Workers
 
 O arquivo [`wrangler.jsonc`](./wrangler.jsonc) já declara tudo automaticamente no deploy (`npx wrangler deploy`):
-- Páginas estáticas de `web/` (`/`, `/redes/`, `/mercado/`)
-- Rotas `/api/quadro`, `/api/redes`, `/api/mercado` e `/api/saude` conectadas ao bucket R2 **`radar-arquivo`** (binding `ARQUIVO`)
+- Páginas estáticas de `web/` (`/`, `/analytics/`, `/redes/`, `/x/`, `/mercado/`)
+- Rotas `/api/quadro`, `/api/analytics`, `/api/redes`, `/api/x`, `/api/mercado` e `/api/saude` conectadas ao bucket R2 **`radar-arquivo`** (binding `ARQUIVO`)
 - Gatilho agendado de 3 em 3 horas (`5 */3 * * *`)
 
 Para ativar o disparo automático de 3h no mesmo Worker:

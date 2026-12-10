@@ -103,7 +103,7 @@ jobs:
           if [ "${{ github.ref_name }}" != "main" ]; then
             DESTINO="${R2_PREFIX}-preview"
           fi
-          for arq in quadro.json analytics.json redes.json mercado.json saude.json rodadas.jsonl baselines_canais.json serie_historica.jsonl; do
+          for arq in quadro.json analytics.json redes.json mercado.json x.json saude.json rodadas.jsonl baselines_canais.json serie_historica.jsonl; do
             if [ -f "dados/saida/$arq" ]; then
               aws s3 cp "dados/saida/$arq" "s3://$R2_BUCKET/$DESTINO/$arq" \
                 --endpoint-url "$R2_ENDPOINT" --no-progress
