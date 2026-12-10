@@ -1,0 +1,251 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Painel Tendências · PolBR — Em alta no X</title>
+  <link rel="stylesheet" href="/assets/estilo.css">
+  <style>
+    .resumo-x {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-bottom: 14px;
+    }
+    .lista-x {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .card-x {
+      background: var(--superficie-2);
+      border: 1px solid var(--borda);
+      border-radius: 9px;
+      padding: 14px 16px;
+      display: grid;
+      grid-template-columns: 42px 1fr;
+      gap: 4px 14px;
+    }
+    .card-x[data-contexto="sem_contexto"],
+    .card-x[data-contexto="coincidencia"] {
+      opacity: 0.78;
+    }
+    .pos-x {
+      grid-row: span 4;
+      font-family: var(--fonte-mono);
+      font-size: 20px;
+      font-weight: 800;
+      color: var(--suave);
+      text-align: right;
+    }
+    .topo-x {
+      display: flex;
+      gap: 10px;
+      align-items: baseline;
+      flex-wrap: wrap;
+    }
+    .topo-x a {
+      font-size: 16.5px;
+      font-weight: 750;
+      color: var(--texto);
+      text-decoration: none;
+    }
+    .topo-x a:hover { text-decoration: underline; }
+    .meta-x {
+      font-size: 12px;
+      color: var(--suave);
+      font-family: var(--fonte-mono);
+    }
+    .explicacao-x {
+      font-size: 14px;
+      line-height: 1.45;
+    }
+    .explicacao-x.vazia {
+      color: var(--suave);
+      font-style: italic;
+      font-size: 13px;
+    }
+    .ecos-x {
+      display: flex;
+      gap: 12px;
+      align-items: center;
+      flex-wrap: wrap;
+      font-size: 12px;
+      color: var(--suave);
+    }
+    .barra-campos {
+      display: flex;
+      width: 160px;
+      height: 8px;
+      border-radius: 4px;
+      overflow: hidden;
+      background: rgba(255, 255, 255, 0.06);
+    }
+    .fontes-x {
+      margin: 4px 0 0;
+      padding: 0;
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+      font-size: 12.5px;
+    }
+    .fontes-x a {
+      color: var(--texto);
+      text-decoration: none;
+    }
+    .fontes-x a:hover { text-decoration: underline; }
+    .fontes-x .origem {
+      color: var(--suave);
+      font-family: var(--fonte-mono);
+      font-size: 11.5px;
+      margin-right: 6px;
+    }
+    details.fontes summary {
+      cursor: pointer;
+      font-size: 12px;
+      color: var(--suave);
+    }
+  </style>
+</head>
+<body>
+  <header class="topo-global" id="topo-global"></header>
+
+  <main class="conteiner">
+    <section class="painel-card">
+      <div class="cabecalho-secao">
+        <div>
+          <h2>Em alta no X</h2>
+          <p>
+            Os termos em alta no X Brasil, com o que as outras fontes do painel dizem sobre cada um.
+            A explicação só usa trechos da imprensa, do YouTube, do Kwai, do Bluesky, do Telegram e do Google Trends:
+            quando nenhuma fonte menciona o termo, ele fica sem explicação em vez de ganhar uma inventada.
+            As contagens mostram quem fala do assunto <strong>fora</strong> do X, não quem o puxa dentro dele.
+          </p>
+        </div>
+      </div>
+      <div class="resumo-x" id="resumo-x"></div>
+      <div class="grupo-botoes" id="chips-filtro" style="margin-bottom:14px"></div>
+      <div id="lista-x" class="aviso-estado">Carregando termos em alta…</div>
+    </section>
+  </main>
+
+  <script type="module">
+    import {
+      CAMPOS,
+      MAPA_CAMPO_COR,
+      atualizarStatusGlobal,
+      buscarDadosApi,
+      esc,
+      montarCabecalhoGlobal,
+    } from "/assets/comum.js";
+
+    montarCabecalhoGlobal("x");
+
+    const FILTROS = [
+      { id: "politicos", rotulo: "Políticos", teste: (t) => t.politico },
+      { id: "com_contexto", rotulo: "Com explicação", teste: (t) => t.contexto === "com_contexto" },
+      { id: "todos", rotulo: "Todos", teste: () => true },
+    ];
+    const NOME_CONTEXTO = {
+      com_contexto: "",
+      sem_contexto: "Nenhuma outra fonte do painel fala deste termo agora.",
+      coincidencia: "As outras fontes usam as mesmas palavras, mas sobre outro assunto.",
+      nao_explicado: "Há menções em outras fontes, mas a explicação não foi gerada nesta rodada.",
+    };
+    let dados = null;
+    let filtroSel = "politicos";
+
+    function barraCampos(porCampo, total) {
+      if (!total) return "";
+      const partes = CAMPOS.filter((c) => porCampo[c.id]).map(
+        (c) => `<div title="${esc(c.nome)}: ${porCampo[c.id]}" style="width:${(100 * porCampo[c.id]) / total}%;background:${c.cor}"></div>`
+      ).join("");
+      const legenda = CAMPOS.filter((c) => porCampo[c.id]).map(
+        (c) => `<span><i class="ponto-campo" style="background:${c.cor};margin-right:3px"></i>${esc(c.nome)} ${porCampo[c.id]}</span>`
+      ).join(" ");
+      return `<div class="barra-campos">${partes}</div>${legenda}`;
+    }
+
+    function cartao(t) {
+      const ecos = t.ecos || {};
+      const total = ecos.mencoes || 0;
+      const pautas = (t.pautas || []).map((p) => `<span class="tag">${esc(p.nome)}</span>`).join("");
+      const tempo = t.aparicoes_recentes > 1 ? ` · em ${t.aparicoes_recentes} das últimas 3 listas` : "";
+      const explicacao = t.explicacao
+        ? `<div class="explicacao-x">${esc(t.explicacao)}</div>`
+        : `<div class="explicacao-x vazia">${esc(NOME_CONTEXTO[t.contexto] || NOME_CONTEXTO.sem_contexto)}</div>`;
+      const redes = Object.entries(ecos.por_rede || {}).map(([r, n]) => `${esc(r)} ${n}`).join(" · ");
+      const plural = (n, um, varios) => `${n} ${n === 1 ? um : varios}`;
+      const parcial = String(ecos.busca || "").startsWith("parcial:") ? ` a “${esc(ecos.busca.slice(8))}”` : "";
+      const linhaEcos = total && t.contexto !== "coincidencia"
+        ? `<div class="ecos-x"><span>${plural(total, "menção", "menções")}${parcial} em ${plural(ecos.contas || 0, "conta", "contas")} fora do X</span>${barraCampos(ecos.por_campo || {}, total)}<span>${redes}</span></div>`
+        : "";
+      const fontes = (ecos.fontes || []).map(
+        (f) => `<li><span class="origem"><i class="ponto-campo" style="background:${MAPA_CAMPO_COR[f.campo] || "var(--c-veiculos)"};margin-right:4px"></i>${esc(f.rede)} · ${esc(f.canal)}</span>${
+          f.url ? `<a href="${esc(f.url)}" target="_blank" rel="noopener">${esc(f.texto)}</a>` : esc(f.texto)
+        }</li>`
+      ).join("");
+      return `
+        <article class="card-x" data-contexto="${esc(t.contexto)}">
+          <div class="pos-x">${esc(t.posicao > 50 ? "·" : t.posicao)}</div>
+          <div class="topo-x">
+            <a href="${esc(t.url)}" target="_blank" rel="noopener">${esc(t.termo)}</a>
+            <span class="meta-x">${esc(t.volume)}${esc(tempo)}</span>
+            ${pautas}
+          </div>
+          ${explicacao}
+          ${linhaEcos}
+          ${fontes ? `<details class="fontes"><summary>De onde vem a explicação (${(ecos.fontes || []).length})</summary><ul class="fontes-x">${fontes}</ul></details>` : ""}
+        </article>
+      `;
+    }
+
+    function renderizar() {
+      const termos = (dados && dados.termos) || [];
+      const r = (dados && dados.resumo) || {};
+      const ctx = r.por_contexto || {};
+      document.getElementById("resumo-x").innerHTML = [
+        `<span class="tag mono">${r.termos || 0} termos em alta</span>`,
+        `<span class="tag mono">${r.politicos || 0} políticos</span>`,
+        `<span class="tag mono">${ctx.com_contexto || 0} com explicação</span>`,
+        `<span class="tag mono">${(ctx.sem_contexto || 0) + (ctx.coincidencia || 0)} sem eco nas outras fontes</span>`,
+        r.explicados_pelo_gemini === false ? `<span class="tag mono">explicações indisponíveis nesta rodada</span>` : "",
+      ].join("");
+      document.getElementById("chips-filtro").innerHTML = FILTROS.map((f) => {
+        const n = termos.filter(f.teste).length;
+        return `<button type="button" class="botao-chip" data-ativo="${filtroSel === f.id}" data-filtro="${f.id}">${esc(f.rotulo)} (${n})</button>`;
+      }).join("");
+      const filtro = FILTROS.find((f) => f.id === filtroSel) || FILTROS[0];
+      const lista = termos.filter(filtro.teste);
+      const el = document.getElementById("lista-x");
+      if (!lista.length) {
+        el.className = "aviso-estado";
+        el.textContent = "Nenhum termo neste filtro nesta rodada.";
+        return;
+      }
+      el.className = "lista-x";
+      el.innerHTML = lista.map(cartao).join("");
+    }
+
+    document.getElementById("chips-filtro").addEventListener("click", (e) => {
+      const b = e.target.closest("[data-filtro]");
+      if (!b) return;
+      filtroSel = b.dataset.filtro;
+      renderizar();
+    });
+
+    (async () => {
+      try {
+        dados = await buscarDadosApi("/api/x");
+        atualizarStatusGlobal(dados.gerado_em, `${dados.resumo?.termos || 0} termos em alta no X Brasil`);
+        if (!(dados.termos || []).some((t) => t.politico)) filtroSel = "todos";
+        renderizar();
+      } catch (erro) {
+        document.getElementById("lista-x").textContent = `Não foi possível carregar /api/x: ${erro.message}`;
+      }
+    })();
+  </script>
+</body>
+</html>

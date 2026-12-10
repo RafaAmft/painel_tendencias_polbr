@@ -1,6 +1,6 @@
 // Entrypoint unificado do Cloudflare Worker (painel-tendencias-polbr):
-// 1) Serve /api/quadro, /api/redes, /api/mercado e /api/saude direto do R2 (prefixo polbr/)
-// 2) Delega páginas estáticas (/, /redes/, /mercado/, /assets/*) ao diretório web/ (env.ASSETS)
+// 1) Serve /api/quadro, /api/analytics, /api/redes, /api/x, /api/mercado e /api/saude direto do R2 (prefixo polbr/)
+// 2) Delega páginas estáticas (/, /analytics/, /redes/, /x/, /mercado/, /assets/*) ao diretório web/ (env.ASSETS)
 // 3) Executa o gatilho agendado de 3 em 3 horas (5 */3 * * *) disparando coleta.yml no GitHub Actions
 
 import { responderJsonR2 } from "./lib/edge_r2.js";
@@ -10,6 +10,7 @@ const ARQUIVOS_ROTA = {
   analytics: { arquivo: "analytics.json", ttl: 120 },
   redes: { arquivo: "redes.json", ttl: 120 },
   mercado: { arquivo: "mercado.json", ttl: 120 },
+  x: { arquivo: "x.json", ttl: 120 },
   saude: { arquivo: "saude.json", ttl: 60 },
 };
 
