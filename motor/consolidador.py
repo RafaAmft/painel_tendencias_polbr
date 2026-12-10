@@ -42,6 +42,11 @@ Agrupe os acontecimentos e embates concretos mais relevantes em **6 a 9 "Assunto
 - Retorne SOMENTE um array JSON válido: [{"assunto": "...", "resumo": "...", "pauta": "...", "ids": [0, 4, 12], "enquadramentos": {"esquerda": "...", "direita": "...", "centro": "", "religioso": "", "imprensa_institucional": "..."}}]"""
 
 
+# Seleção que vai para o Gemini nos Assuntos do Dia (quadro 1)
+TAMANHO_POOL = 115
+MAX_POOL_POR_CONTA = 2
+
+
 def _fmt_metrica_curta(item: dict[str, Any]) -> str:
     rede = item.get("rede") or ""
     vph = int(item.get("vph") or 0)
@@ -170,6 +175,23 @@ def _selecionar_pool_assuntos(
             "atores": atores,
         })
 
+    def melhores(itens: list[dict[str, Any]], peso: Any, n: int) -> list[dict[str, Any]]:
+        """Os `n` itens de maior peso, com no máximo MAX_POOL_POR_CONTA por conta."""
+        por_conta: Counter[str] = Counter()
+        saida: list[dict[str, Any]] = []
+        for it in sorted(itens, key=lambda x: -peso(x)):
+            conta = str(it.get("conta") or it.get("canal") or "")
+            if por_conta[conta] >= MAX_POOL_POR_CONTA:
+                continue
+            por_conta[conta] += 1
+            saida.append(it)
+            if len(saida) >= n:
+                break
+        return saida
+
+    def vph(x: dict[str, Any]) -> int:
+        return int(x.get("vph") or 0)
+
     # 1. YouTube: até 10 mais fortes por campo (5 para religiosos), até 55 itens
     tetos_yt = {"religioso": 5}
     por_campo_yt: dict[str, list[dict[str, Any]]] = defaultdict(list)
@@ -177,20 +199,39 @@ def _selecionar_pool_assuntos(
         if v.get("tipo") == "debate" and v.get("pautas"):
             por_campo_yt[v.get("campo") or "veiculos"].append(v)
     for c in CAMPOS_ORDEM:
-        for v in sorted(por_campo_yt[c], key=lambda x: -int(x.get("vph") or 0))[:tetos_yt.get(c, 10)]:
+        for v in melhores(por_campo_yt[c], vph, tetos_yt.get(c, 10)):
             adicionar(c, "YouTube", v["canal"], v["titulo"], v["url"], v["vph"], _fmt_metrica_curta(v), v["pautas"], v["atores"])
 
-    # 2. Kwai + TikTok: top 20 vídeos de debate
+    # 2. Kwai + TikTok: top 20 vídeos de debate (as duas medem views por hora)
     curtos_deb = [v for v in curtos if v.get("tipo") == "debate" and v.get("pautas")]
-    for v in sorted(curtos_deb, key=lambda x: -int(x.get("vph") or 0))[:20]:
+    for v in melhores(curtos_deb, vph, 20):
         adicionar(v["campo"], v["rede"], v["canal"], v["titulo"], v["url"], v["vph"], _fmt_metrica_curta(v), v["pautas"], v["atores"])
 
-    # 3. Bluesky + Telegram: top 20 posts de debate
+    # 3. Bluesky + Telegram: 10 vagas para cada rede, ranqueadas dentro da própria rede. O engajamento do Telegram são
+    # views (milhares) e o do Bluesky, curtidas e reposts (dezenas): num ranking único o Bluesky não entrava. Vaga que
+    # uma rede não preenche passa para a outra.
     redes_deb = [p for p in redes if p.get("tipo") == "debate" and p.get("pautas")]
-    for p in sorted(redes_deb, key=lambda x: -int(x.get("engajamento") or x.get("vph") or 0))[:20]:
-        adicionar(p["campo"], p["rede"], p["canal"], p["titulo"], p["url"], int(p.get("engajamento") or 0), _fmt_metrica_curta(p), p["pautas"], p["atores"])
 
-    # 4. Google Trends + X Brasil (debate)
+    def engaj(x: dict[str, Any]) -> int:
+        return int(x.get("engajamento") or x.get("vph") or 0)
+
+    por_rede_txt = {r: melhores([p for p in redes_deb if p.get("rede") == r], engaj, 20) for r in ("Bluesky", "Telegram")}
+    vagas = {r: min(10, len(v)) for r, v in por_rede_txt.items()}
+    sobra = 20 - sum(vagas.values())
+    for r in vagas:
+        extra = min(sobra, len(por_rede_txt[r]) - vagas[r])
+        vagas[r] += extra
+        sobra -= extra
+    for r, lista in por_rede_txt.items():
+        for p in lista[:vagas[r]]:
+            adicionar(p["campo"], p["rede"], p["canal"], p["titulo"], p["url"], engaj(p), _fmt_metrica_curta(p), p["pautas"], p["atores"])
+
+    # 4. Manchetes de Imprensa (top 15 políticas/econômicas), antes dos termos soltos, para não caírem no corte
+    for m in manchetes_cl[:15]:
+        if m.get("tipo") == "debate" and m.get("pautas"):
+            adicionar("veiculos", "Imprensa", m["veiculo"], m["titulo"], m["url"], 300, m["veiculo"], m["pautas"], m["atores"])
+
+    # 5. Google Trends + X Brasil (debate): termos em alta, os primeiros a sair se o pool passar do tamanho
     for g in google_cl:
         if g.get("tipo") == "debate":
             tit = f"{g['termo']} — {g['manchete']}" if g.get("manchete") else g["termo"]
@@ -199,12 +240,17 @@ def _selecionar_pool_assuntos(
         if x.get("tipo") == "debate":
             adicionar("veiculos", "X", "Trending BR", x["termo"], x["url"], int(x.get("posts_num") or 100), x["volume"], x["pautas"], x["atores"])
 
-    # 5. Manchetes de Imprensa (top 15 políticas/econômicas)
-    for m in manchetes_cl[:15]:
-        if m.get("tipo") == "debate" and m.get("pautas"):
-            adicionar("veiculos", "Imprensa", m["veiculo"], m["titulo"], m["url"], 300, m["veiculo"], m["pautas"], m["atores"])
+    return pool[:TAMANHO_POOL]
 
-    return pool[:115]
+
+def _composicao_pool(pool: list[dict[str, Any]]) -> dict[str, Any]:
+    """Quantos itens de cada rede e de cada campo foram para o Gemini, e de quantas contas."""
+    return {
+        "itens": len(pool),
+        "contas": len({(it["rede"], it["canal"]) for it in pool}),
+        "por_rede": dict(Counter(it["rede"] for it in pool).most_common()),
+        "por_campo": dict(Counter(it["campo"] for it in pool).most_common()),
+    }
 
 
 def _montar_enquadramentos_seguros(
@@ -547,6 +593,8 @@ def consolidar(etapas_execucao: list[dict[str, Any]] | None = None) -> dict[str,
 
     # 1. Quadro Principal (/)
     pool_assuntos = _selecionar_pool_assuntos(yt_cl, curtos_cl, redes_cl, google_cl, x_cl, manchetes_cl)
+    composicao_pool = _composicao_pool(pool_assuntos)
+    print(f"[consolidador] pool dos assuntos: {composicao_pool}")
     assuntos = _gerar_assuntos_do_dia(pool_assuntos, clf.pautas_nomes)
 
     todos_debate = [
@@ -576,6 +624,7 @@ def consolidar(etapas_execucao: list[dict[str, Any]] | None = None) -> dict[str,
                 "imprensa": len(manchetes_cl),
             },
             "classificador": resumo_clf,
+            "composicao_pool_assuntos": composicao_pool,
         },
         "pautas_oficiais": [{"id": k, "nome": v} for k, v in clf.pautas_nomes.items()],
         "assuntos": assuntos,
